@@ -37,20 +37,30 @@ html[data-theme="dark"]{
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:var(--fs)}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
-  -webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+  -webkit-text-size-adjust:100%;position:fixed;inset:0;width:100%}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 [data-act],label{cursor:pointer}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
-input,select{font:inherit;color:inherit}
+input,select,textarea{font:inherit;color:inherit;font-size:16px}
 [hidden]{display:none!important}
-#app{height:100dvh;display:flex;flex-direction:column}
+#app{position:absolute;inset:0;display:flex;flex-direction:column}
 #views{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0;display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
 .view.active{display:flex}
 .vhead{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 6px;gap:10px}
 .vhead h2{margin:0;font-size:1.25rem;letter-spacing:-.02em}
-.vbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 24px}
+.vbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 16px 24px}
+.catbar{display:flex;flex-wrap:wrap;gap:7px;padding:2px 16px 10px;flex:none}
+.cchip{flex:none;height:33px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);
+  font-size:.84rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .15s,color .15s}
+.cchip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.cchip.all::before{display:none}
+.cchip.k0{--dot:var(--c0)}.cchip.k1{--dot:var(--c1)}.cchip.k2{--dot:var(--c2)}.cchip.k3{--dot:var(--c3)}.cchip.k4{--dot:var(--c4)}.cchip.k5{--dot:var(--c5)}
+.cchip.on{background:var(--dot);border-color:transparent;color:#fff}
+.cchip.on::before{background:rgba(255,255,255,.9)}
+.cchip.all.on{background:var(--ink);color:var(--paper)}
 .seg{display:inline-flex;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:3px}
 .seg button{padding:5px 13px;border-radius:999px;font-size:.85rem;color:var(--ink2)}
 .seg button.on{background:var(--paper);color:var(--accent-ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -64,7 +74,7 @@ input,select{font:inherit;color:inherit}
 #feed-wrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 14px 0}
 #card-stage{flex:1;min-height:0;position:relative}
 .card{background:var(--paper);border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--line);
-  padding:22px 22px 26px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  padding:22px 22px 26px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #card-stage .card{position:absolute;inset:0;touch-action:pan-y;transition:transform .22s ease,opacity .22s ease}
 #card-stage .card.dragging{transition:none}
 .c-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
@@ -135,7 +145,7 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
 /* 즐겨찾기·기록 */
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
 .search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:0 0 12px}
-.search input{flex:1;border:0;outline:0;background:transparent;font-size:1rem;min-width:0}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:16px;min-width:0}
 .search svg{width:20px;height:20px;color:var(--ink3);flex:none}
 .dgroup{font-size:.78rem;font-weight:700;color:var(--ink3);margin:16px 4px 6px}
 .statline{font-size:.82rem;color:var(--ink2);margin:0 4px 10px}
@@ -156,7 +166,7 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
 .sw span:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .sw input:checked+span{background:var(--accent)}
 .sw input:checked+span:before{transform:translateX(20px)}
-.field-in{width:100%;border:1px solid var(--line);background:var(--paper2);border-radius:10px;padding:9px 11px;font-size:.92rem;margin-top:6px}
+.field-in{width:100%;border:1px solid var(--line);background:var(--paper2);border-radius:10px;padding:9px 11px;font-size:16px;margin-top:6px}
 .small{font-size:.8rem;color:var(--ink3)}
 .err{color:#c0392b}
 .okc{color:var(--ok)}
@@ -168,7 +178,7 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
 .ohead{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 6px}
 .ohead .x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink2)}
 .ohead .x svg{width:26px;height:26px}
-.obody{flex:1;min-height:0;overflow-y:auto;padding:4px 14px calc(16px + env(safe-area-inset-bottom))}
+.obody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 14px calc(16px + env(safe-area-inset-bottom))}
 .ofoot{display:flex;gap:10px;justify-content:center;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
 .sheet-bg{position:fixed;inset:0;z-index:40;background:rgba(20,10,15,.35);animation:fade .2s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -211,6 +221,7 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
           <button data-act="view-list">목록</button>
         </div>
       </div>
+      <div class="catbar" id="catbar" role="group" aria-label="단어 종류 고르기"></div>
       <div id="update-banner" class="banner" hidden><span>새 버전이 있어.</span><button class="btn sm" data-act="reload">새로고침</button></div>
       <div id="feed-wrap">
         <div id="card-stage"><div class="loading">단어 불러오는 중…</div></div>
@@ -285,7 +296,7 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const DATA_VERSION = '1';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -495,12 +506,13 @@ function renderFeed(dir = 0) {
   save();
 }
 function renderRoundEnd(stage) {
-  const anyCat = state.settings.cats.some(Boolean);
+  const all = state.settings.cats.every(Boolean);
+  const names = CATS.filter((_, i) => state.settings.cats[i]).join('·');
   stage.innerHTML = `<div class="card"><div class="empty"><div class="big">🌸</div>
-    <p><b>${state.feed.round === 1 ? '새 단어를 다 봤어!' : '이번 바퀴를 다 돌았어!'}</b></p>
-    <p class="small">${anyCat ? '켜 둔 종류의 단어를 모두 봤어. 한 바퀴 더 돌면 아는 단어로 뺀 것만 빼고 다시 나와.' : '설정에서 단어 종류를 하나 이상 켜 줘.'}</p>
+    <p><b>${state.feed.round === 1 ? (all ? '새 단어를 다 봤어!' : `${names} 새 단어를 다 봤어!`) : '이번 바퀴를 다 돌았어!'}</b></p>
+    <p class="small">한 바퀴 더 돌면 아는 단어로 뺀 것만 빼고 다시 섞어서 나와.</p>
     <p><button class="btn" data-act="new-round">한 바퀴 더 돌기</button></p>
-    <p><button class="btn ghost sm" data-act="go-set">단어 종류 바꾸기</button></p></div></div>`;
+    ${all ? '' : `<p><button class="btn ghost sm" data-act="cat-all">전체 종류 보기</button></p>`}</div></div>`;
 }
 function updateActions() {
   const fav = $('[data-act="fav"]'), kn = $('[data-act="known"]');
@@ -546,7 +558,7 @@ let listShown = [], listObs = null;
 function renderList() {
   const wrap = $('#list-wrap');
   listShown = upcoming(30);
-  wrap.innerHTML = listShown.length ? '' : `<div class="empty"><div class="big">🌸</div><p><b>새 단어를 다 봤어!</b></p><p><button class="btn" data-act="new-round">한 바퀴 더 돌기</button></p></div>`;
+  wrap.innerHTML = listShown.length ? '' : `<div class="empty"><div class="big">🌸</div><p><b>새 단어를 다 봤어!</b></p><p><button class="btn" data-act="new-round">한 바퀴 더 돌기</button></p>${state.settings.cats.every(Boolean) ? '' : '<p><button class="btn ghost sm" data-act="cat-all">전체 종류 보기</button></p>'}</div>`;
   appendListItems(wrap, listShown);
   if (listShown.length) wrap.insertAdjacentHTML('beforeend', `<button class="more" data-act="list-more">더 보기</button>`);
 }
@@ -753,12 +765,9 @@ function tagFor(c, inHist) {
 /* ================= 설정 ================= */
 function renderSet() {
   const st = state.settings;
-  const counts = CATS.map((_, i) => CARDS.filter(c => c.c === i).length);
   const knownN = Object.values(state.items).filter(it => it.k).length;
   const sy = state.sync;
-  let h = `<div class="group"><h3>단어 종류</h3>` + CATS.map((name, i) => `
-    <div class="row"><div class="rt"><span class="chip k${i}" style="margin-right:6px">${name}</span><span class="rs">${counts[i]}개</span></div>
-    <label class="sw"><input type="checkbox" data-set="cat" data-i="${i}" ${st.cats[i] ? 'checked' : ''}><span></span></label></div>`).join('') + `</div>`;
+  let h = '';
   h += `<div class="group"><h3>보기</h3>
     <div class="row"><div class="rt">글씨 크기</div><div class="seg">${['작게', '보통', '크게', '더 크게'].map((t, i) => `<button data-act="font-${i}" class="${st.font === i ? 'on' : ''}">${t}</button>`).join('')}</div></div>
     <div class="row"><div class="rt">화면</div><div class="seg">${[['auto', '자동'], ['light', '밝게'], ['dark', '어둡게']].map(([v, t]) => `<button data-act="theme-${v}" class="${st.theme === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>
@@ -900,7 +909,34 @@ function showTab(t) {
   if (t === 'hist') renderHist();
   if (t === 'set') renderSet();
 }
+function renderCatbar() {
+  const cats = state.settings.cats, all = cats.every(Boolean);
+  const el = $('#catbar'); if (!el) return;
+  el.innerHTML = `<button class="cchip all${all ? ' on' : ''}" data-act="cat-all" aria-pressed="${all}">전체</button>` +
+    CATS.map((n, i) => `<button class="cchip k${i}${!all && cats[i] ? ' on' : ''}" data-act="cat-${i}" aria-pressed="${!all && !!cats[i]}">${n}</button>`).join('');
+}
+function setCats(next) {
+  state.settings.cats = next; save();
+  renderCatbar();
+  if (state.settings.view === 'list') { renderList(); return; }
+  const c = feedCurrent();
+  const f = state.feed;
+  f.hist.length = Math.max(0, f.hp + 1); // 앞으로 갈 기록은 새로 고른 종류로
+  if (!c || !catOn(c)) { if (!pushNext()) f.hp = f.hist.length; renderFeed(1); }
+  else updateActions();
+}
+function tapCat(i) {
+  const cats = state.settings.cats, all = cats.every(Boolean);
+  let next;
+  if (all) next = CATS.map((_, j) => (j === i ? 1 : 0));          // 전체일 때 누르면 그것만
+  else {
+    next = cats.slice(); next[i] = next[i] ? 0 : 1;                  // 아니면 더하거나 빼기
+    if (!next.some(Boolean)) next = CATS.map(() => 1);               // 다 빼면 다시 전체
+  }
+  setCats(next);
+}
 function renderFeedArea() {
+  renderCatbar();
   const list = state.settings.view === 'list';
   $('#feed-wrap').hidden = list; $('#list-wrap').hidden = !list;
   $$('[data-act="view-card"],[data-act="view-list"]').forEach(b => b.classList.toggle('on', (b.dataset.act === 'view-list') === list));
@@ -1014,8 +1050,10 @@ document.addEventListener('click', e => {
     }
     case 'sync-off': state.sync = { url: '', key: '', last: 0, err: '' }; saveNow(); renderSet(); toast('연결을 끊었어. 기록은 이 폰에 그대로 있어.'); break;
     case 'reload': location.reload(); break;
+    case 'cat-all': setCats(CATS.map(() => 1)); break;
     default:
-      if (act.startsWith('font-')) { state.settings.font = +act.slice(5); applyLook(); save(); renderSet(); }
+      if (/^cat-\d$/.test(act)) tapCat(+act.slice(4));
+      else if (act.startsWith('font-')) { state.settings.font = +act.slice(5); applyLook(); save(); renderSet(); }
       else if (act.startsWith('theme-')) { state.settings.theme = act.slice(6); applyLook(); save(); renderSet(); }
   }
 });
@@ -1047,6 +1085,20 @@ document.addEventListener('keydown', e => {
   }
 });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state.sync.url) syncNow(); });
+
+/* ================= 화면 밀림 막기 (아이폰 키보드·끝까지 스크롤) ================= */
+function resetViewport() {
+  if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+  if (document.documentElement.scrollTop) document.documentElement.scrollTop = 0;
+  if (document.body.scrollTop) document.body.scrollTop = 0;
+}
+document.addEventListener('focusout', () => setTimeout(resetViewport, 80));
+window.addEventListener('orientationchange', () => setTimeout(resetViewport, 300));
+window.addEventListener('scroll', () => { const a = document.activeElement; if (!a || !/INPUT|TEXTAREA|SELECT/.test(a.tagName)) resetViewport(); }, { passive: true });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', () => {
+  const a = document.activeElement;
+  if (!a || !/INPUT|TEXTAREA|SELECT/.test(a.tagName)) setTimeout(resetViewport, 60);
+});
 
 /* ================= 시작 ================= */
 async function start() {

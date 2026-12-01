@@ -121,15 +121,42 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
 .rel button{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--paper2)}
 .rf{margin-top:10px;font-size:.82rem;color:var(--ink3)}
 .hint{font-size:.75rem;color:var(--ink3);margin-top:18px;text-align:center}
-#feed-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 6px 12px}
-.act{min-width:56px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--ink2);font-size:.88rem}
-.act svg{width:24px;height:24px}
-.act:disabled{opacity:.35}
-.act.big{width:62px;height:62px;border-radius:50%;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
-.act.big.on{color:var(--star)}
-.act.big.on svg{fill:var(--star)}
-.act.know{border:1px solid var(--line);background:var(--paper);padding:0 14px}
-.act.know.on{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+#feed-actions{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 0 12px}
+.nav-btn{width:40px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink2)}
+.nav-btn svg{width:24px;height:24px}
+.nav-btn:active{background:var(--paper2)}
+.nav-btn:disabled{opacity:.3}
+.actbar{flex:1;max-width:300px;height:46px;display:flex;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:0 4px}
+.actbar .sep{width:1px;height:18px;background:var(--line);flex:none}
+.abtn{flex:1 1 auto;height:38px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:500;color:var(--ink2);border-radius:11px;white-space:nowrap;position:relative}
+.abtn svg{width:18px;height:18px;flex:none}
+.abtn span{display:inline-flex;flex-direction:column;position:relative}
+.abtn span::after{content:attr(data-t);font-weight:700;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.abtn:active{background:var(--paper2)}
+@media (max-width:359px){.abtn{font-size:12px;gap:3px}.abtn svg{width:16px;height:16px}}
+.abtn:disabled{opacity:.35}
+.abtn.on[data-act="fav"]{color:var(--accent-ink);font-weight:700}
+.abtn.on[data-act="fav"] svg{fill:var(--star);stroke:var(--star)}
+.abtn.on[data-act="known"]{color:var(--ok);font-weight:700}
+.abtn.on[data-act="known"] svg circle{fill:var(--ok);stroke:var(--ok)}
+.abtn.on[data-act="known"] svg path{stroke:var(--paper)}
+.abtn.has[data-act="memo"]{color:var(--accent-ink);font-weight:700}
+.abtn.has[data-act="memo"] span::before{content:"";position:absolute;top:-1px;right:-7px;width:6px;height:6px;border-radius:50%;background:var(--star)}
+/* 메모 */
+.memobox{display:block;width:100%;text-align:left;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px}
+.memobox .mlabel{display:flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;color:var(--ink3);letter-spacing:.04em;margin-bottom:3px}
+.memobox .mtext{display:block;white-space:pre-wrap;word-break:keep-all;font-size:.95rem}
+#memo{z-index:36}
+#memo .ohead b{font-family:var(--serif);font-size:1.25rem}
+#memo-ctx{font-size:.88rem;color:var(--ink2);margin:2px 2px 10px}
+#memo-text{width:100%;min-height:38dvh;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px;font-size:16px;line-height:1.65;resize:none;outline:none;color:var(--ink)}
+#memo-text:focus{border-color:var(--ink3)}
+.memo-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.mrow{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:0 0 10px}
+.mrow>button{display:block;width:100%;text-align:left;padding:12px 14px}
+.mrow .mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mrow .lw{font-family:var(--serif);font-size:1.12rem;font-weight:700}
+.mrow .mprev{margin-top:3px;font-size:.9rem;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
 
 /* 목록 */
 .litem{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:0 0 10px;overflow:hidden}
@@ -190,7 +217,8 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
 .ohead .x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink2)}
 .ohead .x svg{width:26px;height:26px}
 .obody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 14px calc(16px + env(safe-area-inset-bottom))}
-.ofoot{display:flex;gap:10px;justify-content:center;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+.ofoot .btn{flex:1;max-width:160px;padding:11px 10px;font-size:.92rem;white-space:nowrap}
+.ofoot{display:flex;gap:8px;justify-content:center;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
 .sheet-bg{position:fixed;inset:0;z-index:40;background:var(--dim);animation:fade .2s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--paper);border-radius:22px 22px 0 0;max-height:72dvh;overflow-y:auto;
@@ -237,10 +265,15 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
       <div id="feed-wrap">
         <div id="card-stage"><div class="loading">단어 불러오는 중…</div></div>
         <div id="feed-actions">
-          <button class="act" data-act="prev" aria-label="이전 단어"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>이전</button>
-          <button class="act know" data-act="known" aria-label="아는 단어">아는 단어</button>
-          <button class="act big" data-act="fav" aria-label="즐겨찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg></button>
-          <button class="act" data-act="next" aria-label="다음 단어">다음<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="nav-btn" data-act="prev" aria-label="이전 단어"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="actbar" role="group" aria-label="이 카드">
+            <button class="abtn" data-act="known" aria-pressed="false" aria-label="아는 단어"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.2l2.5 2.5 4.9-5"/></svg><span data-t="아는 단어">아는 단어</span></button>
+            <i class="sep" aria-hidden="true"></i>
+            <button class="abtn" data-act="fav" aria-pressed="false" aria-label="즐겨찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg><span data-t="즐겨찾기">즐겨찾기</span></button>
+            <i class="sep" aria-hidden="true"></i>
+            <button class="abtn" data-act="memo" aria-label="메모"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg><span data-t="메모">메모</span></button>
+          </div>
+          <button class="nav-btn" data-act="next" aria-label="다음 단어"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
       </div>
       <div id="list-wrap" class="vbody" hidden></div>
@@ -256,6 +289,16 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
         </div>
       </div>
       <div class="vbody" id="fav-body"></div>
+    </section>
+
+    <!-- 메모 -->
+    <section id="v-memo" class="view" aria-label="메모">
+      <div class="vhead"><h2>메모</h2></div>
+      <div class="vbody">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="mq" type="search" placeholder="메모에서 찾기 (단어·내용)" autocomplete="off" enterkeyhint="search"></label>
+        <div id="memo-list"></div>
+      </div>
     </section>
 
     <!-- 기록 -->
@@ -278,6 +321,7 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
   <nav id="tabs">
     <button data-tab="feed" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h5"/></svg>단어</button>
     <button data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>즐겨찾기</button>
+    <button data-tab="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg>메모</button>
     <button data-tab="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>기록</button>
     <button data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button>
   </nav>
@@ -288,6 +332,21 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
   <div class="ohead"><span></span><button class="x" data-act="close-modal" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="obody" id="modal-body"></div>
   <div class="ofoot" id="modal-foot"></div>
+</div>
+
+<!-- 메모 쓰기 -->
+<div id="memo" class="overlay" hidden>
+  <div class="ohead">
+    <button class="x" data-act="memo-close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <b id="memo-title"></b>
+    <button class="btn sm" data-act="memo-close">완료</button>
+  </div>
+  <div class="obody">
+    <div id="memo-ctx"></div>
+    <label for="memo-text" class="vh">메모</label>
+    <textarea id="memo-text" placeholder="떠오른 예문, 헷갈렸던 점, 느낌… 자유롭게 적어 둬"></textarea>
+    <div class="memo-foot"><span class="small" id="memo-when"></span><button class="btn ghost sm" data-act="memo-del">메모 지우기</button></div>
+  </div>
 </div>
 
 <!-- 복습 -->
@@ -307,7 +366,7 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 const DATA_VERSION = '1';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -319,6 +378,8 @@ const IC_BOOK = svgI('<path d="M12 6.5C10.2 5 7.6 4.5 4 4.8v13c3.6-.3 6.2.2 8 1.
 const IC_STAR = svgI('<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/>');
 const IC_CHECK = svgI('<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.2l2.5 2.5 4.9-5"/>');
 const IC_CLOCK = svgI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>');
+const IC_PEN = svgI('<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/>');
+const IC_PEN_S = svgI('<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/>', 13);
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -359,7 +420,7 @@ function save() {
 function saveNow() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(state)); memoryOnly = false; } catch (e) { memoryOnly = true; }
 }
-window.addEventListener('pagehide', saveNow);
+window.addEventListener('pagehide', () => { if (memoId != null) { clearTimeout(memoTimer); saveMemoNow(); } saveNow(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
 
 function item(id) { return state.items[id] || null; }
@@ -373,6 +434,7 @@ function markSeen(id) {
 }
 function setFav(id, f) { const it = touch(id); it.f = f; it.ft = now(); changed(); }
 function setKnown(id, k) { const it = touch(id); it.k = k ? 1 : 0; it.kt = now(); changed(); }
+function setMemo(id, text) { const it = touch(id); it.m = text; it.mt = now(); changed(); }
 function changed() { save(); scheduleSync(); }
 
 /* ================= 데이터 ================= */
@@ -443,6 +505,7 @@ function cardHTML(c, opt = {}) {
   if (c.h && st.hanja) h += `<div class="hj">${esc(c.h)}</div>`;
   if (c.hp && st.hanja) h += `<div class="hparts">${c.hp.map(([ch, m]) => `<span><b>${esc(ch)}</b>${esc(m)}</span>`).join('')}</div>`;
   if (c.n) h += `<div class="easy"><small>쉬운 풀이</small>${esc(c.n)}</div>`;
+  if (it.m) h += `<button class="memobox" data-act="memo-open" data-id="${c.i}"><span class="mlabel">${IC_PEN_S} 내 메모</span><span class="mtext">${esc(it.m)}</span></button>`;
   if (c.pr && c.pr.length) {
     h += `<div class="pairbox"><div class="small">헷갈리는 짝</div>` +
       c.pr.map(([w, n]) => `<div><span class="pw">${esc(w)}</span> — ${esc(n)}</div>`).join('') +
@@ -532,12 +595,14 @@ function renderRoundEnd(stage) {
     ${all ? '' : `<p><button class="btn ghost sm" data-act="cat-all">전체 종류 보기</button></p>`}</div></div>`;
 }
 function updateActions() {
-  const fav = $('[data-act="fav"]'), kn = $('[data-act="known"]');
+  const fav = $('#feed-actions [data-act="fav"]'), kn = $('#feed-actions [data-act="known"]'), mm = $('#feed-actions [data-act="memo"]');
   const on = curId != null;
-  fav.classList.toggle('on', on && isFav(curId));
-  kn.classList.toggle('on', on && isKnown(curId));
-  fav.disabled = kn.disabled = !on;
-  $('[data-act="prev"]').disabled = !(state.feed.hp > 0);
+  const f = on && isFav(curId), k = on && isKnown(curId), m = on && !!(item(curId) || {}).m;
+  fav.classList.toggle('on', f); fav.setAttribute('aria-pressed', f);
+  kn.classList.toggle('on', k); kn.setAttribute('aria-pressed', k);
+  mm.classList.toggle('has', m);
+  fav.disabled = kn.disabled = mm.disabled = !on;
+  $('#feed-actions [data-act="prev"]').disabled = !(state.feed.hp > 0);
 }
 function goNext() {
   const f = state.feed;
@@ -624,6 +689,7 @@ function renderModalFoot(c) {
   if (it.f === 1) h += `<button class="btn ok" data-act="m-mem">외웠어</button>`;
   else if (it.f === 2) h += `<button class="btn ghost" data-act="m-unmem">다시 복습</button>`;
   else h += `<button class="btn ghost" data-act="m-known">${it.k ? '아는 단어 취소' : '아는 단어'}</button>`;
+  h += `<button class="btn ghost" data-act="m-memo">${it.m ? '메모 고치기' : '메모'}</button>`;
   $('#modal-foot').innerHTML = h;
 }
 function closeModal() {
@@ -655,6 +721,58 @@ async function openLookup(lem, seg) {
   sh.innerHTML = h;
 }
 function closeSheet() { $('#sheet').hidden = true; $('#sheet-bg').hidden = true; }
+
+/* ================= 메모 ================= */
+let memoId = null, memoTimer = null, memoDelArmed = false;
+function fmtWhen(ts) { const d = new Date(ts); return `${dateLabel(ts)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+function openMemo(id) {
+  const c = BY_ID.get(id); if (!c) return;
+  memoId = id; memoDelArmed = false;
+  const it = item(id) || {};
+  $('#memo-title').textContent = c.w;
+  $('#memo-ctx').textContent = c.n || plain(c.s[0] && c.s[0].d);
+  const ta = $('#memo-text'); ta.value = it.m || '';
+  $('#memo-when').textContent = it.m && it.mt ? '마지막 수정 ' + fmtWhen(it.mt) : '';
+  const del = $('[data-act="memo-del"]'); del.textContent = '메모 지우기'; del.hidden = !it.m;
+  $('#memo').hidden = false;
+  try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
+}
+function saveMemoNow() {
+  if (memoId == null) return;
+  const text = $('#memo-text').value.replace(/\s+$/, '');
+  const it = item(memoId) || {};
+  if ((it.m || '') === text) return;
+  setMemo(memoId, text);
+  $('#memo-when').textContent = text ? '마지막 수정 ' + fmtWhen(now()) : '';
+  $('[data-act="memo-del"]').hidden = !text;
+}
+function closeMemo() {
+  clearTimeout(memoTimer); saveMemoNow();
+  $('#memo-text').blur();
+  $('#memo').hidden = true; memoId = null;
+  afterMemoChange();
+}
+function afterMemoChange() {
+  if (!$('#modal').hidden && modalStack.length && modalStack[modalStack.length - 1] > 0) openCard(modalStack[modalStack.length - 1], false);
+  if (rv && !$('#review').hidden && rv.shown) renderReview();
+  if (tab === 'feed' && state.settings.view === 'card' && curId != null) {
+    const el = $('#card-stage .card:last-child');
+    if (el) { const top = el.scrollTop; el.innerHTML = cardHTML(BY_ID.get(curId)); el.scrollTop = top; }
+    updateActions();
+  }
+  if (tab === 'memo') renderMemos();
+}
+function renderMemos() {
+  const q = normalize($('#mq').value);
+  const list = [];
+  for (const [id, it] of Object.entries(state.items)) if (it.m && BY_ID.has(+id)) list.push([BY_ID.get(+id), it]);
+  list.sort((a, b) => (b[1].mt || 0) - (a[1].mt || 0));
+  const shown = q ? list.filter(([c, it]) => normalize(c.w).includes(q) || normalize(it.m).includes(q)) : list;
+  let h = `<div class="statline">메모 ${list.length}개${q ? ` · ${shown.length}개 찾음` : ''}</div>`;
+  if (!list.length) h += `<div class="empty"><div class="big">${IC_PEN}</div><p>아직 메모가 없어.</p><p class="small">단어 카드에서 '메모'를 누르면 여기 모여.</p></div>`;
+  h += shown.map(([c, it]) => `<div class="mrow"><button data-act="open" data-id="${c.i}"><div class="mtop"><span class="lw">${esc(c.w)}</span><span class="small">${esc(fmtWhen(it.mt || 0))}</span></div><div class="mprev">${esc(it.m)}</div></button></div>`).join('');
+  $('#memo-list').innerHTML = h;
+}
 
 /* ================= 즐겨찾기 ================= */
 let favTab = 1;
@@ -870,6 +988,8 @@ function mergeItem(a, b) {
   if (fa || fb) { if (fa >= fb) { r.f = +a.f || 0; r.ft = fa; } else { r.f = +b.f || 0; r.ft = fb; } }
   const ka = +a.kt || 0, kb = +b.kt || 0;
   if (ka || kb) { if (ka >= kb) { r.k = +a.k || 0; r.kt = ka; } else { r.k = +b.k || 0; r.kt = kb; } }
+  const ma = +a.mt || 0, mb = +b.mt || 0;
+  if (ma || mb) { if (ma >= mb) { r.m = String(a.m || ''); r.mt = ma; } else { r.m = String(b.m || ''); r.mt = mb; } }
   return r;
 }
 let syncing = false, syncAgain = false, syncTimer = null;
@@ -896,7 +1016,7 @@ async function syncNow() {
   try {
     const items = {};
     for (const [id, it] of Object.entries(state.items)) {
-      if (!it.s && !it.ft && !it.kt) continue;
+      if (!it.s && !it.ft && !it.kt && !it.mt) continue;
       const c = BY_ID.get(+id);
       items[id] = Object.assign({}, it, c ? { w: c.w } : {});
     }
@@ -929,6 +1049,7 @@ function showTab(t) {
   if (t === 'fav') renderFav();
   if (t === 'hist') renderHist();
   if (t === 'set') renderSet();
+  if (t === 'memo') renderMemos();
 }
 function renderCatbar() {
   const cats = state.settings.cats, all = cats.every(Boolean);
@@ -965,6 +1086,7 @@ function renderFeedArea() {
 }
 function refreshViews(fromSync) {
   if (tab === 'fav') renderFav();
+  if (tab === 'memo') renderMemos();
   if (tab === 'hist') renderHist();
   if (tab === 'set') renderSet();
   if (tab === 'feed') {
@@ -1036,6 +1158,16 @@ document.addEventListener('click', e => {
       break;
     }
     case 'list-more': listMore(); break;
+    case 'memo': if (curId != null) openMemo(curId); break;
+    case 'memo-open': openMemo(id); break;
+    case 'm-memo': openMemo(modalStack[modalStack.length - 1]); break;
+    case 'memo-close': closeMemo(); break;
+    case 'memo-del':
+      if (!memoDelArmed) {
+        memoDelArmed = true; a.textContent = '한 번 더 누르면 지워져';
+        setTimeout(() => { memoDelArmed = false; if (a.isConnected) a.textContent = '메모 지우기'; }, 2500);
+      } else { $('#memo-text').value = ''; closeMemo(); toast('메모를 지웠어'); }
+      break;
     case 'open': openCard(id); break;
     case 'word': { const c = BY_WORD.get(a.dataset.w.replace(/\s/g, '')); if (c) openCard(c.i); else openLookup(a.dataset.w, a.dataset.w); break; }
     case 'close-modal': closeModal(); break;
@@ -1095,13 +1227,16 @@ document.addEventListener('change', e => {
   else if (set === 'ex') { state.settings.ex = el.checked; save(); }
   else if (set === 'import') { if (el.files[0]) importBackup(el.files[0]); el.value = ''; }
 });
-let qTimer = null;
+let qTimer = null, mqTimer = null;
+$('#memo-text').addEventListener('input', () => { clearTimeout(memoTimer); memoTimer = setTimeout(saveMemoNow, 500); });
+$('#mq').addEventListener('input', () => { clearTimeout(mqTimer); mqTimer = setTimeout(renderMemos, 120); });
 $('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(renderHist, 120); });
 document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT') return;
+  if (/INPUT|TEXTAREA/.test(e.target.tagName)) { if (e.key === 'Escape' && !$('#memo').hidden) closeMemo(); return; }
+  if (!$('#memo').hidden && e.key === 'Escape') return closeMemo();
   if (!$('#sheet').hidden && e.key === 'Escape') return closeSheet();
   if (!$('#modal').hidden && e.key === 'Escape') return closeModal();
-  if (tab === 'feed' && state.settings.view === 'card' && $('#modal').hidden && $('#review').hidden) {
+  if (tab === 'feed' && state.settings.view === 'card' && $('#modal').hidden && $('#review').hidden && $('#memo').hidden) {
     if (e.key === 'ArrowRight') goNext();
     if (e.key === 'ArrowLeft') goPrev();
   }

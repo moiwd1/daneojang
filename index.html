@@ -277,6 +277,124 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
 #review .front .q{font-size:1.25rem;font-weight:600;line-height:1.5}
 #review .rv-btns{display:flex;gap:10px}
 #review .rv-btns .btn{flex:1}
+/* 게임 */
+#game{--bad:#B5523F;--bad-soft:#F7E6E1}
+html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #game{--bad:#E9A08F;--bad-soft:#3A2622}}
+#modal{z-index:32}
+#game .ohead b{font-size:1rem;letter-spacing:-.01em;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game .ohead .x[hidden]{display:flex!important;visibility:hidden}
+.gprog{height:5px;background:var(--line);border-radius:9px;margin:0 16px 10px;overflow:hidden;flex:none}
+.gprog i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.favbtns{display:flex;gap:8px;margin:2px 0 14px}
+.favbtns .btn{flex:1;white-space:nowrap}
+.favbtns [data-act="review-start"]{flex:1.7}
+.favbtns .btn.ghost svg{color:var(--accent-ink)}
+/* 게임 고르기 */
+.gcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;margin:0 0 12px}
+.gc-top{display:flex;gap:12px;align-items:flex-start}
+.gc-ic{width:42px;height:42px;flex:none;border-radius:13px;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center}
+.gc-ic svg{width:24px;height:24px}
+.gc-top b{font-size:1.05rem}
+.gc-top p{margin:1px 0 0;font-size:.85rem;color:var(--ink2);line-height:1.45}
+.gc-scopes{display:flex;gap:8px;margin-top:12px}
+.gsc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding:6px 8px;border-radius:13px;border:1px solid var(--line);background:var(--paper2);font-weight:700;font-size:.93rem;color:var(--accent-ink)}
+.gsc small{font-weight:500;font-size:.74rem;color:var(--ink3)}
+.gsc:active{background:var(--accent-soft)}
+.gsc:disabled{opacity:.5;color:var(--ink3)}
+.gnote{font-size:.8rem;color:var(--ink3);margin:6px 6px 10px;line-height:1.6}
+/* 문제 공통 */
+.gtop{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink3);margin:0 4px 8px}
+.gq{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px 18px 20px;text-align:center}
+.gmean{font-size:1.06rem;font-weight:600;line-height:1.55;word-break:keep-all}
+.gsub{margin-top:8px;font-size:.82rem;color:var(--ink3)}
+@keyframes gshake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.gshake{animation:gshake .34s}
+/* 초성 */
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:2px 0 16px}
+.tgrp{display:flex;gap:6px}
+.tile{min-width:46px;height:52px;padding:0 6px;border-radius:13px;background:var(--paper2);border:1px solid var(--line);font-family:var(--serif);font-size:1.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background .2s,color .2s}
+.tiles.sm .tile{min-width:34px;height:40px;font-size:1.15rem;border-radius:10px;padding:0 4px}
+.tile.got{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.gq.ok .tile{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.gq.bad .tile{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
+.gstat{min-height:1.6em;text-align:center;font-size:.9rem;font-weight:700;margin:10px 4px 6px;color:var(--ink2)}
+.gstat.ok{color:var(--ok)}
+.gstat.bad{color:var(--bad)}
+.gform{display:flex;gap:8px}
+.gform input{flex:1;min-width:0;height:50px;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:0 14px;font-size:18px;outline:none;color:var(--ink)}
+.gform input:focus{border-color:var(--accent)}
+.gform .btn{height:50px;min-width:78px;padding:0 14px}
+.gtools{display:flex;justify-content:space-between;margin-top:8px}
+.gtools button{font-size:.88rem;color:var(--ink2);padding:9px 6px;border-radius:10px}
+.gtools button:active{background:var(--paper2)}
+.gtools button:disabled{opacity:.4}
+/* 빈칸 */
+.gsent{font-family:var(--serif);font-size:1.18rem;line-height:1.8;text-align:left;word-break:keep-all}
+.gblank{display:inline-block;min-width:3.3em;border-bottom:2.5px solid var(--accent);margin:0 3px;padding:0 2px;text-align:center;line-height:1.35;font-weight:700}
+.gblank.ok,.gblank.bad{min-width:0;margin:0 1px;padding:0 1px}
+.gblank.ok{color:var(--ok);border-color:var(--ok)}
+.gblank.bad{color:var(--bad);border-color:var(--bad)}
+.gmeanb{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);text-align:left;font-size:.92rem;color:var(--ink2);line-height:1.55}
+.gmeanb b{font-size:.72rem;color:var(--accent-ink);margin-right:6px;letter-spacing:.04em}
+.gq .gsub.l{text-align:left}
+.gopts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.gopt{min-height:54px;border-radius:15px;background:var(--paper);border:1.5px solid var(--line);font-family:var(--serif);font-size:1.18rem;font-weight:700;padding:8px 14px;color:var(--ink);transition:background .15s,border-color .15s,opacity .15s}
+.gopt:active{background:var(--paper2)}
+.gopt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.gopt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.gopt.dim{opacity:.45}
+.gfb{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}
+.gfr{font-weight:700;font-size:.9rem;margin-bottom:6px}
+.gfb.ok .gfr{color:var(--ok)}
+.gfb.bad .gfr{color:var(--bad)}
+.gfw{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.gfw b{font-family:var(--serif);font-size:1.12rem}
+.gfw .fh{font-family:var(--serif);color:var(--ink3);font-size:.9rem}
+.gfw .fl{font-size:.7rem;font-weight:700;color:var(--ink3);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.gfm{font-size:.92rem;color:var(--ink2);margin-top:1px;line-height:1.5;word-break:keep-all}
+.gfsep{height:1px;background:var(--line);margin:10px 0}
+.gftip{display:flex;gap:6px;align-items:flex-start;margin-top:10px;font-size:.88rem;color:var(--ink2)}
+.gftip svg{flex:none;margin-top:.2em;color:var(--accent-ink)}
+.gnext{width:100%;margin-top:12px;height:52px}
+/* 짝 맞추기 */
+.pwrap{display:flex;flex-direction:column;height:100%;min-height:360px}
+.pgrid{flex:1;min-height:0;display:grid;gap:8px}
+.pc{perspective:900px;border-radius:14px;min-height:0;padding:0}
+.pc .pin{position:relative;display:block;width:100%;height:100%;transition:transform .34s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.pc.up .pin{transform:rotateY(180deg)}
+.pc .pf{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;overflow:hidden}
+.pc .back{background:var(--accent-soft);border:1px solid var(--line);color:var(--accent-ink)}
+.pc .back svg{width:22px;height:22px;opacity:.55}
+.pc .front{background:var(--paper);border:1px solid var(--line);transform:rotateY(180deg);box-shadow:var(--shadow)}
+.pc .pw{font-family:var(--serif);font-size:1.15rem;line-height:1.3;word-break:keep-all}
+.pc .pw.long{font-size:.86rem;line-height:1.4}
+.pc .pm{font-size:.78rem;line-height:1.45;color:var(--ink2);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.pc.mean .front{background:var(--paper2)}
+.pc.done .front{background:var(--ok-soft);border-color:var(--ok)}
+.pc.done .pw,.pc.done .pm{color:var(--ok)}
+@keyframes gpop{0%{transform:scale(1)}45%{transform:scale(1.05)}100%{transform:scale(1)}}
+.pc.done{animation:gpop .32s ease}
+/* 결과 */
+.gscore{text-align:center;padding:16px 0 12px}
+.gnum{font-family:var(--serif);font-size:3rem;font-weight:700;line-height:1.1}
+.gnum small{font-size:1.35rem;color:var(--ink3);font-weight:600}
+.gbig{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1.3}
+.gscore span{display:block;color:var(--ink2);margin-top:6px;font-size:.95rem}
+.gask{background:var(--accent-soft);border-radius:18px;padding:14px 16px;margin:4px 0 16px}
+.ga-t{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--accent-ink);font-size:.84rem}
+.ga-t svg{width:18px;height:18px}
+.gask p{margin:3px 0 10px;font-size:1.02rem;font-weight:700}
+.ga-words{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.gchip{height:36px;padding:0 12px 0 10px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line);font-family:var(--serif);font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:5px;color:var(--ink3)}
+.gchip svg{width:16px;height:16px;opacity:0}
+.gchip.on{border-color:var(--accent);color:var(--accent-ink)}
+.gchip.on svg{opacity:1}
+.ga-btns{display:flex;gap:8px}
+.ga-btns .btn{flex:1}
+.gres .sec-t{margin:16px 4px 8px}
+.tag.hintt{background:var(--paper2);color:var(--ink3);border:1px solid var(--line);flex:none}
+#g-foot .btn{max-width:none}
 .loading{display:flex;align-items:center;justify-content:center;height:100%;color:var(--ink3)}
 </style>
 </head>
@@ -360,6 +478,18 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
 </div>
 
 <!-- 카드 크게 보기 -->
+<!-- 게임 -->
+<div id="game" class="overlay" hidden>
+  <div class="ohead">
+    <button class="x" id="g-back" data-act="g-back" aria-label="게임 고르기로" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <b id="g-title">게임</b>
+    <button class="x" data-act="g-close" aria-label="게임 끝내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="gprog" id="g-prog" hidden><i></i></div>
+  <div class="obody" id="game-body"></div>
+  <div class="ofoot" id="g-foot" hidden></div>
+</div>
+
 <div id="modal" class="overlay" hidden>
   <div class="ohead"><span></span><button class="x" data-act="close-modal" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="obody" id="modal-body"></div>
@@ -398,7 +528,7 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.6.0';
 const DATA_VERSION = '2';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -427,6 +557,7 @@ function defaults() {
     feed: { seed: Math.floor(Math.random() * 2 ** 31), round: 1, roundSeen: {}, hist: [], hp: -1, pos: 0 },
     sync: { url: '', key: '', last: 0, err: '' },
     hintSeen: false,
+    gs: {},                          // 게임 연속 정답 (즐겨찾기 단어만, 이 폰에만 저장)
   };
 }
 let state = defaults();
@@ -441,6 +572,7 @@ function load() {
       state.feed = Object.assign(d.feed, s.feed || {});
       state.sync = Object.assign(d.sync, s.sync || {});
       state.items = s.items || {};
+      state.gs = s.gs && typeof s.gs === 'object' ? s.gs : {};
     }
   } catch (e) { memoryOnly = true; }
 }
@@ -464,7 +596,7 @@ function markSeen(id) {
   if (!it.s) { it.s = now(); changed(); }
   if (state.feed.round > 1) state.feed.roundSeen[id] = 1;
 }
-function setFav(id, f) { const it = touch(id); it.f = f; it.ft = now(); changed(); }
+function setFav(id, f) { const it = touch(id); it.f = f; it.ft = now(); if (f !== 1 && state.gs[id] != null) delete state.gs[id]; changed(); }
 function setKnown(id, k) { const it = touch(id); it.k = k ? 1 : 0; it.kt = now(); changed(); }
 function setMemo(id, text) { const it = touch(id); it.m = text; it.mt = now(); changed(); }
 function changed() { save(); scheduleSync(); }
@@ -821,7 +953,7 @@ function renderFav() {
   $$('[data-act^="fav-tab-"]').forEach(b => b.classList.toggle('on', b.dataset.act === 'fav-tab-' + favTab));
   let h = `<div class="toolbar"><span class="statline">${list.length}개</span>
     <div class="seg"><button data-act="fsort-recent" class="${state.settings.favSort !== 'abc' ? 'on' : ''}">최근</button><button data-act="fsort-abc" class="${state.settings.favSort === 'abc' ? 'on' : ''}">가나다</button></div></div>`;
-  if (favTab === 1 && list.length) h += `<p><button class="btn" style="width:100%" data-act="review-start">복습 시작 (${list.length}개)</button></p>`;
+  if (favTab === 1) h += `<div class="favbtns">${list.length ? `<button class="btn" data-act="review-start">복습 시작 (${list.length}개)</button>` : ''}<button class="btn ghost" data-act="game-open">${IC_GAME}게임</button></div>`;
   if (!list.length) {
     h += favTab === 1
       ? `<div class="empty"><div class="big">${IC_STAR}</div><p>아직 즐겨찾기한 단어가 없어.</p><p class="small">단어 카드에서 별을 누르면 여기 모여.</p></div>`
@@ -873,6 +1005,386 @@ function renderReview() {
   h += `</div>`;
   body.innerHTML = h; body.scrollTop = 0;
 }
+
+/* ================= 게임 ================= */
+const GAME_VERSION = '1';
+const IC_GAME = svgI('<path d="M7.6 7.5h8.8a4.6 4.6 0 0 1 4.5 5.6l-.8 3.6a2.3 2.3 0 0 1-3.9 1.1L14.4 16H9.6l-1.8 1.8a2.3 2.3 0 0 1-3.9-1.1l-.8-3.6a4.6 4.6 0 0 1 4.5-5.6z"/><path d="M8.3 10.6v3.2M6.7 12.2h3.2"/><path d="M15.4 11.2h.01M17.6 13.2h.01" stroke-width="2.4"/>', 19);
+const IC_G_CHO = svgI('<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8.3 8.6h6.9v7.3"/>');
+const IC_G_BLANK = svgI('<path d="M4 6.5h16M4 17.5h10M14.5 12H20"/><rect x="4" y="9.8" width="7.5" height="4.4" rx="1.4"/>');
+const IC_G_PAIR = svgI('<rect x="3" y="6.5" width="9" height="12.5" rx="2.2"/><path d="M12.6 5.3l5.9-.9a2 2 0 0 1 2.3 1.7l1.5 9.7a2 2 0 0 1-1.7 2.3l-4.7.7"/>');
+const IC_SPARK = svgI('<path d="M12 4.5l1.7 4.9 4.8 1.6-4.8 1.7L12 17.5l-1.7-4.8-4.8-1.7 4.8-1.6z"/>');
+const IC_TICK = svgI('<path d="M5 12.5l4.2 4.2L19 7"/>', 16);
+const GAMES = {
+  cho: { name: '초성 퀴즈', desc: '뜻과 초성을 보고 단어를 직접 써 봐. 속담은 길어서 뺐어.', scopes: ['fav', 'seen'], min: 1, n: 10, ic: IC_G_CHO },
+  blank: { name: '예문 빈칸', desc: '예문 속 빈칸에 들어갈 말을 넷 중에서 골라. 관용구·속담은 구절 속 낱말을 맞혀.', scopes: ['fav', 'all'], min: 1, n: 10, ic: IC_G_BLANK },
+  pair: { name: '짝 맞추기', desc: '카드를 두 장씩 뒤집어서 단어와 뜻의 짝을 찾아.', scopes: ['fav', 'all'], min: 3, n: 6, ic: IC_G_PAIR },
+};
+const SCOPE_NAME = { fav: '즐겨찾기', seen: '본 단어', all: '모든 단어' };
+let GQ = null, gqLoading = null, gqErr = false, PHRASES = null;
+let gm = null, gLast = new Set(), gLastSubmit = 0;
+
+function loadGame() {
+  if (GQ) return Promise.resolve(GQ);
+  if (!gqLoading) gqLoading = fetch('game.json?v=' + GAME_VERSION)
+    .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(j => { GQ = new Map(j.q.map(q => [q[0], q])); gqErr = false; return GQ; })
+    .catch(e => { gqLoading = null; throw e; });
+  return gqLoading;
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const isHangul = ch => { const k = ch.charCodeAt(0) - 0xAC00; return k >= 0 && k < 11172; };
+const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const choOf = ch => isHangul(ch) ? CHO[Math.floor((ch.charCodeAt(0) - 0xAC00) / 588)] : ch;
+function hasBatchim(w) { const s = String(w || ''); if (!s) return false; const k = s.charCodeAt(s.length - 1) - 0xAC00; return k >= 0 && k < 11172 && k % 28 !== 0; }
+const iya = w => hasBatchim(w) ? '이야' : '야';
+function meanOf(c) { return c.n || plain(c.s[0] && c.s[0].d); }
+function maskWord(text, c) {
+  let t = String(text || '');
+  const keys = new Set([c.w, c.w.replace(/\s/g, '')]);
+  const st = c.w.replace(/(하다|되다|스럽다|롭다|다)$/, '');
+  if (st.length >= 2) keys.add(st);
+  if (c.c === 3) for (const part of c.w.split(/\s+/)) if (part.length >= 2) keys.add(part); // 관용구: '씀씀이가 후하고 크다' → 크다도 가리기
+  for (const k of [...keys].sort((a, b) => b.length - a.length)) if (k.length >= 2) t = t.split(k).join('○'.repeat(Math.min([...k].length, 4)));
+  return t;
+}
+function posGroup(c) {
+  const p = c.p || '';
+  if (p.startsWith('명사') || p.startsWith('의존')) return 'n';
+  if (p.startsWith('부사')) return 'b';
+  if (p.startsWith('동사')) return 'v';
+  if (p.startsWith('형용사')) return 'a';
+  return p;
+}
+function gameOK(game, c) {
+  if (game === 'cho') return c.c !== 4;
+  if (game === 'blank') return !!(GQ && GQ.has(c.i));
+  return true;
+}
+function gamePool(game, scope) {
+  const out = [];
+  if (scope === 'fav') {
+    for (const [id, it] of Object.entries(state.items)) if (it.f === 1) { const c = BY_ID.get(+id); if (c && gameOK(game, c)) out.push(c); }
+    return out;
+  }
+  const cats = state.settings.cats;
+  for (const c of CARDS) {
+    if (!cats[c.c]) continue;
+    const it = state.items[c.i];
+    if (it && it.k) continue;
+    if (scope === 'seen' && !(it && it.s)) continue;
+    if (gameOK(game, c)) out.push(c);
+  }
+  return out;
+}
+function gameStreak(id, ok, clean) { // 즐겨찾기 단어만: 힌트 없이 한 번에 맞히면 +1, 틀리면 0
+  const it = item(id);
+  if (!it || it.f !== 1) { if (state.gs[id] != null) { delete state.gs[id]; save(); } return; }
+  if (ok && clean) state.gs[id] = (state.gs[id] || 0) + 1;
+  else if (!ok) delete state.gs[id];
+  else return;
+  save();
+}
+
+function openGame() {
+  $('#game').hidden = false;
+  renderGamePick();
+  if (!GQ) loadGame().then(() => { if (!$('#game').hidden && !gm) renderGamePick(); })
+    .catch(() => { gqErr = true; if (!$('#game').hidden && !gm) renderGamePick(); });
+}
+function closeGame() {
+  const a = document.activeElement; if (a && a.blur && a.id === 'g-in') a.blur();
+  $('#game').hidden = true; gm = null;
+  if (tab === 'fav') renderFav();
+}
+function gameHead(title, back, prog) {
+  $('#g-title').textContent = title;
+  $('#g-back').hidden = !back;
+  $('#g-prog').hidden = prog == null;
+  if (prog != null) $('#g-prog i').style.width = Math.round(prog * 1000) / 10 + '%';
+  $('#g-foot').hidden = true;
+}
+function renderGamePick() {
+  const a = document.activeElement; if (a && a.id === 'g-in') a.blur();
+  gm = null;
+  gameHead('게임', false, null);
+  let h = '';
+  for (const key of ['cho', 'blank', 'pair']) {
+    const G = GAMES[key];
+    h += `<div class="gcard" data-game="${key}"><div class="gc-top"><span class="gc-ic">${G.ic}</span><div><b>${G.name}</b><p>${G.desc}</p></div></div><div class="gc-scopes">`;
+    for (const sc of G.scopes) {
+      const wait = key === 'blank' && !GQ;
+      const n = wait ? 0 : gamePool(key, sc).length;
+      const sub = wait ? (gqErr ? '인터넷 연결이 필요해' : '불러오는 중…') : n < G.min ? (n ? `${G.min}개부터 할 수 있어` : '아직 없어') : `${n.toLocaleString()}개`;
+      h += `<button class="gsc" data-act="g-start" data-g="${key}" data-s="${sc}"${wait || n < G.min ? ' disabled' : ''}><span>${SCOPE_NAME[sc]}</span><small>${sub}</small></button>`;
+    }
+    h += '</div></div>';
+  }
+  const cats = state.settings.cats, on = CATS.filter((_, k) => cats[k]);
+  h += `<p class="gnote">${on.length === CATS.length ? '모든 단어·본 단어는 단어 탭에서 고른 종류를 따라가. 지금은 전체야.' : `모든 단어·본 단어는 단어 탭에서 고른 종류만 나와. 지금은 ${on.length ? on.join('·') : '고른 게 없어'}.`}<br>즐겨찾기 단어를 힌트 없이 3번 연속으로 맞히면 외운 단어로 옮길지 물어볼게.</p>`;
+  const body = $('#game-body'); body.innerHTML = h; body.scrollTop = 0;
+}
+function startGame(game, scope) {
+  const G = GAMES[game];
+  const pool = gamePool(game, scope);
+  if (pool.length < G.min) { renderGamePick(); return; }
+  const a = shuffle(pool.slice());
+  a.sort((x, y) => (gLast.has(x.i) ? 1 : 0) - (gLast.has(y.i) ? 1 : 0)); // 바로 전 판 단어는 뒤로
+  const words = a.slice(0, G.n);
+  gLast = new Set(words.map(c => c.i));
+  gm = { game, scope, pool, poolSet: new Set(pool.map(c => c.i)), words, i: 0, res: [], cur: null, asked: false, ready: null };
+  if (game === 'pair') {
+    const cards = [];
+    words.forEach((c, k) => cards.push({ k, t: 'w' }, { k, t: 'm' }));
+    gm.cards = shuffle(cards); gm.open = []; gm.found = 0; gm.moves = 0; gm.lock = false;
+  }
+  $('#game-body').innerHTML = '';
+  renderGame();
+}
+function renderGame() {
+  if (!gm) return renderGamePick();
+  if (gm.game === 'pair') return gm.found >= gm.words.length ? renderGameResult() : renderPair();
+  if (gm.i >= gm.words.length) return renderGameResult();
+  if (gm.game === 'cho') renderCho(); else renderBlank();
+}
+function gameNext() { if (!gm) return; gm.i++; gm.cur = null; renderGame(); }
+function playTitle() { return `${GAMES[gm.game].name} · ${SCOPE_NAME[gm.scope]}`; }
+function gShake(el) { if (!el) return; el.classList.remove('gshake'); void el.offsetWidth; el.classList.add('gshake'); }
+
+/* ---- 초성 퀴즈 ---- */
+function choTiles(c, reveal, show) {
+  const total = [...c.w].filter(isHangul).length;
+  let n = 0;
+  const html = c.w.split(/\s+/).map(part => `<span class="tgrp">${[...part].map(ch => {
+    const h = isHangul(ch), open = !!reveal || !h || n < show;
+    const got = h && !reveal && n < show;
+    if (h) n++;
+    return `<span class="tile${got ? ' got' : ''}">${esc(open ? ch : choOf(ch))}</span>`;
+  }).join('')}</span>`).join('');
+  return `<div class="tiles${total > 5 ? ' sm' : ''}" aria-label="${reveal ? esc(c.w) : '초성'}">${html}</div>`;
+}
+function renderCho() {
+  const c = gm.words[gm.i];
+  if (!gm.cur || gm.cur.id !== c.i) gm.cur = { id: c.i, tries: 0, hint: 0, done: false, ok: false, typed: '' };
+  gameHead(playTitle(), true, gm.i / gm.words.length);
+  const body = $('#game-body');
+  if (!$('#g-form')) {
+    body.innerHTML = `<div class="gtop"><span id="g-num"></span><span id="g-cat"></span></div><div class="gq" id="g-q"></div>
+      <div class="gstat" id="g-stat" aria-live="polite"></div>
+      <form id="g-form" class="gform" autocomplete="off" action="#"><input id="g-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="정답 쓰기" aria-label="정답"><button class="btn keep" id="g-ok" type="submit">확인</button></form>
+      <div class="gtools" id="g-tools"><button type="button" class="keep" data-act="g-hint">한 글자 보기</button><button type="button" class="keep" data-act="g-skip">모르겠어</button></div>`;
+  }
+  body.scrollTop = 0;
+  updateCho();
+  const inp = $('#g-in'); inp.value = '';
+  try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+}
+function updateCho() {
+  const q = gm.cur, c = BY_ID.get(q.id);
+  const total = [...c.w].filter(isHangul).length;
+  $('#g-num').textContent = `${gm.i + 1} / ${gm.words.length}`;
+  $('#g-cat').textContent = `${CATS[c.c]} · ${[...c.w.replace(/\s/g, '')].length}글자`;
+  const reveal = q.done ? (q.ok ? 'ok' : 'bad') : '';
+  const mean = meanOf(c);
+  const sub = q.done ? [state.settings.hanja && c.h ? c.h : '', c.p || ''].filter(Boolean).join(' · ') : '';
+  const box = $('#g-q');
+  box.className = 'gq' + (reveal ? ' ' + reveal : '');
+  box.innerHTML = choTiles(c, reveal, q.hint) + `<div class="gmean">${esc(q.done ? mean : maskWord(mean, c))}</div>` + (sub ? `<div class="gsub">${esc(sub)}</div>` : '');
+  const st = $('#g-stat');
+  if (q.done) { st.className = 'gstat ' + (q.ok ? 'ok' : 'bad'); st.textContent = q.ok ? '맞았어!' : `정답은 ‘${c.w}’${iya(c.w)}.`; }
+  else if (q.tries) { st.className = 'gstat bad'; st.textContent = `‘${q.typed}’ 말고. 한 번 더 써 봐.`; }
+  else { st.className = 'gstat'; st.textContent = q.hint ? `앞 글자를 ${q.hint}개 보여 줬어.` : ''; }
+  $('#g-ok').textContent = q.done ? (gm.i + 1 >= gm.words.length ? '결과 보기' : '다음') : '확인';
+  $('#g-tools').style.visibility = q.done ? 'hidden' : '';
+  $('#g-tools [data-act="g-hint"]').disabled = q.hint >= Math.max(0, total - 1);
+}
+function choSubmit() {
+  if (!gm || gm.game !== 'cho' || !gm.cur) return;
+  const t = Date.now(); if (t - gLastSubmit < 350) return; gLastSubmit = t;
+  const q = gm.cur, c = BY_ID.get(q.id), inp = $('#g-in');
+  if (!inp) return;
+  if (q.done) { gameNext(); return; }
+  const v = inp.value.trim();
+  if (!normalize(v)) { gShake(inp); inp.focus(); return; }
+  if (normalize(v) === normalize(c.w)) choFinish(true);
+  else {
+    q.tries++; q.typed = v;
+    if (q.tries >= 2) choFinish(false);
+    else { updateCho(); gShake(inp); inp.select(); }
+  }
+  inp.focus();
+}
+function choFinish(ok) {
+  const q = gm.cur; if (q.done) return;
+  q.done = true; q.ok = ok;
+  gm.res.push({ id: q.id, ok, hint: q.hint > 0 });
+  gameStreak(q.id, ok, ok && !q.hint && !q.tries);
+  updateCho();
+  $('#g-prog i').style.width = Math.round((gm.i + 1) / gm.words.length * 1000) / 10 + '%';
+}
+function choHint() {
+  if (!gm || gm.game !== 'cho' || !gm.cur || gm.cur.done) return;
+  const c = BY_ID.get(gm.cur.id), total = [...c.w].filter(isHangul).length;
+  if (gm.cur.hint < total - 1) gm.cur.hint++;
+  updateCho();
+  const inp = $('#g-in'); if (inp) inp.focus();
+}
+
+/* ---- 예문 빈칸 ---- */
+const compat = (a, b) => a === b || (a === '되다' && (b === '하다' || b === '')) || (a === '하다' && b === '되다');
+function blankOptions(qd, c) {
+  const [id, tpl, ans, typ] = qd;
+  if (!PHRASES) { PHRASES = new Set(); for (const x of CARDS) if (x.c === 3 || x.c === 4) PHRASES.add(x.w.replace(/\s/g, '')); }
+  const fav = gm.scope === 'fav', pg = posGroup(c), bat = hasBatchim(ans);
+  const sy = new Set((c.sy || []).map(s => String(s).replace(/\s/g, '')));
+  const used = new Set([ans]), out = [];
+  if (c.c === 5 && c.pr) for (const pr of c.pr) { // 헷갈리는 말은 짝꿍을 꼭 보기에
+    const pc = BY_WORD.get(String(pr[0]).replace(/\s/g, '')), pq = pc && GQ.get(pc.i);
+    if (pq && compat(typ, pq[3]) && !used.has(pq[2])) { out.push({ o: pq[2], id: pc.i }); used.add(pq[2]); }
+  }
+  const cands = [];
+  for (const q2 of GQ.values()) {
+    const id2 = q2[0], a2 = q2[2], t2 = q2[3];
+    if (id2 === id || used.has(a2) || !compat(typ, t2)) continue;
+    const c2 = BY_ID.get(id2); if (!c2) continue;
+    if (sy.has(c2.w.replace(/\s/g, ''))) continue;
+    if (typ === 'p' && PHRASES.has(tpl.replace(/\{[^}]*\}/, a2).replace(/\s/g, ''))) continue; // 다른 관용구가 돼 버리면 빼기
+    let s = Math.random() * 1.5;
+    if (t2 === typ) s += 8;
+    if (posGroup(c2) === pg) s += 4;
+    if ((typ === '' || typ === 'p') && hasBatchim(a2) === bat) s += 4; // 조사(이/가, 을/를)로 티 나지 않게
+    if (gm.poolSet.has(id2)) s += fav ? 3 : 0.5;
+    if (c2.c === c.c) s += 1;
+    cands.push([s, a2, id2]);
+  }
+  cands.sort((x, y) => y[0] - x[0]);
+  for (const [, a2, id2] of cands) { if (out.length >= 3) break; if (!used.has(a2)) { out.push({ o: a2, id: id2 }); used.add(a2); } }
+  return shuffle([{ o: ans, id }, ...out.slice(0, 3)]);
+}
+function renderBlank() {
+  const c = gm.words[gm.i], qd = GQ.get(c.i);
+  if (!gm.cur || gm.cur.id !== c.i) gm.cur = { id: c.i, opts: blankOptions(qd, c), pick: null, pickId: null };
+  const q = gm.cur, done = q.pick != null, ok = done && q.pick === qd[2], typ = qd[3];
+  gameHead(playTitle(), true, (gm.i + (done ? 1 : 0)) / gm.words.length);
+  const m = qd[1].match(/^([\s\S]*?)\{([^}]*)\}([\s\S]*)$/) || ['', qd[1], '', ''];
+  const sent = esc(m[1]) + `<span class="gblank${done ? (ok ? ' ok' : ' bad') : ''}">${done ? esc(m[2]) : '​'}</span>` + esc(m[3]);
+  let h = `<div class="gtop"><span>${gm.i + 1} / ${gm.words.length}</span><span>${CATS[c.c]}</span></div>`;
+  h += `<div class="gq"><div class="gsent">${sent}</div>`;
+  if (typ === 'p') h += `<div class="gmeanb"><b>뜻</b>${esc(plain(c.s[0] && c.s[0].d))}</div>`;
+  else if (typ === 'v' && !done) h += `<div class="gsub l">보기는 기본형으로 적었어.</div>`;
+  h += `</div><div class="gopts">`;
+  q.opts.forEach((o, k) => {
+    let cls = 'gopt';
+    if (done) cls += o.o === qd[2] ? ' right' : o.o === q.pick ? ' wrong' : ' dim';
+    h += `<button class="${cls}" data-act="g-opt" data-k="${k}">${esc(o.o)}</button>`;
+  });
+  h += `</div>`;
+  if (done) {
+    const exp = (cc, label) => `<div class="gfw"><b>${esc(cc.w)}</b>${state.settings.hanja && cc.h ? `<span class="fh">${esc(cc.h)}</span>` : ''}${label ? `<span class="fl">${label}</span>` : ''}</div><div class="gfm">${esc(meanOf(cc))}</div>`;
+    h += `<div class="gfb ${ok ? 'ok' : 'bad'}"><div class="gfr">${ok ? '맞았어!' : '아쉬워.'}</div>${exp(c, ok ? '' : '정답')}`;
+    const pc = !ok && typ !== 'p' && BY_ID.get(q.pickId);
+    if (pc) h += `<div class="gfsep"></div>${exp(pc, '고른 말')}`;
+    if (c.t) h += `<div class="gftip">${IC_BULB}<span>${esc(c.t)}</span></div>`;
+    h += `</div><button class="btn gnext" data-act="g-next">${gm.i + 1 >= gm.words.length ? '결과 보기' : '다음'}</button>`;
+  }
+  const body = $('#game-body');
+  body.innerHTML = h;
+  if (!done) body.scrollTop = 0;
+}
+function blankPick(k) {
+  if (!gm || gm.game !== 'blank' || !gm.cur || gm.cur.pick != null) return;
+  const o = gm.cur.opts[k]; if (!o) return;
+  const qd = GQ.get(gm.cur.id), ok = o.o === qd[2];
+  gm.cur.pick = o.o; gm.cur.pickId = o.id;
+  gm.res.push({ id: gm.cur.id, ok });
+  gameStreak(gm.cur.id, ok, ok);
+  renderBlank();
+  const nx = $('#game-body .gnext');
+  if (nx) { const body = $('#game-body'), r = nx.getBoundingClientRect(), br = body.getBoundingClientRect(); if (r.bottom > br.bottom - 8) body.scrollTop += r.bottom - br.bottom + 16; }
+}
+
+/* ---- 짝 맞추기 ---- */
+function renderPair() {
+  gameHead(playTitle(), true, gm.found / gm.words.length);
+  const n = gm.cards.length, cols = n % 3 === 0 ? 3 : 2, rows = Math.ceil(n / cols);
+  let h = `<div class="pwrap"><div class="gtop"><span id="p-moves">뒤집은 횟수 ${gm.moves}</span><span id="p-found">찾은 짝 ${gm.found} / ${gm.words.length}</span></div>
+    <div class="pgrid" style="grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${rows},minmax(0,1fr))">`;
+  gm.cards.forEach((pc, k) => {
+    const c = gm.words[pc.k];
+    const face = pc.t === 'w' ? `<b class="pw${[...c.w].length > 6 ? ' long' : ''}">${esc(c.w)}</b>` : `<span class="pm">${esc(maskWord(meanOf(c), c))}</span>`;
+    h += `<button class="pc${pc.t === 'm' ? ' mean' : ''}${pc.up ? ' up' : ''}${pc.done ? ' done' : ''}" data-act="g-flip" data-k="${k}" aria-label="카드 ${k + 1}"><span class="pin"><span class="pf back">${IC_SPARK}</span><span class="pf front">${face}</span></span></button>`;
+  });
+  h += `</div></div>`;
+  const body = $('#game-body'); body.innerHTML = h; body.scrollTop = 0;
+}
+function setPc(k) {
+  const el = $(`#game-body .pc[data-k="${k}"]`); if (!el || !gm || !gm.cards) return;
+  const pc = gm.cards[k]; el.classList.toggle('up', !!pc.up); el.classList.toggle('done', !!pc.done);
+}
+function pairFlip(k) {
+  if (!gm || gm.game !== 'pair' || gm.lock) return;
+  const pc = gm.cards[k]; if (!pc || pc.up || pc.done) return;
+  pc.up = true; setPc(k);
+  gm.open.push(k);
+  if (gm.open.length < 2) return;
+  const [a, b] = gm.open, g = gm;
+  gm.open = []; gm.moves++;
+  $('#p-moves').textContent = `뒤집은 횟수 ${gm.moves}`;
+  if (gm.cards[a].k === gm.cards[b].k) {
+    gm.cards[a].done = gm.cards[b].done = true; gm.found++;
+    setTimeout(() => { if (gm === g) { setPc(a); setPc(b); } }, 300);
+    $('#p-found').textContent = `찾은 짝 ${gm.found} / ${gm.words.length}`;
+    $('#g-prog i').style.width = Math.round(gm.found / gm.words.length * 1000) / 10 + '%';
+    if (gm.found >= gm.words.length) { gm.lock = true; setTimeout(() => { if (gm === g) { g.lock = false; renderGameResult(); } }, 950); }
+  } else {
+    gm.lock = true;
+    setTimeout(() => { if (gm !== g) return; g.cards[a].up = g.cards[b].up = false; setPc(a); setPc(b); g.lock = false; }, 900);
+  }
+}
+
+/* ---- 결과 ---- */
+function readyWords() { return gm.words.filter(c => (state.gs[c.i] || 0) >= 3 && item(c.i) && item(c.i).f === 1); }
+function renderGameResult() {
+  const a = document.activeElement; if (a && a.id === 'g-in') a.blur();
+  gameHead(playTitle(), true, 1);
+  let h = '<div class="gres">';
+  if (gm.game === 'pair') h += `<div class="gscore"><div class="gbig">다 찾았어!</div><span>${gm.moves}번 뒤집어서 ${gm.words.length}쌍을 다 맞췄어.</span></div>`;
+  else {
+    const ok = gm.res.filter(r => r.ok).length, n = gm.res.length;
+    h += `<div class="gscore"><div class="gnum">${ok}<small> / ${n}</small></div><span>${ok === n ? '다 맞혔어!' : `${n}문제 중 ${ok}개 맞혔어.`}</span></div>`;
+  }
+  const ready = gm.asked ? [] : readyWords();
+  if (ready.length) {
+    if (!gm.ready) gm.ready = new Set(ready.map(c => c.i));
+    h += `<div class="gask"><div class="ga-t">${IC_CHECK}3번 연속으로 맞힌 단어</div><p>외운 단어로 옮길까?</p>
+      <div class="ga-words">${ready.map(c => `<button class="gchip${gm.ready.has(c.i) ? ' on' : ''}" data-act="g-mv-tog" data-id="${c.i}" aria-pressed="${gm.ready.has(c.i)}">${IC_TICK}${esc(c.w)}</button>`).join('')}</div>
+      <div class="ga-btns"><button class="btn ghost" data-act="g-mv-no">아직</button><button class="btn" data-act="g-mv-yes">옮길래</button></div></div>`;
+  }
+  const row = r => { const c = BY_ID.get(r.id); return c ? listRow(c, r.hint ? '<span class="tag hintt">힌트</span>' : '') : ''; };
+  if (gm.game === 'pair') h += `<div class="sec-t">이번 판 단어 ${gm.words.length}</div>` + gm.words.map(c => listRow(c)).join('');
+  else {
+    const wrong = gm.res.filter(r => !r.ok), right = gm.res.filter(r => r.ok);
+    if (wrong.length) h += `<div class="sec-t">틀린 단어 ${wrong.length}</div>` + wrong.map(row).join('');
+    if (right.length) h += `<div class="sec-t">맞힌 단어 ${right.length}</div>` + right.map(row).join('');
+  }
+  h += '</div>';
+  const body = $('#game-body'); body.innerHTML = h; body.scrollTop = 0;
+  const foot = $('#g-foot');
+  foot.innerHTML = `<button class="btn ghost" data-act="g-pick">다른 게임</button><button class="btn" data-act="g-again">한 판 더</button>`;
+  foot.hidden = false;
+}
+function gameMove(yes) {
+  if (!gm || gm.asked) return;
+  const ready = readyWords(), ids = yes ? ready.filter(c => gm.ready && gm.ready.has(c.i)).map(c => c.i) : [];
+  for (const c of ready) if (!ids.includes(c.i)) delete state.gs[c.i];
+  ids.forEach(id => setFav(id, 2));
+  gm.asked = true; save();
+  renderGameResult();
+  if (ids.length) toast(`외운 단어로 ${ids.length}개 옮겼어`, () => { ids.forEach(id => setFav(id, 1)); refreshViews(); }, 'check');
+  else toast('알겠어. 또 3번 연속으로 맞히면 다시 물어볼게', null, 'check');
+}
+function syncGameStars() { $$('#game-body .lstar').forEach(b => { const id = +b.closest('.litem').dataset.id; b.classList.toggle('on', isFav(id)); }); }
+document.addEventListener('submit', e => { if (e.target && e.target.id === 'g-form') { e.preventDefault(); setTimeout(choSubmit, 0); } });
+document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('#game .keep')) e.preventDefault(); });
 
 /* ================= 기록·찾기 ================= */
 let histLimit = 150;
@@ -1117,6 +1629,7 @@ function renderFeedArea() {
   if (list) renderList(); else renderFeed(0);
 }
 function refreshViews(fromSync) {
+  if (!$('#game').hidden) syncGameStars();
   if (tab === 'fav') renderFav();
   if (tab === 'memo') renderMemos();
   if (tab === 'hist') renderHist();
@@ -1245,6 +1758,19 @@ document.addEventListener('click', e => {
     case 'fsort-abc': state.settings.favSort = 'abc'; save(); renderFav(); break;
     case 'review-start': startReview(); break;
     case 'review-again': startReview(); break;
+    case 'game-open': openGame(); break;
+    case 'g-close': closeGame(); break;
+    case 'g-back': case 'g-pick': renderGamePick(); break;
+    case 'g-start': startGame(a.dataset.g, a.dataset.s); break;
+    case 'g-again': if (gm) startGame(gm.game, gm.scope); break;
+    case 'g-hint': choHint(); break;
+    case 'g-skip': if (gm && gm.cur && !gm.cur.done) { choFinish(false); const gi = $('#g-in'); if (gi) gi.focus(); } break;
+    case 'g-opt': blankPick(+a.dataset.k); break;
+    case 'g-next': gameNext(); break;
+    case 'g-flip': pairFlip(+a.dataset.k); break;
+    case 'g-mv-tog': if (gm && gm.ready) { const on = !gm.ready.has(id); if (on) gm.ready.add(id); else gm.ready.delete(id); a.classList.toggle('on', on); a.setAttribute('aria-pressed', on); } break;
+    case 'g-mv-yes': gameMove(true); break;
+    case 'g-mv-no': gameMove(false); break;
     case 'close-review': $('#review').hidden = true; rv = null; renderFav(); break;
     case 'rv-show': rv.shown = true; renderReview(); break;
     case 'rv-again': rv.i++; rv.shown = false; renderReview(); break;
@@ -1298,7 +1824,8 @@ document.addEventListener('keydown', e => {
   if (!$('#memo').hidden && e.key === 'Escape') return closeMemo();
   if (!$('#sheet').hidden && e.key === 'Escape') return closeSheet();
   if (!$('#modal').hidden && e.key === 'Escape') return closeModal();
-  if (tab === 'feed' && state.settings.view === 'card' && $('#modal').hidden && $('#review').hidden && $('#memo').hidden) {
+  if (!$('#game').hidden && e.key === 'Escape') return closeGame();
+  if (tab === 'feed' && state.settings.view === 'card' && $('#modal').hidden && $('#review').hidden && $('#memo').hidden && $('#game').hidden) {
     if (e.key === 'ArrowRight') goNext();
     if (e.key === 'ArrowLeft') goPrev();
   }

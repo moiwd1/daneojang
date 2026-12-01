@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f0ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18151a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="단어장">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>민지의 단어장</title>
+<style>
+:root{
+  --bg:#f8f0ee; --paper:#fffdfc; --paper2:#fbf5f4; --ink:#2d2427; --ink2:#75666b; --ink3:#a3959a;
+  --line:#eddfe0; --accent:#cf6f8f; --accent-ink:#a5486b; --accent-soft:#fbe5ec; --star:#e6a23c;
+  --ok:#4f9775; --ok-soft:#e3f2ea; --shadow:0 10px 30px rgba(120,60,80,.10),0 2px 6px rgba(120,60,80,.06);
+  --serif:"AppleMyungjo","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  --fs:16px; --tabh:62px;
+  --c0:#cf6f8f; --c1:#b5813e; --c2:#6d8fbf; --c3:#5f9e86; --c4:#9a76c2; --c5:#d06a4f;
+}
+html[data-theme="dark"]{
+  --bg:#18151a; --paper:#231f25; --paper2:#2a252c; --ink:#f2eaec; --ink2:#bcaeb3; --ink3:#86787d;
+  --line:#3a3239; --accent:#e78fab; --accent-ink:#f4aec5; --accent-soft:#3e2731; --star:#f0b452;
+  --ok:#7cc4a0; --ok-soft:#1f3a2e; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]){
+    --bg:#18151a; --paper:#231f25; --paper2:#2a252c; --ink:#f2eaec; --ink2:#bcaeb3; --ink3:#86787d;
+    --line:#3a3239; --accent:#e78fab; --accent-ink:#f4aec5; --accent-soft:#3e2731; --star:#f0b452;
+    --ok:#7cc4a0; --ok-soft:#1f3a2e; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
+  -webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+[data-act],label{cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+#app{height:100dvh;display:flex;flex-direction:column}
+#views{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.view.active{display:flex}
+.vhead{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 6px;gap:10px}
+.vhead h2{margin:0;font-size:1.25rem;letter-spacing:-.02em}
+.vbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 24px}
+.seg{display:inline-flex;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{padding:5px 13px;border-radius:999px;font-size:.85rem;color:var(--ink2)}
+.seg button.on{background:var(--paper);color:var(--accent-ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#tabs{height:calc(var(--tabh) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;
+  background:var(--paper);border-top:1px solid var(--line)}
+#tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.72rem;color:var(--ink3)}
+#tabs button svg{width:24px;height:24px}
+#tabs button.on{color:var(--accent-ink);font-weight:700}
+
+/* ---------- 카드 ---------- */
+#feed-wrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 14px 0}
+#card-stage{flex:1;min-height:0;position:relative}
+.card{background:var(--paper);border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--line);
+  padding:22px 22px 26px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#card-stage .card{position:absolute;inset:0;touch-action:pan-y;transition:transform .22s ease,opacity .22s ease}
+#card-stage .card.dragging{transition:none}
+.c-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chip{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff;background:var(--accent);letter-spacing:.02em}
+.chip.k0{background:var(--c0)}.chip.k1{background:var(--c1)}.chip.k2{background:var(--c2)}.chip.k3{background:var(--c3)}.chip.k4{background:var(--c4)}.chip.k5{background:var(--c5)}
+.pos{font-size:.8rem;color:var(--ink3)}
+.badge{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink2)}
+.badge.fav{border-color:transparent;background:#fdf1dc;color:#9b6511}
+html[data-theme="dark"] .badge.fav{background:#3b2f1b;color:#f0c275}
+.hw{font-family:var(--serif);font-size:2.35rem;line-height:1.25;margin:10px 0 2px;letter-spacing:-.01em;word-break:keep-all}
+.hw.long{font-size:1.65rem}
+.hj{font-family:var(--serif);font-size:1.2rem;color:var(--ink2);margin-bottom:8px}
+.hparts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.hparts span{font-size:.82rem;background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:3px 9px;color:var(--ink2)}
+.hparts b{font-family:var(--serif);color:var(--ink);font-size:1rem;margin-right:3px}
+.easy{background:var(--accent-soft);color:var(--ink);border-radius:14px;padding:11px 14px;margin:10px 0 14px;font-size:1.05rem;font-weight:600}
+.easy small{display:block;font-size:.7rem;color:var(--accent-ink);font-weight:700;margin-bottom:2px;letter-spacing:.04em}
+.pairbox{border:1.5px dashed var(--c5);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:.95rem}
+.pairbox .pw{font-weight:700}
+.pairbox .tip{margin-top:6px;color:var(--ink2);font-size:.9rem}
+.sec-t{font-size:.72rem;font-weight:700;color:var(--ink3);letter-spacing:.06em;margin:14px 0 4px}
+ol.senses{margin:0;padding-left:1.3em}
+ol.senses>li{margin:0 0 12px}
+ol.senses.one{list-style:none;padding-left:0}
+.def{margin:0}
+.field{font-size:.7rem;color:var(--ink3);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-right:4px;vertical-align:1px}
+ul.ex{list-style:none;margin:6px 0 0;padding:0}
+ul.ex li{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:5px 0;color:var(--ink2);font-size:.94rem}
+ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
+.lk{cursor:pointer;border-radius:4px}
+.lk:active{background:var(--accent-soft)}
+.lk.cd{text-decoration:underline dotted var(--accent);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.rel{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rel .rl{font-size:.75rem;color:var(--ink3);margin-right:2px}
+.rel button{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--paper2)}
+.rf{margin-top:10px;font-size:.82rem;color:var(--ink3)}
+.hint{font-size:.75rem;color:var(--ink3);margin-top:18px;text-align:center}
+#feed-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 6px 12px}
+.act{min-width:56px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--ink2);font-size:.88rem}
+.act svg{width:24px;height:24px}
+.act:disabled{opacity:.35}
+.act.big{width:62px;height:62px;border-radius:50%;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.act.big.on{color:var(--star)}
+.act.big.on svg{fill:var(--star)}
+.act.know{border:1px solid var(--line);background:var(--paper);padding:0 14px}
+.act.know.on{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+
+/* 목록 */
+.litem{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:0 0 10px;overflow:hidden}
+.litem .lhead{display:flex;align-items:center;gap:10px;padding:12px 14px;width:100%;text-align:left}
+.litem .lw{font-family:var(--serif);font-size:1.15rem;font-weight:700;white-space:nowrap}
+.litem .lhj{font-family:var(--serif);font-size:.85rem;color:var(--ink3);white-space:nowrap}
+.litem .ln{flex:1;min-width:0;font-size:.88rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.litem .lstar{color:var(--ink3);flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.litem .lstar.on{color:var(--star)}
+.litem .lstar.on svg{fill:var(--star)}
+.litem .lbody{padding:0 16px 14px;border-top:1px solid var(--line)}
+.litem .lbody .card{box-shadow:none;border:0;padding:8px 0 0;border-radius:0;overflow:visible}
+.more{display:block;margin:12px auto 30px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.empty{text-align:center;color:var(--ink2);padding:50px 20px}
+.empty .big{font-size:2.6rem;margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:14px;background:var(--accent);color:#fff;font-weight:700}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--ok)}
+.btn.sm{padding:7px 12px;font-size:.88rem;border-radius:11px}
+.btn:disabled{opacity:.5}
+
+/* 즐겨찾기·기록 */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
+.search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:0 0 12px}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:1rem;min-width:0}
+.search svg{width:20px;height:20px;color:var(--ink3);flex:none}
+.dgroup{font-size:.78rem;font-weight:700;color:var(--ink3);margin:16px 4px 6px}
+.statline{font-size:.82rem;color:var(--ink2);margin:0 4px 10px}
+.tag{font-size:.68rem;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.tag.new{background:var(--accent-soft);color:var(--accent-ink)}
+.tag.known{background:var(--ok-soft);color:var(--ok)}
+
+/* 설정 */
+.group{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:0 0 16px;overflow:hidden}
+.group h3{font-size:.8rem;color:var(--ink3);margin:0;padding:12px 16px 4px;letter-spacing:.04em}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.group h3+.row{border-top:0}
+.row .rt{flex:1;min-width:0}
+.row .rs{font-size:.78rem;color:var(--ink3)}
+.sw{position:relative;width:50px;height:30px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.2s}
+.sw span:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+span{background:var(--accent)}
+.sw input:checked+span:before{transform:translateX(20px)}
+.field-in{width:100%;border:1px solid var(--line);background:var(--paper2);border-radius:10px;padding:9px 11px;font-size:.92rem;margin-top:6px}
+.small{font-size:.8rem;color:var(--ink3)}
+.err{color:#c0392b}
+.okc{color:var(--ok)}
+
+/* 겹쳐 뜨는 화면 */
+.overlay{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);
+  animation:up .22s ease}
+@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+.ohead{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 6px}
+.ohead .x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink2)}
+.ohead .x svg{width:26px;height:26px}
+.obody{flex:1;min-height:0;overflow-y:auto;padding:4px 14px calc(16px + env(safe-area-inset-bottom))}
+.ofoot{display:flex;gap:10px;justify-content:center;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+.sheet-bg{position:fixed;inset:0;z-index:40;background:rgba(20,10,15,.35);animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--paper);border-radius:22px 22px 0 0;max-height:72dvh;overflow-y:auto;
+  padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.15);animation:up .2s ease}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.sheet .from{font-size:.8rem;color:var(--ink3)}
+.sheet .lw{font-family:var(--serif);font-size:1.5rem;font-weight:700;margin:2px 0}
+.sheet .lent{border-top:1px solid var(--line);padding:10px 0}
+.sheet .lent:first-of-type{border-top:0}
+.sheet ol{margin:4px 0 0;padding-left:1.2em}
+.sheet .sbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 32px);bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 92px);z-index:60;
+  background:#2d2427;color:#fff;padding:10px 16px;border-radius:14px;font-size:.9rem;display:flex;gap:12px;align-items:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;animation:fade .2s}
+.toast button{color:#ffc0d3;font-weight:700;white-space:nowrap}
+.banner{margin:0 16px 8px;padding:10px 14px;border-radius:14px;background:var(--accent-soft);font-size:.88rem;display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+/* 복습 */
+#review .rv-prog{height:5px;background:var(--line);border-radius:9px;margin:0 16px 10px;overflow:hidden}
+#review .rv-prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+#review .rv-card{min-height:58dvh;display:flex;flex-direction:column}
+#review .front{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 10px}
+#review .front .hw{font-size:2.6rem}
+#review .front .q{font-size:1.25rem;font-weight:600;line-height:1.5}
+#review .rv-btns{display:flex;gap:10px}
+#review .rv-btns .btn{flex:1}
+.loading{display:flex;align-items:center;justify-content:center;height:100%;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="views">
+    <!-- 단어 -->
+    <section id="v-feed" class="view active" aria-label="단어">
+      <div class="vhead">
+        <h2>단어</h2>
+        <div class="seg" role="tablist">
+          <button data-act="view-card" class="on">카드</button>
+          <button data-act="view-list">목록</button>
+        </div>
+      </div>
+      <div id="update-banner" class="banner" hidden><span>새 버전이 있어.</span><button class="btn sm" data-act="reload">새로고침</button></div>
+      <div id="feed-wrap">
+        <div id="card-stage"><div class="loading">단어 불러오는 중…</div></div>
+        <div id="feed-actions">
+          <button class="act" data-act="prev" aria-label="이전 단어"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>이전</button>
+          <button class="act know" data-act="known" aria-label="아는 단어">아는 단어</button>
+          <button class="act big" data-act="fav" aria-label="즐겨찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg></button>
+          <button class="act" data-act="next" aria-label="다음 단어">다음<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div id="list-wrap" class="vbody" hidden></div>
+    </section>
+
+    <!-- 즐겨찾기 -->
+    <section id="v-fav" class="view" aria-label="즐겨찾기">
+      <div class="vhead">
+        <h2>즐겨찾기</h2>
+        <div class="seg">
+          <button data-act="fav-tab-1" class="on">복습 중</button>
+          <button data-act="fav-tab-2">외운 단어</button>
+        </div>
+      </div>
+      <div class="vbody" id="fav-body"></div>
+    </section>
+
+    <!-- 기록 -->
+    <section id="v-hist" class="view" aria-label="기록">
+      <div class="vhead"><h2>기록</h2></div>
+      <div class="vbody" id="hist-body">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="모든 단어에서 찾기 (단어·한자·풀이)" autocomplete="off" enterkeyhint="search"></label>
+        <div id="hist-list"></div>
+      </div>
+    </section>
+
+    <!-- 설정 -->
+    <section id="v-set" class="view" aria-label="설정">
+      <div class="vhead"><h2>설정</h2></div>
+      <div class="vbody" id="set-body"></div>
+    </section>
+  </main>
+
+  <nav id="tabs">
+    <button data-tab="feed" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h5"/></svg>단어</button>
+    <button data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>즐겨찾기</button>
+    <button data-tab="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>기록</button>
+    <button data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button>
+  </nav>
+</div>
+
+<!-- 카드 크게 보기 -->
+<div id="modal" class="overlay" hidden>
+  <div class="ohead"><span></span><button class="x" data-act="close-modal" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="obody" id="modal-body"></div>
+  <div class="ofoot" id="modal-foot"></div>
+</div>
+
+<!-- 복습 -->
+<div id="review" class="overlay" hidden>
+  <div class="ohead">
+    <div class="seg"><button data-act="rv-mode-w" class="on">단어 보고</button><button data-act="rv-mode-m">뜻 보고</button></div>
+    <button class="x" data-act="close-review" aria-label="복습 끝내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="rv-prog"><i></i></div>
+  <div class="obody" id="review-body"></div>
+</div>
+
+<div id="sheet-bg" class="sheet-bg" hidden data-act="close-sheet"></div>
+<div id="sheet" class="sheet" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+'use strict';
+/* ================= 기본 값 ================= */
+const APP_VERSION = '1.0.0';
+const DATA_VERSION = '1';
+const LS_KEY = 'mj-vocab-v1';
+const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
+const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" width="22" height="22"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>';
+const DAY = 86400000;
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const now = () => Date.now();
+const plain = s => String(s || '').replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, '$1');
+
+/* ================= 저장 ================= */
+function defaults() {
+  return {
+    items: {},                       // 카드 id → {s:처음 본 시각, f:0없음/1복습중/2외움, ft, k:아는 단어, kt}
+    settings: { cats: [1, 1, 1, 1, 1, 1], font: 1, theme: 'auto', hanja: true, ex: true, view: 'card', favSort: 'recent' },
+    feed: { seed: Math.floor(Math.random() * 2 ** 31), round: 1, roundSeen: {}, hist: [], hp: -1, pos: 0 },
+    sync: { url: '', key: '', last: 0, err: '' },
+    hintSeen: false,
+  };
+}
+let state = defaults();
+let memoryOnly = false;
+function load() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const s = JSON.parse(raw), d = defaults();
+      state = Object.assign(d, s);
+      state.settings = Object.assign(d.settings, s.settings || {});
+      state.feed = Object.assign(d.feed, s.feed || {});
+      state.sync = Object.assign(d.sync, s.sync || {});
+      state.items = s.items || {};
+    }
+  } catch (e) { memoryOnly = true; }
+}
+let saveTimer = null;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 150);
+}
+function saveNow() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); memoryOnly = false; } catch (e) { memoryOnly = true; }
+}
+window.addEventListener('pagehide', saveNow);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
+
+function item(id) { return state.items[id] || null; }
+function touch(id) { return state.items[id] || (state.items[id] = {}); }
+function isFav(id) { const it = item(id); return !!(it && it.f); }
+function isKnown(id) { const it = item(id); return !!(it && it.k); }
+function markSeen(id) {
+  const it = touch(id);
+  if (!it.s) { it.s = now(); changed(); }
+  if (state.feed.round > 1) state.feed.roundSeen[id] = 1;
+}
+function setFav(id, f) { const it = touch(id); it.f = f; it.ft = now(); changed(); }
+function setKnown(id, k) { const it = touch(id); it.k = k ? 1 : 0; it.kt = now(); changed(); }
+function changed() { save(); scheduleSync(); }
+
+/* ================= 데이터 ================= */
+let CARDS = [], BY_ID = new Map(), BY_WORD = new Map(), ORDER = [];
+let LOOKUP = null, lookupLoading = null;
+async function loadData() {
+  const res = await fetch('words.json?v=' + DATA_VERSION);
+  const data = await res.json();
+  CARDS = data.cards;
+  for (const c of CARDS) {
+    BY_ID.set(c.i, c);
+    const k = c.w.replace(/\s/g, '');
+    if (!BY_WORD.has(k)) BY_WORD.set(k, c);
+  }
+  makeOrder();
+}
+function loadLookup() {
+  if (LOOKUP) return Promise.resolve(LOOKUP);
+  if (!lookupLoading) lookupLoading = fetch('lookup.json?v=' + DATA_VERSION).then(r => r.json()).then(j => (LOOKUP = j)).catch(e => { lookupLoading = null; throw e; });
+  return lookupLoading;
+}
+function rng(seed) { // mulberry32
+  return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function makeOrder() {
+  const r = rng(state.feed.seed + state.feed.round * 7919);
+  ORDER = CARDS.map((_, i) => i);
+  for (let i = ORDER.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ORDER[i], ORDER[j]] = [ORDER[j], ORDER[i]]; }
+}
+const catOn = c => !!state.settings.cats[c.c];
+function eligible(c) {
+  if (!catOn(c)) return false;
+  const it = item(c.i);
+  if (it && it.k) return false;
+  if (state.feed.round === 1) return !(it && it.s);
+  return !state.feed.roundSeen[c.i];
+}
+function upcoming(n, fromPos = state.feed.pos) { // 앞으로 나올 카드들 (표시만, 본 걸로 치지 않음)
+  const out = [], L = ORDER.length;
+  for (let j = 0; j < L && out.length < n; j++) {
+    const c = CARDS[ORDER[(fromPos + j) % L]];
+    if (eligible(c)) out.push(c);
+  }
+  return out;
+}
+
+/* ================= 카드 그리기 ================= */
+function linkify(text) {
+  const parts = String(text || '').split(/(\[\[[^\]]+\]\])/g);
+  return parts.map(p => {
+    const m = p.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/);
+    if (!m) return esc(p);
+    const seg = m[1], lem = m[2] || m[1];
+    const lc = BY_WORD.get(lem);
+    const cd = lc && lc.c !== 5 ? ' cd' : '';
+    return `<span class="lk${cd}" data-l="${esc(lem)}">${esc(seg)}</span>`;
+  }).join('');
+}
+function cardHTML(c, opt = {}) {
+  const st = state.settings, it = item(c.i) || {};
+  const long = c.w.length > 6 ? ' long' : '';
+  let h = `<div class="c-top"><span class="chip k${c.c}">${CATS[c.c]}</span>`;
+  if (c.p) h += `<span class="pos">${esc(c.p)}</span>`;
+  if (it.f === 1) h += `<span class="badge fav">복습 중</span>`;
+  if (it.f === 2) h += `<span class="badge fav">외운 단어</span>`;
+  if (it.k) h += `<span class="badge">아는 단어</span>`;
+  h += `</div><h1 class="hw${long}">${esc(c.w)}</h1>`;
+  if (c.h && st.hanja) h += `<div class="hj">${esc(c.h)}</div>`;
+  if (c.hp && st.hanja) h += `<div class="hparts">${c.hp.map(([ch, m]) => `<span><b>${esc(ch)}</b>${esc(m)}</span>`).join('')}</div>`;
+  if (c.n) h += `<div class="easy"><small>쉬운 풀이</small>${esc(c.n)}</div>`;
+  if (c.pr && c.pr.length) {
+    h += `<div class="pairbox"><div class="small">헷갈리는 짝</div>` +
+      c.pr.map(([w, n]) => `<div><span class="pw">${esc(w)}</span> — ${esc(n)}</div>`).join('') +
+      (c.t ? `<div class="tip">💡 ${esc(c.t)}</div>` : '') + `</div>`;
+  }
+  h += `<div class="sec-t">사전 뜻</div><ol class="senses${c.s.length === 1 ? ' one' : ''}">`;
+  for (const s of c.s) {
+    h += `<li><p class="def">${s.k ? `<span class="field">${esc(s.k)}</span>` : ''}${linkify(s.d)}</p>`;
+    if (st.ex && s.x && s.x.length) {
+      h += `<ul class="ex">` + s.x.map(x => `<li>${linkify(x[0])}${x[1] ? `<cite>— ${esc(x[1])}</cite>` : ''}</li>`).join('') + `</ul>`;
+    }
+    h += `</li>`;
+  }
+  h += `</ol>`;
+  if (c.sy && c.sy.length) h += `<div class="rel"><span class="rl">비슷한말</span>${c.sy.map(w => `<button data-act="word" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`;
+  if (c.an && c.an.length) h += `<div class="rel"><span class="rl">반대말</span>${c.an.map(w => `<button data-act="word" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`;
+  if (c.rf) h += `<div class="rf">${esc(c.rf)}</div>`;
+  if (opt.hint) h += `<div class="hint">뜻풀이나 예문 속 낱말을 누르면 그 뜻이 나와 · 옆으로 밀면 다음 단어</div>`;
+  return h;
+}
+
+/* ================= 단어 탭: 카드 ================= */
+let curId = null;
+function feedCurrent() {
+  const f = state.feed;
+  if (f.hp >= 0 && f.hp < f.hist.length && BY_ID.has(f.hist[f.hp])) return BY_ID.get(f.hist[f.hp]);
+  return null;
+}
+function pushNext() {
+  const f = state.feed, L = ORDER.length;
+  for (let j = 1; j <= L; j++) {
+    const p = (f.pos + j) % L;
+    const c = CARDS[ORDER[p]];
+    if (eligible(c)) {
+      f.pos = p;
+      f.hist.push(c.i);
+      if (f.hist.length > 200) f.hist.splice(0, f.hist.length - 200);
+      f.hp = f.hist.length - 1;
+      return c;
+    }
+  }
+  return null;
+}
+function ensureCard() {
+  let c = feedCurrent();
+  if (!c) {
+    // 처음 열 때: 지금 자리부터 찾기
+    const f = state.feed;
+    const first = CARDS[ORDER[f.pos % ORDER.length]];
+    if (first && eligible(first)) { f.hist.push(first.i); f.hp = f.hist.length - 1; c = first; }
+    else c = pushNext();
+  }
+  return c;
+}
+function renderFeed(dir = 0) {
+  const stage = $('#card-stage');
+  if (state.settings.view === 'list') { renderList(); return; }
+  const c = ensureCard();
+  if (!c) { curId = null; renderRoundEnd(stage); updateActions(); return; }
+  curId = c.i;
+  markSeen(c.i);
+  const old = stage.querySelector('.card');
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = cardHTML(c, { hint: !state.hintSeen });
+  if (!state.hintSeen) { state.hintSeen = true; save(); }
+  if (old && dir) {
+    el.style.transform = `translateX(${dir > 0 ? 40 : -40}px)`; el.style.opacity = '0';
+    old.style.transform = `translateX(${dir > 0 ? -110 : 110}%)`; old.style.opacity = '0';
+    stage.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transform = ''; el.style.opacity = '1'; }));
+    setTimeout(() => old.remove(), 230);
+  } else {
+    stage.innerHTML = ''; stage.appendChild(el);
+  }
+  attachSwipe(el);
+  updateActions();
+  save();
+}
+function renderRoundEnd(stage) {
+  const anyCat = state.settings.cats.some(Boolean);
+  stage.innerHTML = `<div class="card"><div class="empty"><div class="big">🌸</div>
+    <p><b>${state.feed.round === 1 ? '새 단어를 다 봤어!' : '이번 바퀴를 다 돌았어!'}</b></p>
+    <p class="small">${anyCat ? '켜 둔 종류의 단어를 모두 봤어. 한 바퀴 더 돌면 아는 단어로 뺀 것만 빼고 다시 나와.' : '설정에서 단어 종류를 하나 이상 켜 줘.'}</p>
+    <p><button class="btn" data-act="new-round">한 바퀴 더 돌기</button></p>
+    <p><button class="btn ghost sm" data-act="go-set">단어 종류 바꾸기</button></p></div></div>`;
+}
+function updateActions() {
+  const fav = $('[data-act="fav"]'), kn = $('[data-act="known"]');
+  const on = curId != null;
+  fav.classList.toggle('on', on && isFav(curId));
+  kn.classList.toggle('on', on && isKnown(curId));
+  fav.disabled = kn.disabled = !on;
+  $('[data-act="prev"]').disabled = !(state.feed.hp > 0);
+}
+function goNext() {
+  const f = state.feed;
+  if (f.hp < f.hist.length - 1) { f.hp++; }
+  else if (!pushNext()) { f.hp = f.hist.length; }
+  renderFeed(1);
+}
+function goPrev() {
+  const f = state.feed;
+  if (f.hp > 0) { f.hp = Math.min(f.hp, f.hist.length) - 1; renderFeed(-1); }
+}
+function attachSwipe(el) {
+  let sx = 0, sy = 0, dx = 0, lock = null, down = false;
+  el.addEventListener('pointerdown', e => { if (e.button > 0) return; down = true; sx = e.clientX; sy = e.clientY; dx = 0; lock = null; });
+  el.addEventListener('pointermove', e => {
+    if (!down) return;
+    const ddx = e.clientX - sx, ddy = e.clientY - sy;
+    if (lock === null && (Math.abs(ddx) > 10 || Math.abs(ddy) > 10)) {
+      lock = Math.abs(ddx) > Math.abs(ddy) * 1.2 ? 'x' : 'y';
+      if (lock === 'x') { try { el.setPointerCapture(e.pointerId); } catch (_) {} }
+    }
+    if (lock === 'x') { dx = ddx; el.classList.add('dragging'); el.style.transform = `translateX(${dx}px) rotate(${dx / 50}deg)`; }
+  });
+  const end = () => {
+    if (!down) return; down = false; el.classList.remove('dragging');
+    if (lock === 'x' && Math.abs(dx) > 70) { dx < 0 ? goNext() : (state.feed.hp > 0 ? goPrev() : (el.style.transform = '')); }
+    else el.style.transform = '';
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', () => { down = false; el.classList.remove('dragging'); el.style.transform = ''; });
+}
+
+/* ================= 단어 탭: 목록 ================= */
+let listShown = [], listObs = null;
+function renderList() {
+  const wrap = $('#list-wrap');
+  listShown = upcoming(30);
+  wrap.innerHTML = listShown.length ? '' : `<div class="empty"><div class="big">🌸</div><p><b>새 단어를 다 봤어!</b></p><p><button class="btn" data-act="new-round">한 바퀴 더 돌기</button></p></div>`;
+  appendListItems(wrap, listShown);
+  if (listShown.length) wrap.insertAdjacentHTML('beforeend', `<button class="more" data-act="list-more">더 보기</button>`);
+}
+function listItemHTML(c) {
+  const f = isFav(c.i);
+  const note = c.n || plain(c.s[0] && c.s[0].d);
+  return `<div class="litem" data-id="${c.i}"><div class="lhead">
+    <button class="lopen" data-act="list-toggle" style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left">
+    <span class="lw">${esc(c.w)}</span>${c.h && state.settings.hanja ? `<span class="lhj">${esc(c.h)}</span>` : ''}<span class="ln">${esc(note)}</span></button>
+    <button class="lstar${f ? ' on' : ''}" data-act="list-fav" aria-label="즐겨찾기">${STAR}</button></div></div>`;
+}
+function appendListItems(wrap, cards) {
+  const more = wrap.querySelector('.more');
+  const html = cards.map(listItemHTML).join('');
+  if (more) more.insertAdjacentHTML('beforebegin', html); else wrap.insertAdjacentHTML('beforeend', html);
+  if (!listObs && 'IntersectionObserver' in window) {
+    listObs = new IntersectionObserver(ents => {
+      for (const e of ents) if (e.isIntersecting) { const id = +e.target.dataset.id; markSeen(id); listObs.unobserve(e.target); }
+    }, { threshold: 0.9 });
+  }
+  if (listObs) $$('.litem', wrap).forEach(el => { if (!el.dataset.obs) { el.dataset.obs = 1; listObs.observe(el); } });
+}
+function listMore() {
+  const wrap = $('#list-wrap');
+  const have = new Set(listShown.map(c => c.i));
+  const next = [];
+  for (const c of upcoming(listShown.length + 60)) if (!have.has(c.i) && next.length < 30) next.push(c);
+  // 이미 본 것으로 표시돼 빠진 카드도 있을 수 있어 넉넉히 찾음
+  listShown = listShown.concat(next);
+  if (next.length) appendListItems(wrap, next); else { const m = wrap.querySelector('.more'); if (m) m.remove(); }
+}
+
+/* ================= 카드 크게 보기 ================= */
+const modalStack = [];
+function openCard(id, push = true) {
+  const c = BY_ID.get(id); if (!c) return;
+  if (push) modalStack.push(id);
+  $('#modal').hidden = false;
+  $('#modal-body').innerHTML = `<div class="card">${cardHTML(c)}</div>`;
+  $('#modal-body').scrollTop = 0;
+  renderModalFoot(c);
+}
+function renderModalFoot(c) {
+  const it = item(c.i) || {};
+  let h = `<button class="btn ${it.f ? 'ghost' : ''}" data-act="m-fav">${it.f ? '즐겨찾기 빼기' : '즐겨찾기 담기'}</button>`;
+  if (it.f === 1) h += `<button class="btn ok" data-act="m-mem">외웠어</button>`;
+  else if (it.f === 2) h += `<button class="btn ghost" data-act="m-unmem">다시 복습</button>`;
+  else h += `<button class="btn ghost" data-act="m-known">${it.k ? '아는 단어 취소' : '아는 단어'}</button>`;
+  $('#modal-foot').innerHTML = h;
+}
+function closeModal() {
+  modalStack.pop();
+  if (modalStack.length) openCard(modalStack[modalStack.length - 1], false);
+  else { $('#modal').hidden = true; refreshViews(); }
+}
+
+/* ================= 낱말 뜻 보기(바닥 창) ================= */
+async function openLookup(lem, seg) {
+  const sh = $('#sheet');
+  $('#sheet-bg').hidden = false; sh.hidden = false;
+  sh.innerHTML = `<div class="grab"></div><div class="from">${esc(seg && seg !== lem ? seg + ' →' : '')}</div><div class="lw">${esc(lem)}</div><div class="small">찾는 중…</div>`;
+  let data = null;
+  try { const L = await loadLookup(); data = L[lem] || null; } catch (e) { data = null; }
+  const card = BY_WORD.get(lem) || (data && data.c && BY_ID.get(data.c));
+  let h = `<div class="grab"></div><div class="from">${esc(seg && seg !== lem ? seg + ' → 기본형' : '')}</div>`;
+  if (data) {
+    for (const e of data.e) {
+      h += `<div class="lent"><div class="lw">${esc(e.w)} ${e.h ? `<span class="hj" style="font-size:1rem">${esc(e.h)}</span>` : ''}</div><ol>${e.d.map(d => `<li>${esc(d)}</li>`).join('')}</ol></div>`;
+    }
+  } else {
+    h += `<div class="lw">${esc(lem)}</div><p class="small">이 앱 사전에는 없는 낱말이야. 아래 버튼으로 표준국어대사전에서 찾아봐.</p>`;
+  }
+  h += `<div class="sbtns">`;
+  if (card) h += `<button class="btn sm" data-act="lk-card" data-id="${card.i}">이 단어 카드 보기</button>`;
+  h += `<a class="btn ghost sm" href="https://stdict.korean.go.kr/search/searchResult.do?searchKeyword=${encodeURIComponent(lem)}" target="_blank" rel="noopener">표준국어대사전에서 보기</a>`;
+  h += `<button class="btn ghost sm" data-act="close-sheet">닫기</button></div>`;
+  sh.innerHTML = h;
+}
+function closeSheet() { $('#sheet').hidden = true; $('#sheet-bg').hidden = true; }
+
+/* ================= 즐겨찾기 ================= */
+let favTab = 1;
+function favCards(f) {
+  const list = [];
+  for (const [id, it] of Object.entries(state.items)) if (it.f === f && BY_ID.has(+id)) list.push([BY_ID.get(+id), it]);
+  if (state.settings.favSort === 'abc') list.sort((a, b) => a[0].w.localeCompare(b[0].w, 'ko'));
+  else list.sort((a, b) => (b[1].ft || 0) - (a[1].ft || 0));
+  return list.map(x => x[0]);
+}
+function renderFav() {
+  const body = $('#fav-body');
+  const list = favCards(favTab);
+  $$('[data-act^="fav-tab-"]').forEach(b => b.classList.toggle('on', b.dataset.act === 'fav-tab-' + favTab));
+  let h = `<div class="toolbar"><span class="statline">${list.length}개</span>
+    <div class="seg"><button data-act="fsort-recent" class="${state.settings.favSort !== 'abc' ? 'on' : ''}">최근</button><button data-act="fsort-abc" class="${state.settings.favSort === 'abc' ? 'on' : ''}">가나다</button></div></div>`;
+  if (favTab === 1 && list.length) h += `<p><button class="btn" style="width:100%" data-act="review-start">복습 시작 (${list.length}개)</button></p>`;
+  if (!list.length) {
+    h += favTab === 1
+      ? `<div class="empty"><div class="big">☆</div><p>아직 즐겨찾기한 단어가 없어.</p><p class="small">단어 카드에서 별을 누르면 여기 모여.</p></div>`
+      : `<div class="empty"><div class="big">🎓</div><p>외운 단어가 여기 모여.</p><p class="small">복습할 때 '외웠어'를 누르면 이쪽으로 옮겨져.</p></div>`;
+  }
+  h += list.map(c => listRow(c)).join('');
+  body.innerHTML = h;
+}
+function listRow(c, extra = '') {
+  const note = c.n || plain(c.s[0] && c.s[0].d);
+  const f = isFav(c.i);
+  return `<div class="litem" data-id="${c.i}"><div class="lhead">
+    <button data-act="open" data-id="${c.i}" style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left">
+    <span class="lw">${esc(c.w)}</span>${extra}<span class="ln">${esc(note)}</span></button>
+    <button class="lstar${f ? ' on' : ''}" data-act="row-fav" data-id="${c.i}" aria-label="즐겨찾기">${STAR}</button></div></div>`;
+}
+
+/* ================= 복습 ================= */
+let rv = null;
+function startReview() {
+  const list = favCards(1);
+  if (!list.length) return;
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  rv = { list, i: 0, shown: false, mem: 0, mode: rv ? rv.mode : 'w' };
+  $('#review').hidden = false;
+  renderReview();
+}
+function renderReview() {
+  const body = $('#review-body');
+  $$('[data-act^="rv-mode-"]').forEach(b => b.classList.toggle('on', b.dataset.act === 'rv-mode-' + rv.mode));
+  $('#review .rv-prog i').style.width = (rv.i / rv.list.length * 100) + '%';
+  if (rv.i >= rv.list.length) {
+    body.innerHTML = `<div class="empty"><div class="big">🌷</div><p><b>복습 끝!</b></p><p class="small">${rv.list.length}개 중 ${rv.mem}개를 외운 단어로 옮겼어.</p>
+      <p><button class="btn" data-act="review-again">한 번 더</button> <button class="btn ghost" data-act="close-review">닫기</button></p></div>`;
+    return;
+  }
+  const c = rv.list[rv.i];
+  const q = c.n || plain(c.s[0].d);
+  let front;
+  if (rv.mode === 'w') front = `<div class="hw${c.w.length > 6 ? ' long' : ''}">${esc(c.w)}</div>${c.h && state.settings.hanja ? `<div class="hj">${esc(c.h)}</div>` : ''}`;
+  else front = `<div class="small">이 뜻을 가진 말은?</div><div class="q">${esc(q)}</div><div class="small" style="margin-top:8px">${CATS[c.c]} · ${[...c.w].length}글자</div>`;
+  let h = `<div class="small" style="text-align:center">${rv.i + 1} / ${rv.list.length}</div><div class="rv-card">`;
+  if (!rv.shown) {
+    h += `<div class="front">${front}</div><button class="btn" data-act="rv-show" style="width:100%">${rv.mode === 'w' ? '뜻 보기' : '정답 보기'}</button>`;
+  } else {
+    h += `<div class="card" style="margin-bottom:14px">${cardHTML(c)}</div>
+      <div class="rv-btns"><button class="btn ghost" data-act="rv-again">아직 헷갈려</button><button class="btn ok" data-act="rv-mem">외웠어</button></div>`;
+  }
+  h += `</div>`;
+  body.innerHTML = h; body.scrollTop = 0;
+}
+
+/* ================= 기록·찾기 ================= */
+let histLimit = 150;
+function dateLabel(ts) {
+  const d = new Date(ts), t = new Date();
+  const d0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
+  const diff = Math.round((t0 - d0) / DAY);
+  if (diff === 0) return '오늘';
+  if (diff === 1) return '어제';
+  const wd = '일월화수목금토'[d.getDay()];
+  return `${d.getFullYear() !== t.getFullYear() ? d.getFullYear() + '년 ' : ''}${d.getMonth() + 1}월 ${d.getDate()}일 (${wd})`;
+}
+function normalize(s) { return String(s || '').replace(/\s/g, '').toLowerCase(); }
+function renderHist() {
+  const q = normalize($('#q').value);
+  const out = $('#hist-list');
+  if (q) {
+    const res = [];
+    for (const c of CARDS) {
+      const w = normalize(c.w);
+      let score = -1;
+      if (w === q) score = 0; else if (w.startsWith(q)) score = 1; else if (w.includes(q)) score = 2;
+      else if (c.h && c.h.includes(q)) score = 3;
+      else if (q.length >= 2 && normalize(c.n).includes(q)) score = 4;
+      else if (q.length >= 2 && c.s.some(s => normalize(plain(s.d)).includes(q))) score = 5;
+      if (score >= 0) res.push([score, c]);
+    }
+    res.sort((a, b) => a[0] - b[0] || a[1].w.localeCompare(b[1].w, 'ko'));
+    out.innerHTML = res.length
+      ? `<div class="statline">${res.length}개 찾음</div>` + res.slice(0, 120).map(([, c]) => listRow(c, tagFor(c))).join('')
+      : `<div class="empty"><p>‘${esc($('#q').value)}’ 단어가 없어.</p></div>`;
+    return;
+  }
+  const seen = [];
+  for (const [id, it] of Object.entries(state.items)) if (it.s && BY_ID.has(+id)) seen.push([it.s, BY_ID.get(+id)]);
+  seen.sort((a, b) => b[0] - a[0]);
+  const favN = Object.values(state.items).filter(it => it.f).length;
+  let h = `<div class="statline">본 단어 ${seen.length.toLocaleString()} · 즐겨찾기 ${favN} · 전체 ${CARDS.length.toLocaleString()}</div>`;
+  if (!seen.length) h += `<div class="empty"><div class="big">🕰️</div><p>단어를 보면 날짜별로 여기 남아.</p></div>`;
+  let last = '';
+  for (const [ts, c] of seen.slice(0, histLimit)) {
+    const lb = dateLabel(ts);
+    if (lb !== last) { h += `<div class="dgroup">${lb}</div>`; last = lb; }
+    h += listRow(c, tagFor(c, true));
+  }
+  if (seen.length > histLimit) h += `<button class="more" data-act="hist-more">더 보기</button>`;
+  out.innerHTML = h;
+}
+function tagFor(c, inHist) {
+  const it = item(c.i);
+  if (it && it.k) return `<span class="tag known">아는 단어</span>`;
+  if (!inHist && !(it && it.s)) return `<span class="tag new">안 본 단어</span>`;
+  return '';
+}
+
+/* ================= 설정 ================= */
+function renderSet() {
+  const st = state.settings;
+  const counts = CATS.map((_, i) => CARDS.filter(c => c.c === i).length);
+  const knownN = Object.values(state.items).filter(it => it.k).length;
+  const sy = state.sync;
+  let h = `<div class="group"><h3>단어 종류</h3>` + CATS.map((name, i) => `
+    <div class="row"><div class="rt"><span class="chip k${i}" style="margin-right:6px">${name}</span><span class="rs">${counts[i]}개</span></div>
+    <label class="sw"><input type="checkbox" data-set="cat" data-i="${i}" ${st.cats[i] ? 'checked' : ''}><span></span></label></div>`).join('') + `</div>`;
+  h += `<div class="group"><h3>보기</h3>
+    <div class="row"><div class="rt">글씨 크기</div><div class="seg">${['작게', '보통', '크게', '더 크게'].map((t, i) => `<button data-act="font-${i}" class="${st.font === i ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+    <div class="row"><div class="rt">화면</div><div class="seg">${[['auto', '자동'], ['light', '밝게'], ['dark', '어둡게']].map(([v, t]) => `<button data-act="theme-${v}" class="${st.theme === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+    <div class="row"><div class="rt">한자 보이기<div class="rs">한자와 글자별 뜻</div></div><label class="sw"><input type="checkbox" data-set="hanja" ${st.hanja ? 'checked' : ''}><span></span></label></div>
+    <div class="row"><div class="rt">사전 예문 보이기</div><label class="sw"><input type="checkbox" data-set="ex" ${st.ex ? 'checked' : ''}><span></span></label></div>
+  </div>`;
+  h += `<div class="group"><h3>아는 단어</h3>
+    <div class="row"><div class="rt">아는 단어로 뺀 단어<div class="rs">다시 보이게 하고 싶으면 여기서 취소</div></div><button class="btn ghost sm" data-act="known-list">${knownN}개 보기</button></div></div>`;
+  h += `<div class="group"><h3>두 폰 맞추기 (구글 시트)</h3>
+    <div class="row" style="display:block"><div class="rs">아이폰과 갤럭시의 즐겨찾기·본 단어·아는 단어를 똑같이 맞춰. 안내서 대로 구글 시트 주소와 비밀 키를 넣어 줘.</div>
+      <input class="field-in" id="sync-url" placeholder="웹 앱 주소 (https://script.google.com/…/exec)" value="${esc(sy.url)}" autocomplete="off" autocapitalize="off">
+      <input class="field-in" id="sync-key" placeholder="비밀 키" value="${esc(sy.key)}" autocomplete="off" autocapitalize="off">
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn sm" data-act="sync-save">저장하고 맞추기</button>
+        ${sy.url ? `<button class="btn ghost sm" data-act="sync-off">연결 끊기</button>` : ''}
+      </div>
+      <div class="small" id="sync-status" style="margin-top:8px">${syncStatusText()}</div></div></div>`;
+  h += `<div class="group"><h3>백업</h3>
+    <div class="row"><div class="rt">백업 파일 만들기<div class="rs">즐겨찾기·기록·설정을 파일로 저장</div></div><button class="btn ghost sm" data-act="export">만들기</button></div>
+    <div class="row"><div class="rt">백업 불러오기<div class="rs">지금 기록과 합쳐서 불러와</div></div><label class="btn ghost sm">불러오기<input type="file" accept="application/json,.json" data-set="import" class="vh"></label></div>
+    <div class="row"><div class="rt">처음부터 한 바퀴 더<div class="rs">아는 단어만 빼고 다시 섞어서 보여 줘</div></div><button class="btn ghost sm" data-act="new-round">다시 돌기</button></div>
+  </div>`;
+  h += `<div class="group"><h3>정보</h3>
+    <div class="row" style="display:block"><div class="rs">민지의 단어장 ${APP_VERSION} · 단어 ${CARDS.length.toLocaleString()}개${memoryOnly ? ' · <span class="err">이 브라우저에선 저장이 안 돼</span>' : ''}<br>
+    뜻·예문: 국립국어원 「표준국어대사전」(2026년 6월판, CC BY-SA 2.0 KR)<br>
+    한자 훈음: 한국어문회 급수 한자(rycont/hanja-grade-dataset), libhangul 한자 사전<br>
+    쉬운 풀이·헷갈리는 말 팁은 따로 덧붙인 것이라 사전 내용이 아니야.</div></div></div>`;
+  $('#set-body').innerHTML = h;
+}
+function applyLook() {
+  const st = state.settings;
+  document.documentElement.style.setProperty('--fs', [14.5, 16, 17.5, 19.5][st.font] + 'px');
+  if (st.theme === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', st.theme);
+}
+function renderKnownList() {
+  const list = Object.entries(state.items).filter(([id, it]) => it.k && BY_ID.has(+id)).map(([id]) => BY_ID.get(+id));
+  list.sort((a, b) => a.w.localeCompare(b.w, 'ko'));
+  $('#modal').hidden = false; modalStack.push(-1);
+  $('#modal-body').innerHTML = `<h2 style="margin:4px 4px 12px">아는 단어 ${list.length}개</h2>` + (list.length ? list.map(c => `<div class="litem"><div class="lhead"><button data-act="open" data-id="${c.i}" style="display:flex;gap:10px;flex:1;min-width:0;text-align:left;align-items:center"><span class="lw">${esc(c.w)}</span><span class="ln">${esc(c.n || plain(c.s[0].d))}</span></button><button class="btn ghost sm" data-act="unknow" data-id="${c.i}">취소</button></div></div>`).join('') : `<div class="empty"><p>아직 없어.</p></div>`);
+  $('#modal-foot').innerHTML = `<button class="btn ghost" data-act="close-modal">닫기</button>`;
+}
+
+/* ================= 백업 ================= */
+function exportBackup() {
+  const data = { app: 'mj-vocab', v: 1, at: new Date().toISOString(), items: state.items, settings: state.settings };
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  const d = new Date();
+  const name = `단어장백업_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
+  const file = new File([blob], name, { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file], title: name }).catch(() => {});
+  } else {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+}
+function importBackup(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result);
+      if (data.app !== 'mj-vocab' || !data.items) throw new Error('형식');
+      let n = 0;
+      for (const [id, v] of Object.entries(data.items)) { state.items[id] = mergeItem(state.items[id] || {}, v); n++; }
+      changed(); refreshViews(); toast(`백업에서 ${n}개 기록을 합쳤어.`);
+    } catch (e) { toast('이 파일은 단어장 백업이 아니야.'); }
+  };
+  r.readAsText(file);
+}
+
+/* ================= 두 폰 맞추기 ================= */
+function mergeItem(a, b) {
+  const r = {};
+  const w = a.w || b.w; if (w) r.w = w;
+  const sa = +a.s || 0, sb = +b.s || 0;
+  const s = sa && sb ? Math.min(sa, sb) : (sa || sb); if (s) r.s = s;
+  const fa = +a.ft || 0, fb = +b.ft || 0;
+  if (fa || fb) { if (fa >= fb) { r.f = +a.f || 0; r.ft = fa; } else { r.f = +b.f || 0; r.ft = fb; } }
+  const ka = +a.kt || 0, kb = +b.kt || 0;
+  if (ka || kb) { if (ka >= kb) { r.k = +a.k || 0; r.kt = ka; } else { r.k = +b.k || 0; r.kt = kb; } }
+  return r;
+}
+let syncing = false, syncAgain = false, syncTimer = null;
+function scheduleSync() {
+  if (!state.sync.url || !state.sync.key) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => syncNow(), 4000);
+}
+function syncStatusText() {
+  const sy = state.sync;
+  if (!sy.url) return '연결 안 됨 · 이 폰에만 저장 중';
+  if (syncing) return '맞추는 중…';
+  if (sy.err) return `<span class="err">${esc(sy.err)}</span>`;
+  if (sy.last) { const d = new Date(sy.last); return `<span class="okc">연결됨</span> · 마지막으로 맞춘 시각 ${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+  return '연결됨 · 아직 안 맞춤';
+}
+function setSyncStatus() { const el = $('#sync-status'); if (el) el.innerHTML = syncStatusText(); }
+async function syncNow() {
+  const sy = state.sync;
+  if (!sy.url || !sy.key) return false;
+  if (syncing) { syncAgain = true; return false; }
+  syncing = true; setSyncStatus();
+  let ok = false;
+  try {
+    const items = {};
+    for (const [id, it] of Object.entries(state.items)) {
+      if (!it.s && !it.ft && !it.kt) continue;
+      const c = BY_ID.get(+id);
+      items[id] = Object.assign({}, it, c ? { w: c.w } : {});
+    }
+    const res = await fetch(sy.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: sy.key, items }) });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error === 'key' ? '비밀 키가 맞지 않아' : (data.error || '시트에서 오류가 났어'));
+    for (const [id, v] of Object.entries(data.items || {})) {
+      const m = mergeItem(state.items[id] || {}, v);
+      delete m.w;
+      state.items[id] = m;
+    }
+    sy.last = now(); sy.err = ''; ok = true;
+    saveNow();
+  } catch (e) {
+    sy.err = (e && e.message && !/fetch|network|load/i.test(e.message)) ? e.message : '인터넷이 안 되거나 주소가 맞지 않아';
+  }
+  syncing = false; setSyncStatus();
+  if (ok) refreshViews(true);
+  if (syncAgain) { syncAgain = false; scheduleSync(); }
+  return ok;
+}
+
+/* ================= 화면 이동·공통 ================= */
+let tab = 'feed';
+function showTab(t) {
+  tab = t;
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'v-' + t));
+  if (t === 'feed') renderFeedArea();
+  if (t === 'fav') renderFav();
+  if (t === 'hist') renderHist();
+  if (t === 'set') renderSet();
+}
+function renderFeedArea() {
+  const list = state.settings.view === 'list';
+  $('#feed-wrap').hidden = list; $('#list-wrap').hidden = !list;
+  $$('[data-act="view-card"],[data-act="view-list"]').forEach(b => b.classList.toggle('on', (b.dataset.act === 'view-list') === list));
+  if (list) renderList(); else renderFeed(0);
+}
+function refreshViews(fromSync) {
+  if (tab === 'fav') renderFav();
+  if (tab === 'hist') renderHist();
+  if (tab === 'set') renderSet();
+  if (tab === 'feed') {
+    if (state.settings.view === 'card') { if (fromSync && curId != null && isKnown(curId)) goNext(); else updateActions(); }
+    else $$('#list-wrap .lstar').forEach(b => { const id = +b.closest('.litem').dataset.id; b.classList.toggle('on', isFav(id)); });
+  }
+  if (!$('#modal').hidden && modalStack.length && modalStack[modalStack.length - 1] > 0) {
+    const c = BY_ID.get(modalStack[modalStack.length - 1]); if (c) renderModalFoot(c);
+  }
+}
+let toastTimer = null;
+function toast(msg, undo) {
+  const t = $('#toast');
+  t.innerHTML = esc(msg) + (undo ? ` <button data-act="undo">되돌리기</button>` : '');
+  t.hidden = false; t._undo = undo || null;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; t._undo = null; }, undo ? 4000 : 2200);
+}
+function newRound() {
+  state.feed.round++; state.feed.roundSeen = {}; state.feed.hist = []; state.feed.hp = -1; state.feed.pos = 0;
+  makeOrder(); save();
+  showTab('feed'); toast('다시 섞었어. 한 바퀴 더!');
+}
+
+/* ================= 누르기 처리 ================= */
+document.addEventListener('click', e => {
+  const lk = e.target.closest('.lk');
+  if (lk) { openLookup(lk.dataset.l, lk.textContent); return; }
+  const tb = e.target.closest('#tabs button');
+  if (tb) { showTab(tb.dataset.tab); return; }
+  const a = e.target.closest('[data-act]');
+  if (!a) return;
+  const act = a.dataset.act;
+  const id = a.dataset.id ? +a.dataset.id : null;
+  switch (act) {
+    case 'next': goNext(); break;
+    case 'prev': goPrev(); break;
+    case 'fav': {
+      if (curId == null) break;
+      const was = item(curId) && item(curId).f;
+      setFav(curId, was ? 0 : 1); updateActions();
+      const cid = curId;
+      toast(was ? '즐겨찾기에서 뺐어' : '즐겨찾기에 담았어', () => { setFav(cid, was || 0); updateActions(); });
+      break;
+    }
+    case 'known': {
+      if (curId == null) break;
+      const cid = curId;
+      if (isKnown(cid)) { setKnown(cid, 0); updateActions(); break; }
+      setKnown(cid, 1);
+      toast('아는 단어로 뺐어', () => { setKnown(cid, 0); const f = state.feed; const k = f.hist.lastIndexOf(cid); if (k >= 0) { f.hp = k; renderFeed(-1); } });
+      goNext();
+      break;
+    }
+    case 'undo': { const t = $('#toast'); if (t._undo) { const u = t._undo; t._undo = null; t.hidden = true; u(); } break; }
+    case 'view-card': state.settings.view = 'card'; save(); renderFeedArea(); break;
+    case 'view-list': state.settings.view = 'list'; save(); renderFeedArea(); break;
+    case 'list-toggle': {
+      const li = a.closest('.litem'); const cid = +li.dataset.id; const body = li.querySelector('.lbody');
+      if (body) body.remove(); else { li.insertAdjacentHTML('beforeend', `<div class="lbody"><div class="card">${cardHTML(BY_ID.get(cid))}</div></div>`); markSeen(cid); }
+      break;
+    }
+    case 'list-fav': case 'row-fav': {
+      const li = a.closest('.litem'); const cid = id || +li.dataset.id;
+      const was = isFav(cid); setFav(cid, was ? 0 : 1);
+      a.classList.toggle('on', !was);
+      toast(was ? '즐겨찾기에서 뺐어' : '즐겨찾기에 담았어');
+      if (tab === 'fav') renderFav();
+      break;
+    }
+    case 'list-more': listMore(); break;
+    case 'open': openCard(id); break;
+    case 'word': { const c = BY_WORD.get(a.dataset.w.replace(/\s/g, '')); if (c) openCard(c.i); else openLookup(a.dataset.w, a.dataset.w); break; }
+    case 'close-modal': closeModal(); break;
+    case 'm-fav': { const cid = modalStack[modalStack.length - 1]; setFav(cid, isFav(cid) ? 0 : 1); openCard(cid, false); break; }
+    case 'm-mem': { const cid = modalStack[modalStack.length - 1]; setFav(cid, 2); openCard(cid, false); toast('외운 단어로 옮겼어'); break; }
+    case 'm-unmem': { const cid = modalStack[modalStack.length - 1]; setFav(cid, 1); openCard(cid, false); toast('다시 복습 목록에 넣었어'); break; }
+    case 'm-known': { const cid = modalStack[modalStack.length - 1]; setKnown(cid, !isKnown(cid)); openCard(cid, false); break; }
+    case 'lk-card': closeSheet(); openCard(id); break;
+    case 'close-sheet': closeSheet(); break;
+    case 'fav-tab-1': favTab = 1; renderFav(); break;
+    case 'fav-tab-2': favTab = 2; renderFav(); break;
+    case 'fsort-recent': state.settings.favSort = 'recent'; save(); renderFav(); break;
+    case 'fsort-abc': state.settings.favSort = 'abc'; save(); renderFav(); break;
+    case 'review-start': startReview(); break;
+    case 'review-again': startReview(); break;
+    case 'close-review': $('#review').hidden = true; rv = null; renderFav(); break;
+    case 'rv-show': rv.shown = true; renderReview(); break;
+    case 'rv-again': rv.i++; rv.shown = false; renderReview(); break;
+    case 'rv-mem': setFav(rv.list[rv.i].i, 2); rv.mem++; rv.i++; rv.shown = false; renderReview(); break;
+    case 'rv-mode-w': rv.mode = 'w'; rv.shown = false; renderReview(); break;
+    case 'rv-mode-m': rv.mode = 'm'; rv.shown = false; renderReview(); break;
+    case 'hist-more': histLimit += 200; renderHist(); break;
+    case 'known-list': renderKnownList(); break;
+    case 'unknow': setKnown(id, 0); renderKnownList(); modalStack.pop(); break;
+    case 'export': exportBackup(); break;
+    case 'new-round': newRound(); break;
+    case 'go-set': showTab('set'); break;
+    case 'sync-save': {
+      state.sync.url = $('#sync-url').value.trim(); state.sync.key = $('#sync-key').value.trim(); state.sync.err = '';
+      saveNow(); setSyncStatus();
+      if (state.sync.url && state.sync.key) syncNow().then(ok => toast(ok ? '두 폰 맞추기 연결됐어!' : '연결이 안 됐어. 주소와 키를 확인해 줘.'));
+      break;
+    }
+    case 'sync-off': state.sync = { url: '', key: '', last: 0, err: '' }; saveNow(); renderSet(); toast('연결을 끊었어. 기록은 이 폰에 그대로 있어.'); break;
+    case 'reload': location.reload(); break;
+    default:
+      if (act.startsWith('font-')) { state.settings.font = +act.slice(5); applyLook(); save(); renderSet(); }
+      else if (act.startsWith('theme-')) { state.settings.theme = act.slice(6); applyLook(); save(); renderSet(); }
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  const set = el.dataset && el.dataset.set;
+  if (!set) return;
+  if (set === 'cat') {
+    const i = +el.dataset.i;
+    const next = state.settings.cats.slice(); next[i] = el.checked ? 1 : 0;
+    if (!next.some(Boolean)) { el.checked = true; toast('한 종류는 켜 둬야 해'); return; }
+    state.settings.cats = next; save();
+    // 지금 카드가 꺼진 종류면 다음으로
+    const c = feedCurrent();
+    if (c && !catOn(c)) { const f = state.feed; f.hist.length = f.hp + 1; f.hp = f.hist.length - 1; pushNext(); }
+  } else if (set === 'hanja') { state.settings.hanja = el.checked; save(); }
+  else if (set === 'ex') { state.settings.ex = el.checked; save(); }
+  else if (set === 'import') { if (el.files[0]) importBackup(el.files[0]); el.value = ''; }
+});
+let qTimer = null;
+$('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(renderHist, 120); });
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (!$('#sheet').hidden && e.key === 'Escape') return closeSheet();
+  if (!$('#modal').hidden && e.key === 'Escape') return closeModal();
+  if (tab === 'feed' && state.settings.view === 'card' && $('#modal').hidden && $('#review').hidden) {
+    if (e.key === 'ArrowRight') goNext();
+    if (e.key === 'ArrowLeft') goPrev();
+  }
+});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state.sync.url) syncNow(); });
+
+/* ================= 시작 ================= */
+async function start() {
+  load(); applyLook();
+  try { await loadData(); }
+  catch (e) { $('#card-stage').innerHTML = `<div class="card"><div class="empty"><p>단어를 불러오지 못했어.</p><p class="small">인터넷을 확인하고 다시 열어 줘.</p></div></div>`; return; }
+  showTab('feed');
+  if (state.sync.url && state.sync.key) setTimeout(syncNow, 800);
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js');
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        nw && nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) $('#update-banner').hidden = false; });
+      });
+    } catch (e) { /* 미리보기 등에서는 무시 */ }
+  }
+}
+start();
+</script>
+</body>
+</html>

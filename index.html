@@ -298,6 +298,7 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 /* 게임 고르기 */
 .gseg{display:flex;width:100%;margin:0 0 14px}
 .gseg button{flex:1;padding:9px 4px;font-size:.92rem}
+.gcatbar{padding:0 2px 14px;margin-top:-2px}
 .gcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px 12px 15px 14px;margin:0 0 10px;color:var(--ink);transition:background .15s}
 .gcard:active{background:var(--paper2)}
 .gcard:disabled{opacity:.55}
@@ -534,7 +535,7 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.6.1';
+const APP_VERSION = '1.6.2';
 const DATA_VERSION = '2';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -559,7 +560,7 @@ const plain = s => String(s || '').replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, '$
 function defaults() {
   return {
     items: {},                       // 카드 id → {s:처음 본 시각, f:0없음/1복습중/2외움, ft, k:아는 단어, kt}
-    settings: { cats: [1, 1, 1, 1, 1, 1], font: 1, theme: 'auto', tint: 'ink', hanja: true, ex: true, view: 'card', favSort: 'recent', gscope: 'fav' },
+    settings: { cats: [1, 1, 1, 1, 1, 1], font: 1, theme: 'auto', tint: 'ink', hanja: true, ex: true, view: 'card', favSort: 'recent', gscope: 'fav', gcats: [1, 1, 1, 1, 1, 1] },
     feed: { seed: Math.floor(Math.random() * 2 ** 31), round: 1, roundSeen: {}, hist: [], hp: -1, pos: 0 },
     sync: { url: '', key: '', last: 0, err: '' },
     hintSeen: false,
@@ -1071,13 +1072,22 @@ function gameOK(game, c) {
   if (game === 'blank') return !!(GQ && GQ.has(c.i));
   return true;
 }
+function gcatsNow() { const g = state.settings.gcats; return Array.isArray(g) && g.length === CATS.length && g.some(Boolean) ? g : CATS.map(() => 1); }
+function tapGcat(i) {
+  const cats = gcatsNow(), all = cats.every(Boolean);
+  let next;
+  if (i < 0) next = CATS.map(() => 1);
+  else if (all) next = CATS.map((_, j) => (j === i ? 1 : 0));        // 전체일 때 누르면 그것만
+  else { next = cats.slice(); next[i] = next[i] ? 0 : 1; if (!next.some(Boolean)) next = CATS.map(() => 1); }
+  state.settings.gcats = next; save(); renderGamePick();
+}
 function gamePool(game, scope) {
   const out = [];
   if (scope === 'fav') {
     for (const [id, it] of Object.entries(state.items)) if (it.f === 1) { const c = BY_ID.get(+id); if (c && gameOK(game, c)) out.push(c); }
     return out;
   }
-  const cats = state.settings.cats;
+  const cats = gcatsNow();
   for (const c of CARDS) {
     if (!cats[c.c]) continue;
     const it = state.items[c.i];
@@ -1120,6 +1130,11 @@ function renderGamePick() {
   gameHead('게임', false, null);
   const sc = GSCOPES.includes(state.settings.gscope) ? state.settings.gscope : 'fav';
   let h = `<div class="seg gseg" role="tablist">${GSCOPES.map(x => `<button data-act="g-scope" data-s="${x}" class="${x === sc ? 'on' : ''}" aria-selected="${x === sc}">${SCOPE_NAME[x]}</button>`).join('')}</div>`;
+  if (sc !== 'fav') {
+    const gc = gcatsNow(), gall = gc.every(Boolean);
+    h += `<div class="catbar gcatbar"><button class="cchip all${gall ? ' on' : ''}" data-act="g-cat" data-k="-1" aria-pressed="${gall}">전체</button>` +
+      CATS.map((n, i) => `<button class="cchip k${i}${!gall && gc[i] ? ' on' : ''}" data-act="g-cat" data-k="${i}" aria-pressed="${!gall && !!gc[i]}">${n}</button>`).join('') + `</div>`;
+  }
   for (const key of ['cho', 'blank', 'pair']) {
     const G = GAMES[key];
     const wait = key === 'blank' && !GQ;
@@ -1128,9 +1143,7 @@ function renderGamePick() {
     const sub = wait ? (gqErr ? '연결 필요' : '불러오는 중') : ok ? `${n.toLocaleString()}개` : n ? `${G.min}개부터` : '없음';
     h += `<button class="gcard" data-act="g-start" data-g="${key}" data-s="${sc}"${ok ? '' : ' disabled'}><span class="gc-ic">${G.ic}</span><span class="gc-tx"><b>${G.name}</b><span>${G.desc}</span></span><span class="gc-n">${sub}${ok ? IC_GO : ''}</span></button>`;
   }
-  const cats = state.settings.cats, on = CATS.filter((_, k) => cats[k]);
-  const catNote = on.length === CATS.length ? '본 단어·모든 단어는 단어 탭에서 고른 종류를 따라가. 지금은 전체야.' : `본 단어·모든 단어는 단어 탭에서 고른 종류만 나와. 지금은 ${on.length ? on.join('·') : '고른 게 없어'}.`;
-  h += `<p class="gnote">${sc === 'fav' ? '' : catNote + '<br>'}즐겨찾기 단어를 힌트 없이 3번 연속으로 맞히면 외운 단어로 옮길지 물어볼게.</p>`;
+  h += `<p class="gnote">${sc === 'fav' ? '' : '여기서 고른 종류는 게임에만 적용돼. 단어 탭은 그대로야.<br>'}즐겨찾기 단어를 힌트 없이 3번 연속으로 맞히면 외운 단어로 옮길지 물어볼게.</p>`;
   const body = $('#game-body'); body.innerHTML = h; body.scrollTop = 0;
 }
 function startGame(game, scope) {
@@ -1772,6 +1785,7 @@ document.addEventListener('click', e => {
     case 'g-close': closeGame(); break;
     case 'g-back': case 'g-pick': renderGamePick(); break;
     case 'g-start': startGame(a.dataset.g, a.dataset.s); break;
+    case 'g-cat': tapGcat(+a.dataset.k); break;
     case 'g-scope': if (GSCOPES.includes(a.dataset.s)) { state.settings.gscope = a.dataset.s; save(); renderGamePick(); } break;
     case 'g-again': if (gm) startGame(gm.game, gm.scope); break;
     case 'g-hint': choHint(); break;

@@ -537,7 +537,7 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.10.0';
+const APP_VERSION = '1.11.0';
 const DATA_VERSION = '6';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1028,7 +1028,7 @@ const IC_SPARK = svgI('<path d="M12 4.5l1.7 4.9 4.8 1.6-4.8 1.7L12 17.5l-1.7-4.8
 const IC_TICK = svgI('<path d="M5 12.5l4.2 4.2L19 7"/>', 16);
 const GAMES = {
   cho: { name: '초성 퀴즈', desc: '뜻과 초성을 보고 단어를 직접 써 봐. 속담은 길어서 뺐어.', min: 1, n: 10, ic: IC_G_CHO },
-  blank: { name: '예문 빈칸', desc: '예문 속 빈칸에 들어갈 말을 넷 중에서 골라. 관용구·속담은 구절 속 낱말을 맞혀.', min: 1, n: 10, ic: IC_G_BLANK },
+  blank: { name: '예문 빈칸', desc: '예문 속 빈칸에 들어갈 말을 넷 중에서 골라. 막히면 뜻이나 다른 예문을 힌트로 볼 수 있어.', min: 1, n: 10, ic: IC_G_BLANK },
   pair: { name: '짝 맞추기', desc: '카드를 두 장씩 뒤집어서 단어와 뜻의 짝을 찾아.', min: 3, n: 6, ic: IC_G_PAIR },
 };
 const SCOPE_NAME = { fav: '즐겨찾기', seen: '본 단어', all: '모든 단어' };
@@ -1256,10 +1256,42 @@ function choHint() {
 
 /* ---- 예문 빈칸 ---- */
 const compat = (a, b) => a === b || (a === '되다' && (b === '하다' || b === '')) || (a === '하다' && b === '되다');
+// 빈칸 말고 다른 낱말이 하나뿐인 짧은 예문('{도태}가 일어나다.')은 문장만으로 못 고르니 뜻을 처음부터 같이 보여 준다
+function blankShort(tpl) { return String(tpl || '').split(/\s+/).filter(t => t && !t.includes('{') && !t.includes('}')).length <= 1; }
+function wordStem(w) { for (const s of ['스럽다', '롭다', '하다', '되다']) if (w.endsWith(s) && w.length > s.length) return w.slice(0, -s.length); return w; }
+function maskSeg(seg, w, stem) {
+  for (const k of [w, stem]) if (k && seg.startsWith(k)) return '○'.repeat(Math.min([...k].length, 4)) + seg.slice(k.length);
+  let n = 0; while (n < seg.length && n < w.length && seg[n] === w[n]) n++;
+  return '○'.repeat(Math.min(n || [...seg].length, 4)) + (n ? seg.slice(n) : '');
+}
+// 힌트용 '예문 하나 더': 문제에 쓴 예문 말고, 정답을 가린 다른 예문 ({m: 가린 것, p: 원래 문장})
+function blankExtra(c, qd) {
+  const used = String(qd[1]).replace(/[{}]/g, ''), w = c.w.replace(/\s/g, ''), stem = wordStem(w);
+  const keys = new Set([w, stem + '하다', stem + '되다']);
+  const key = w.endsWith('다') ? w.slice(0, -1) : stem;
+  let best = null;
+  for (const s of c.s || []) for (const ex of s.x || []) {
+    const raw = String(ex[0] || ''), p = plain(raw);
+    if (!p || p === used) continue;
+    let m = raw.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (all, seg, lem) => keys.has(String(lem || seg).replace(/\s/g, '')) ? maskSeg(seg, w, stem) : seg);
+    m = maskWord(m, c);
+    if (!m.includes('○') || m.includes(w) || (key.length >= 2 && m.includes(key))) continue;
+    const L = [...p].length, sc = (L >= 12 && L <= 90 ? 1000 : 0) + Math.min(L, 90);
+    if (!best || sc > best.sc) best = { sc, m, p };
+  }
+  return best && { m: best.m, p: best.p };
+}
+function blankHint(kind) {
+  if (!gm || gm.game !== 'blank' || !gm.cur || gm.cur.pick != null) return;
+  if (kind === 'm') gm.cur.hm = true;
+  else if (kind === 'x' && gm.cur.ex) gm.cur.hx = true;
+  else return;
+  renderBlank();
+}
 function blankOptions(qd, c) {
   const [id, tpl, ans, typ] = qd;
   if (!PHRASES) { PHRASES = new Set(); for (const x of CARDS) if (x.c === 3 || x.c === 4) PHRASES.add(x.w.replace(/\s/g, '')); }
-  const fav = gm.scope === 'fav', pg = posGroup(c), bat = hasBatchim(ans);
+  const fav = gm.scope === 'fav', pg = posGroup(c), bat = hasBatchim(ans), la = [...ans].length;
   const sy = new Set((c.sy || []).map(s => String(s).replace(/\s/g, '')));
   const used = new Set([ans]), out = [];
   if (c.c === 5 && c.pr) for (const pr of c.pr) { // 헷갈리는 말은 짝꿍을 꼭 보기에
@@ -1278,6 +1310,10 @@ function blankOptions(qd, c) {
     if (posGroup(c2) === pg) s += 4;
     if ((typ === '' || typ === 'p') && hasBatchim(a2) === bat) s += 4; // 조사(이/가, 을/를)로 티 나지 않게
     if (gm.poolSet.has(id2)) s += fav ? 3 : 0.5;
+    const it2 = state.items[id2];
+    if (it2 && (it2.s || it2.k)) s += 3.5; // 본 단어·아는 단어를 먼저 → 낯선 낱말만 늘어서지 않게
+    const l2 = [...a2].length;
+    if (l2 === la) s += 2.5; else if (Math.abs(l2 - la) === 1) s += 1; // 글자 수도 비슷하게
     if (c2.c === c.c) s += 1;
     cands.push([s, a2, id2]);
   }
@@ -1287,16 +1323,26 @@ function blankOptions(qd, c) {
 }
 function renderBlank() {
   const c = gm.words[gm.i], qd = GQ.get(c.i);
-  if (!gm.cur || gm.cur.id !== c.i) gm.cur = { id: c.i, opts: blankOptions(qd, c), pick: null, pickId: null };
+  if (!gm.cur || gm.cur.id !== c.i) gm.cur = { id: c.i, opts: blankOptions(qd, c), pick: null, pickId: null, hm: false, hx: false, ex: qd[3] === 'p' ? null : blankExtra(c, qd) };
   const q = gm.cur, done = q.pick != null, ok = done && q.pick === qd[2], typ = qd[3];
+  const short = typ !== 'p' && blankShort(qd[1]);
   gameHead(playTitle(), true, (gm.i + (done ? 1 : 0)) / gm.words.length);
   const m = qd[1].match(/^([\s\S]*?)\{([^}]*)\}([\s\S]*)$/) || ['', qd[1], '', ''];
   const sent = esc(m[1]) + `<span class="gblank${done ? (ok ? ' ok' : ' bad') : ''}">${done ? esc(m[2]) : '​'}</span>` + esc(m[3]);
   let h = `<div class="gtop"><span>${gm.i + 1} / ${gm.words.length}</span><span>${CATS[c.c]}</span></div>`;
   h += `<div class="gq"><div class="gsent">${sent}</div>`;
   if (typ === 'p') h += `<div class="gmeanb"><b>뜻</b>${esc(plain(c.s[0] && c.s[0].d))}</div>`;
-  else if (typ === 'v' && !done) h += `<div class="gsub l">보기는 기본형으로 적었어.</div>`;
-  h += `</div><div class="gopts">`;
+  else {
+    if (short || q.hm) h += `<div class="gmeanb" id="g-hm"><b>뜻</b>${esc(done ? meanOf(c) : maskWord(meanOf(c), c))}</div>`;
+    if (q.hx && q.ex) h += `<div class="gmeanb" id="g-hx"><b>예문</b>${esc(done ? q.ex.p : q.ex.m)}</div>`;
+    if (typ === 'v' && !done) h += `<div class="gsub l">보기는 기본형으로 적었어.</div>`;
+  }
+  h += `</div>`;
+  if (!done && typ !== 'p') {
+    const bm = !short && !q.hm, bx = !!q.ex && !q.hx;
+    if (bm || bx) h += `<div class="gtools" id="g-btools">${bm ? '<button type="button" data-act="g-bhint" data-h="m">뜻 보기</button>' : '<span></span>'}${bx ? '<button type="button" data-act="g-bhint" data-h="x">예문 하나 더</button>' : '<span></span>'}</div>`;
+  }
+  h += `<div class="gopts">`;
   q.opts.forEach((o, k) => {
     let cls = 'gopt';
     if (done) cls += o.o === qd[2] ? ' right' : o.o === q.pick ? ' wrong' : ' dim';
@@ -1320,8 +1366,9 @@ function blankPick(k) {
   const o = gm.cur.opts[k]; if (!o) return;
   const qd = GQ.get(gm.cur.id), ok = o.o === qd[2];
   gm.cur.pick = o.o; gm.cur.pickId = o.id;
-  gm.res.push({ id: gm.cur.id, ok });
-  gameStreak(gm.cur.id, ok, ok);
+  const usedHint = !!(gm.cur.hm || gm.cur.hx); // 처음부터 보여 준 뜻은 힌트로 안 센다
+  gm.res.push({ id: gm.cur.id, ok, hint: usedHint });
+  gameStreak(gm.cur.id, ok, ok && !usedHint);
   renderBlank();
   const nx = $('#game-body .gnext');
   if (nx) { const body = $('#game-body'), r = nx.getBoundingClientRect(), br = body.getBoundingClientRect(); if (r.bottom > br.bottom - 8) body.scrollTop += r.bottom - br.bottom + 16; }
@@ -1860,6 +1907,7 @@ document.addEventListener('click', e => {
     case 'g-hint': choHint(); break;
     case 'g-skip': if (gm && gm.cur && !gm.cur.done) { choFinish(false); const gi = $('#g-in'); if (gi) gi.focus(); } break;
     case 'g-opt': blankPick(+a.dataset.k); break;
+    case 'g-bhint': blankHint(a.dataset.h); break;
     case 'g-next': gameNext(); break;
     case 'g-flip': pairFlip(+a.dataset.k); break;
     case 'g-mv-tog': if (gm && gm.ready) { const on = !gm.ready.has(id); if (on) gm.ready.add(id); else gm.ready.delete(id); a.classList.toggle('on', on); a.setAttribute('aria-pressed', on); } break;

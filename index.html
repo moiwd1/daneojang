@@ -319,33 +319,6 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 .gsub{margin-top:8px;font-size:.82rem;color:var(--ink3)}
 @keyframes gshake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .gshake{animation:gshake .34s}
-/* 초성 퀴즈 화면 전용 UI */
-#game .gq{padding:28px 22px 24px;text-align:center}
-#game .gmean{font-family:var(--sans);font-size:1.28rem;font-weight:700;line-height:1.55;margin:18px 0 0}
-#game .g-usage-divider{display:flex;align-items:center;gap:14px;margin:22px 0 16px;color:var(--ink3)}
-#game .g-usage-divider::before,#game .g-usage-divider::after{content:"";height:1px;flex:1;background:var(--line)}
-#game .g-usage-divider svg{width:23px;height:23px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#game .g-usage{display:flex;align-items:flex-start;gap:12px;text-align:left;font-family:var(--sans);font-size:1.05rem;line-height:1.65;color:var(--ink);word-break:keep-all}
-#game .g-usage-label{flex:none;border-radius:999px;background:var(--paper2);padding:2px 12px;font-size:.82rem;font-weight:700;color:var(--ink2)}
-#game .gform{align-items:center;gap:10px;margin-top:18px}
-#game .ginput-wrap{position:relative;display:flex;align-items:center;flex:1;min-width:0;height:58px;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:0 12px 0 16px}
-#game .ginput-wrap:focus-within{border-color:var(--accent)}
-#game .ginput-wrap input{width:100%;height:100%;border:0;background:transparent;border-radius:0;padding:0 8px 0 0;outline:none;font-family:var(--sans);font-size:1.12rem;min-width:0}
-#game .ginput-clear{width:28px;height:28px;flex:none;border-radius:50%;background:var(--paper2);color:var(--ink3);display:flex;align-items:center;justify-content:center}
-#game .ginput-clear svg{width:17px;height:17px}
-#game .gform .btn{height:58px;min-width:104px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.05rem}
-#game .gform .btn svg{width:21px;height:21px;flex:none}
-#game .gtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
-#game .gtools button{min-width:0;min-height:58px;padding:8px 5px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:.83rem;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
-#game .gtools button:active{background:var(--paper2)}
-#game .gtools button svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#game .gtools button:disabled{opacity:.4}
-@media (max-width:359px){
-  #game .gtools{gap:5px}
-  #game .gtools button{font-size:.75rem;gap:4px}
-  #game .gtools button svg{width:19px;height:19px}
-  #game .gform .btn{min-width:88px}
-}
 /* 초성 */
 .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:2px 0 16px}
 .tgrp{display:flex;gap:6px}
@@ -1247,18 +1220,8 @@ function renderCho() {
   if (!$('#g-form')) {
     body.innerHTML = `<div class="gtop"><span id="g-num"></span><span id="g-cat"></span></div><div class="gq" id="g-q"></div>
       <div class="gstat" id="g-stat" aria-live="polite"></div>
-      <form id="g-form" class="gform" autocomplete="off" action="#">
-        <div class="ginput-wrap">
-          <input id="g-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="정답 쓰기" aria-label="정답">
-          <button class="ginput-clear" type="button" data-act="g-clear-input" aria-label="입력 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
-        <button class="btn keep" id="g-ok" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>확인</span></button>
-      </form>
-      <div class="gtools" id="g-tools">
-        <button type="button" class="keep" data-act="g-usage"><svg viewBox="0 0 24 24"><path d="M3.5 5.5c3.2-1.5 6.1-1.2 8.5.8v13c-2.4-2-5.3-2.3-8.5-.8z"/><path d="M20.5 5.5c-3.2-1.5-6.1-1.2-8.5.8v13c2.4-2 5.3-2.3 8.5-.8z"/></svg>쓰임 보기</button>
-        <button type="button" class="keep" data-act="g-hint"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="12" height="13" rx="2"/><path d="M8.5 4.5h10a2 2 0 0 1 2 2v10"/></svg>한 글자 보기</button>
-        <button type="button" class="keep" data-act="g-skip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.8c-1.2 1.1-1.9 1.5-1.9 3"/><path d="M12 17.2h.01"/></svg>모르겠어</button>
-      </div>`;
+      <form id="g-form" class="gform" autocomplete="off" action="#"><input id="g-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="정답 쓰기" aria-label="정답"><button class="btn keep" id="g-ok" type="submit">확인</button></form>
+      <div class="gtools" id="g-tools"><button type="button" class="keep" data-act="g-hint">한 글자 보기</button><button type="button" class="keep" data-act="g-skip">모르겠어</button></div>`;
   }
   body.scrollTop = 0;
   updateCho();
@@ -1275,14 +1238,12 @@ function updateCho() {
   const sub = q.done ? [state.settings.hanja && c.h ? c.h : '', c.p || ''].filter(Boolean).join(' · ') : '';
   const box = $('#g-q');
   box.className = 'gq' + (reveal ? ' ' + reveal : '');
-  const example = c.s && c.s[0] && c.s[0].x && c.s[0].x[0] ? plain(c.s[0].x[0][0]) : '';
-  const usage = example ? `<div class="g-usage-divider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3.2-1.5 6.1-1.2 8.5.8v13c-2.4-2-5.3-2.3-8.5-.8z"/><path d="M20.5 5.5c-3.2-1.5-6.1-1.2-8.5.8v13c2.4-2 5.3-2.3 8.5-.8z"/></svg></div><div class="g-usage"><span class="g-usage-label">쓰임</span><span>${esc(q.done || q.showUsage ? example : maskWord(example, c))}</span></div>` : '';
-  box.innerHTML = choTiles(c, reveal, q.hint) + `<div class="gmean">${esc(q.done ? mean : maskWord(mean, c))}</div>` + usage + (sub ? `<div class="gsub">${esc(sub)}</div>` : '');
+  box.innerHTML = choTiles(c, reveal, q.hint) + `<div class="gmean">${esc(q.done ? mean : maskWord(mean, c))}</div>` + (sub ? `<div class="gsub">${esc(sub)}</div>` : '');
   const st = $('#g-stat');
   if (q.done) { st.className = 'gstat ' + (q.ok ? 'ok' : 'bad'); st.textContent = q.ok ? '맞았어!' : `정답은 ‘${c.w}’${iya(c.w)}.`; }
   else if (q.tries) { st.className = 'gstat bad'; st.textContent = `‘${q.typed}’ 말고. 한 번 더 써 봐.`; }
   else { st.className = 'gstat'; st.textContent = q.hint ? `앞 글자를 ${q.hint}개 보여 줬어.` : ''; }
-  $('#g-ok span').textContent = q.done ? (gm.i + 1 >= gm.words.length ? '결과 보기' : '다음') : '확인';
+  $('#g-ok').textContent = q.done ? (gm.i + 1 >= gm.words.length ? '결과 보기' : '다음') : '확인';
   $('#g-tools').style.visibility = q.done ? 'hidden' : '';
   $('#g-tools [data-act="g-hint"]').disabled = q.hint >= Math.max(0, total - 1);
 }
@@ -1979,8 +1940,6 @@ document.addEventListener('click', e => {
     case 'g-scope': if (GSCOPES.includes(a.dataset.s)) { state.settings.gscope = a.dataset.s; save(); renderGameTab(); } break;
     case 'g-again': if (gm) startGame(gm.game, gm.scope); break;
     case 'g-hint': choHint(); break;
-    case 'g-usage': if (gm && gm.game === 'cho' && gm.cur && !gm.cur.done) { gm.cur.showUsage = true; updateCho(); const gi = $('#g-in'); if (gi) gi.focus(); } break;
-    case 'g-clear-input': { const gi = $('#g-in'); if (gi) { gi.value = ''; gi.focus(); } break; }
     case 'g-skip': if (gm && gm.cur && !gm.cur.done) { choFinish(false); const gi = $('#g-in'); if (gi) gi.focus(); } break;
     case 'g-opt': blankPick(+a.dataset.k); break;
     case 'g-bhint': blankHint(a.dataset.h); break;

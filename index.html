@@ -450,19 +450,26 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
       <div class="vbody" id="fav-body"></div>
     </section>
 
-    <!-- 메모 -->
-    <section id="v-memo" class="view" aria-label="메모">
-      <div class="vhead"><h2>메모</h2></div>
-      <div class="vbody">
+    <!-- 게임 -->
+    <section id="v-game" class="view" aria-label="게임">
+      <div class="vhead"><h2>게임</h2></div>
+      <div class="vbody" id="gtab-body"></div>
+    </section>
+
+    <!-- 기록 (본 단어 · 메모) -->
+    <section id="v-hist" class="view" aria-label="기록">
+      <div class="vhead">
+        <h2>기록</h2>
+        <div class="seg" role="tablist">
+          <button data-act="hist-tab-seen" class="on" aria-selected="true">본 단어</button>
+          <button data-act="hist-tab-memo" aria-selected="false">메모</button>
+        </div>
+      </div>
+      <div class="vbody" id="memo-body" hidden>
         <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input id="mq" type="search" placeholder="메모에서 찾기 (단어·내용)" autocomplete="off" enterkeyhint="search"></label>
         <div id="memo-list"></div>
       </div>
-    </section>
-
-    <!-- 기록 -->
-    <section id="v-hist" class="view" aria-label="기록">
-      <div class="vhead"><h2>기록</h2></div>
       <div class="vbody" id="hist-body">
         <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input id="q" type="search" placeholder="모든 단어에서 찾기 (단어·한자·풀이)" autocomplete="off" enterkeyhint="search"></label>
@@ -480,7 +487,7 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
   <nav id="tabs">
     <button data-tab="feed" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h5"/></svg>단어</button>
     <button data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>즐겨찾기</button>
-    <button data-tab="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 7.5l3 3"/></svg>메모</button>
+    <button data-tab="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 7.5h8.8a4.6 4.6 0 0 1 4.5 5.6l-.8 3.6a2.3 2.3 0 0 1-3.9 1.1L14.4 16H9.6l-1.8 1.8a2.3 2.3 0 0 1-3.9-1.1l-.8-3.6a4.6 4.6 0 0 1 4.5-5.6z"/><path d="M8.3 10.6v3.2M6.7 12.2h3.2"/><path d="M15.4 11.2h.01M17.6 13.2h.01" stroke-width="2.4"/></svg>게임</button>
     <button data-tab="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>기록</button>
     <button data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button>
   </nav>
@@ -537,7 +544,7 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.11.0';
+const APP_VERSION = '1.12.0';
 const DATA_VERSION = '6';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -933,7 +940,7 @@ function afterMemoChange() {
     if (el) { const top = el.scrollTop; el.innerHTML = cardHTML(BY_ID.get(curId)); el.scrollTop = top; }
     updateActions();
   }
-  if (tab === 'memo') renderMemos();
+  if (tab === 'hist' && histTab === 'memo') renderMemos();
 }
 function renderMemos() {
   const q = normalize($('#mq').value);
@@ -962,7 +969,7 @@ function renderFav() {
   $$('[data-act^="fav-tab-"]').forEach(b => b.classList.toggle('on', b.dataset.act === 'fav-tab-' + favTab));
   let h = `<div class="toolbar"><span class="statline">${list.length}개</span>
     <div class="seg"><button data-act="fsort-recent" class="${state.settings.favSort !== 'abc' ? 'on' : ''}">최근</button><button data-act="fsort-abc" class="${state.settings.favSort === 'abc' ? 'on' : ''}">가나다</button></div></div>`;
-  if (favTab === 1) h += `<div class="favbtns">${list.length ? `<button class="btn" data-act="review-start">복습 시작 (${list.length}개)</button>` : ''}<button class="btn ghost" data-act="game-open">${IC_GAME}게임</button></div>`;
+  if (favTab === 1 && list.length) h += `<div class="favbtns"><button class="btn" data-act="review-start">복습 시작 (${list.length}개)</button></div>`;
   if (!list.length) {
     h += favTab === 1
       ? `<div class="empty"><div class="big">${IC_STAR}</div><p>아직 즐겨찾기한 단어가 없어.</p><p class="small">단어 카드에서 별을 누르면 여기 모여.</p></div>`
@@ -1081,7 +1088,7 @@ function tapGcat(i) {
   if (i < 0) next = CATS.map(() => 1);
   else if (all) next = CATS.map((_, j) => (j === i ? 1 : 0));        // 전체일 때 누르면 그것만
   else { next = cats.slice(); next[i] = next[i] ? 0 : 1; if (!next.some(Boolean)) next = CATS.map(() => 1); }
-  state.settings.gcats = next; save(); renderGamePick();
+  state.settings.gcats = next; save(); renderGameTab();
 }
 function gamePool(game, scope) {
   const out = [];
@@ -1108,28 +1115,27 @@ function gameStreak(id, ok, clean) { // 즐겨찾기 단어만: 힌트 없이 �
   save();
 }
 
-function openGame() {
-  $('#game').hidden = false;
-  renderGamePick();
-  if (!GQ) loadGame().then(() => { if (!$('#game').hidden && !gm) renderGamePick(); })
-    .catch(() => { gqErr = true; if (!$('#game').hidden && !gm) renderGamePick(); });
+function openGame() { showTab('game'); }
+function openGameTab() {
+  renderGameTab();
+  if (!GQ) loadGame().then(() => { gqErr = false; if (tab === 'game' && $('#game').hidden) renderGameTab(); })
+    .catch(() => { gqErr = true; if (tab === 'game' && $('#game').hidden) renderGameTab(); });
 }
 function closeGame() {
   const a = document.activeElement; if (a && a.blur && a.id === 'g-in') a.blur();
   $('#game').hidden = true; gm = null;
   if (tab === 'fav') renderFav();
+  if (tab === 'game') renderGameTab();
 }
 function gameHead(title, back, prog) {
   $('#g-title').textContent = title;
-  $('#g-back').hidden = !back;
+  $('#g-back').hidden = true; // 고르는 화면은 게임 탭에 있어서, 하는 중엔 닫기(X)만
   $('#g-prog').hidden = prog == null;
   if (prog != null) $('#g-prog i').style.width = Math.round(prog * 1000) / 10 + '%';
   $('#g-foot').hidden = true;
 }
-function renderGamePick() {
-  const a = document.activeElement; if (a && a.id === 'g-in') a.blur();
-  gm = null;
-  gameHead('게임', false, null);
+function renderGameTab() {
+  const body = $('#gtab-body'); if (!body) return;
   const sc = GSCOPES.includes(state.settings.gscope) ? state.settings.gscope : 'fav';
   let h = `<div class="seg gseg" role="tablist">${GSCOPES.map(x => `<button data-act="g-scope" data-s="${x}" class="${x === sc ? 'on' : ''}" aria-selected="${x === sc}">${SCOPE_NAME[x]}</button>`).join('')}</div>`;
   if (sc !== 'fav') {
@@ -1146,12 +1152,12 @@ function renderGamePick() {
     h += `<button class="gcard" data-act="g-start" data-g="${key}" data-s="${sc}"${ok ? '' : ' disabled'}><span class="gc-ic">${G.ic}</span><span class="gc-tx"><b>${G.name}</b><span>${G.desc}</span></span><span class="gc-n">${sub}${ok ? IC_GO : ''}</span></button>`;
   }
   h += `<p class="gnote">${sc === 'fav' ? '' : '여기서 고른 종류는 게임에만 적용돼. 단어 탭은 그대로야.<br>'}즐겨찾기 단어를 힌트 없이 3번 연속으로 맞히면 외운 단어로 옮길지 물어볼게.</p>`;
-  const body = $('#game-body'); body.innerHTML = h; body.scrollTop = 0;
+  const top = body.scrollTop; body.innerHTML = h; body.scrollTop = top;
 }
 function startGame(game, scope) {
   const G = GAMES[game];
   const pool = gamePool(game, scope);
-  if (pool.length < G.min) { renderGamePick(); return; }
+  if (pool.length < G.min) { renderGameTab(); return; }
   const a = shuffle(pool.slice());
   a.sort((x, y) => (gLast.has(x.i) ? 1 : 0) - (gLast.has(y.i) ? 1 : 0)); // 바로 전 판 단어는 뒤로
   const words = a.slice(0, G.n);
@@ -1162,11 +1168,12 @@ function startGame(game, scope) {
     words.forEach((c, k) => cards.push({ k, t: 'w' }, { k, t: 'm' }));
     gm.cards = shuffle(cards); gm.open = []; gm.found = 0; gm.moves = 0; gm.lock = false;
   }
+  $('#game').hidden = false;
   $('#game-body').innerHTML = '';
   renderGame();
 }
 function renderGame() {
-  if (!gm) return renderGamePick();
+  if (!gm) return closeGame();
   if (gm.game === 'pair') return gm.found >= gm.words.length ? renderGameResult() : renderPair();
   if (gm.i >= gm.words.length) return renderGameResult();
   if (gm.game === 'cho') renderCho(); else renderBlank();
@@ -1663,9 +1670,16 @@ function showTab(t) {
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'v-' + t));
   if (t === 'feed') renderFeedArea();
   if (t === 'fav') renderFav();
-  if (t === 'hist') renderHist();
+  if (t === 'game') openGameTab();
+  if (t === 'hist') renderHistArea();
   if (t === 'set') renderSet();
-  if (t === 'memo') renderMemos();
+}
+let histTab = 'seen';
+function renderHistArea() {
+  $$('[data-act^="hist-tab-"]').forEach(b => { const on = b.dataset.act === 'hist-tab-' + histTab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  $('#hist-body').hidden = histTab !== 'seen';
+  $('#memo-body').hidden = histTab !== 'memo';
+  if (histTab === 'memo') renderMemos(); else renderHist();
 }
 function renderCatbar() {
   const cats = state.settings.cats, all = cats.every(Boolean);
@@ -1703,8 +1717,8 @@ function renderFeedArea() {
 function refreshViews(fromSync) {
   if (!$('#game').hidden) syncGameStars();
   if (tab === 'fav') renderFav();
-  if (tab === 'memo') renderMemos();
-  if (tab === 'hist') renderHist();
+  if (tab === 'hist') { if (histTab === 'memo') renderMemos(); else renderHist(); }
+  if (tab === 'game' && $('#game').hidden) renderGameTab();
   if (tab === 'set') renderSet();
   if (tab === 'feed') {
     if (state.settings.view === 'card') { if (fromSync && curId != null && isKnown(curId)) goNext(); else updateActions(); }
@@ -1898,11 +1912,12 @@ document.addEventListener('click', e => {
     case 'review-start': startReview(); break;
     case 'review-again': startReview(); break;
     case 'game-open': openGame(); break;
+    case 'hist-tab-seen': case 'hist-tab-memo': histTab = act.slice(9); renderHistArea(); break;
     case 'g-close': closeGame(); break;
-    case 'g-back': case 'g-pick': renderGamePick(); break;
+    case 'g-back': case 'g-pick': closeGame(); break;
     case 'g-start': startGame(a.dataset.g, a.dataset.s); break;
     case 'g-cat': tapGcat(+a.dataset.k); break;
-    case 'g-scope': if (GSCOPES.includes(a.dataset.s)) { state.settings.gscope = a.dataset.s; save(); renderGamePick(); } break;
+    case 'g-scope': if (GSCOPES.includes(a.dataset.s)) { state.settings.gscope = a.dataset.s; save(); renderGameTab(); } break;
     case 'g-again': if (gm) startGame(gm.game, gm.scope); break;
     case 'g-hint': choHint(); break;
     case 'g-skip': if (gm && gm.cur && !gm.cur.done) { choFinish(false); const gi = $('#g-in'); if (gi) gi.focus(); } break;

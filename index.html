@@ -537,7 +537,7 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.8.1';
 const DATA_VERSION = '4';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1690,7 +1690,7 @@ function toast(msg, undo, icon) {
     + (undo ? `<button class="t-undo" data-act="undo">${UNDO_SVG}<span>되돌리기</span></button><i class="t-bar" style="animation-duration:${dur}ms"></i>` : '');
   t._undo = undo || null;
   clearTimeout(toastTimer); clearTimeout(t._outTimer);
-  t.classList.remove('out', 'drag'); resetToastStyle();
+  t._flying = false; t.classList.remove('out', 'drag'); resetToastStyle();
   t._end = Date.now() + dur;
   placeToast(t);
   t.hidden = false;
@@ -1698,15 +1698,17 @@ function toast(msg, undo, icon) {
   toastTimer = setTimeout(hideToast, dur);
 }
 function resetToastStyle() { const t = $('#toast'); t.style.transform = ''; t.style.opacity = ''; t.style.transition = ''; }
-/* 알림 상자: 옆으로 밀어서 치우기 (살짝 밀다 놓으면 제자리로) */
+/* 알림 상자: 옆으로 밀어서 치우기 (살짝 밀다 놓으면 제자리로)
+   한 번 잡으면 상자가 다시 뜰 때까지 'drag'를 그대로 둬. 'drag'를 떼면 처음 뜨는 움직임(toastIn)이
+   처음부터 다시 돌아서, 밀어 치운 상자가 가운데에 한 번 더 떴다가 사라지기 때문이야. */
 (function () {
   const t = document.getElementById('toast');
   if (!t) return;
-  let sx = 0, sy = 0, dx = 0, st = 0, pid = null, down = false, drag = false;
+  let sx = 0, sy = 0, dx = 0, pid = null, down = false, drag = false, vx = 0, lx = 0, lt = 0;
   const bar = () => t.querySelector('.t-bar');
   t.addEventListener('pointerdown', e => {
-    if (t.hidden || t.classList.contains('out') || e.button > 0) return;
-    down = true; drag = false; pid = e.pointerId; sx = e.clientX; sy = e.clientY; dx = 0; st = Date.now();
+    if (t.hidden || t.classList.contains('out') || t._flying || e.button > 0) return;
+    down = true; drag = false; pid = e.pointerId; sx = lx = e.clientX; sy = e.clientY; dx = 0; vx = 0; lt = performance.now();
     clearTimeout(toastTimer);                                   // 잡고 있는 동안은 안 사라지게
     t._left = Math.max(800, (t._end || 0) - Date.now());
     const b = bar(); if (b) b.style.animationPlayState = 'paused';
@@ -1714,6 +1716,9 @@ function resetToastStyle() { const t = $('#toast'); t.style.transform = ''; t.st
   t.addEventListener('pointermove', e => {
     if (!down || e.pointerId !== pid) return;
     const mx = e.clientX - sx, my = e.clientY - sy;
+    const now = performance.now();
+    if (now > lt) vx = 0.7 * ((e.clientX - lx) / (now - lt)) + 0.3 * vx;   // 손가락 빠르기 (px/ms)
+    lx = e.clientX; lt = now;
     if (!drag) {
       if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(my)) return;
       drag = true; t.classList.add('drag');
@@ -1727,20 +1732,30 @@ function resetToastStyle() { const t = $('#toast'); t.style.transform = ''; t.st
   function release(e) {
     if (!down || (e && e.pointerId !== pid)) return;
     down = false;
-    t.classList.remove('drag');
-    if (drag) t._swiped = Date.now();                           // 민 뒤에 따라오는 '누름'은 무시
-    const fast = Math.abs(dx) / Math.max(1, Date.now() - st) > 0.45;
-    if (drag && (Math.abs(dx) > t.offsetWidth * 0.28 || (fast && Math.abs(dx) > 30))) {
-      t._undo = null; clearTimeout(toastTimer); clearTimeout(t._outTimer);
-      t.style.transition = 'transform .18s ease-out, opacity .18s ease-out';
-      t.style.transform = `translateX(${dx > 0 ? 1 : -1}00%) translateX(${dx > 0 ? 24 : -24}px)`;
-      t.style.opacity = '0';
-      t._outTimer = setTimeout(() => { t.hidden = true; resetToastStyle(); }, 190);
+    const b = bar();
+    if (!drag) {                                                // 그냥 누른 거면 하던 대로
+      if (b) b.style.animationPlayState = '';
+      t._end = Date.now() + t._left;
+      toastTimer = setTimeout(hideToast, t._left);
       return;
     }
-    t.style.transition = 'transform .2s cubic-bezier(.2,.8,.2,1), opacity .2s';
+    t._swiped = Date.now();                                     // 민 뒤에 따라오는 '누름'은 무시
+    if (performance.now() - lt > 90) vx = 0;                   // 멈췄다가 놓으면 던진 게 아니야
+    const w = t.offsetWidth, dir = dx > 0 ? 1 : -1;
+    const flung = Math.abs(vx) > 0.45 && Math.sign(vx) === dir && Math.abs(dx) > 30;
+    if (Math.abs(dx) > w * 0.28 || flung) {
+      t._undo = null; t._flying = true; clearTimeout(toastTimer); clearTimeout(t._outTimer);
+      const to = dir * (w + 24);
+      const ms = Math.round(Math.min(240, Math.max(140, Math.abs(to - dx) / Math.max(Math.abs(vx), 1.2))));
+      t.style.transition = `transform ${ms}ms cubic-bezier(.25,.8,.35,1), opacity ${ms}ms linear`;
+      t.style.transform = `translateX(${to}px)`;
+      t.style.opacity = '0';
+      t._outTimer = setTimeout(() => { t.hidden = true; t._flying = false; t.classList.remove('drag'); resetToastStyle(); }, ms + 20);
+      return;
+    }
+    t.style.transition = 'transform .22s cubic-bezier(.2,.8,.2,1), opacity .22s';   // 제자리로 쏙
     t.style.transform = ''; t.style.opacity = '';
-    const b = bar(); if (b) b.style.animationPlayState = '';
+    if (b) b.style.animationPlayState = '';
     t._end = Date.now() + t._left;
     toastTimer = setTimeout(hideToast, t._left);
   }
@@ -1749,11 +1764,12 @@ function resetToastStyle() { const t = $('#toast'); t.style.transform = ''; t.st
 })();
 function hideToast() {
   const t = $('#toast');
-  if (t.hidden) return;
+  if (t.hidden || t._flying) return;
   t._undo = null; clearTimeout(toastTimer);
+  t.classList.remove('drag');                                    // 잡았던 상자도 사라질 땐 흐려지며 내려가게
   t.classList.add('out');
   clearTimeout(t._outTimer);
-  t._outTimer = setTimeout(() => { t.hidden = true; t.classList.remove('out'); }, 180);
+  t._outTimer = setTimeout(() => { t.hidden = true; t.classList.remove('out'); resetToastStyle(); }, 180);
 }
 function newRound() {
   state.feed.round++; state.feed.roundSeen = {}; state.feed.hist = []; state.feed.hp = -1; state.feed.pos = 0;

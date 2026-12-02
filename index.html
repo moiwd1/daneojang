@@ -380,6 +380,28 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 .gopt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 .gopt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .gopt.dim{opacity:.45}
+
+/* 예문 빈칸 전용 UI: 초성 퀴즈 등 다른 게임에는 영향 없음 */
+#game .gq.blank-q{padding:24px 22px 22px;text-align:left}
+#game .blank-q .gsent{font-size:1.18rem;line-height:1.8}
+#game .blank-q .gmeanb.blank-info{display:flex;align-items:flex-start;gap:12px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:.94rem;line-height:1.6}
+#game .blank-q .gmeanb.blank-info b{display:none}
+#game .blank-q .blank-label{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:3px 12px;border-radius:999px;background:var(--paper2);color:var(--ink2);font-size:.82rem;font-weight:700;letter-spacing:0}
+#game .blank-q .blank-info-text{flex:1;min-width:0;color:var(--ink2)}
+#game .gopts.blank-options{gap:12px;margin-top:18px}
+#game .gopts.blank-options .gopt{min-height:66px;border-radius:999px;padding:10px 18px;box-shadow:var(--shadow)}
+#game .gopts.blank-options .gopt:active{background:var(--paper2)}
+#game .gopts.blank-options .gopt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+#game .gopts.blank-options .gopt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+#game .gtools.blank-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+#game .gtools.blank-tools button{min-width:0;min-height:58px;padding:9px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-shadow:var(--shadow)}
+#game .gtools.blank-tools button:active{background:var(--paper2)}
+#game .gtools.blank-tools button:only-child{grid-column:1 / -1;justify-self:center;width:min(100%,260px)}
+#game .gtools.blank-tools button svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:359px){
+  #game .gtools.blank-tools{gap:7px}
+  #game .gtools.blank-tools button{font-size:.82rem;gap:5px;padding-inline:6px}
+}
 .gfb{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}
 .gfr{font-weight:700;font-size:.9rem;margin-bottom:6px}
 .gfb.ok .gfr{color:var(--ok)}
@@ -572,8 +594,8 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.15.0';
-const DATA_VERSION = '9';
+const APP_VERSION = '1.16.1';
+const DATA_VERSION = '10';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
 const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" width="22" height="22"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>';
@@ -619,6 +641,26 @@ function load() {
       state.gs = s.gs && typeof s.gs === 'object' ? s.gs : {};
     }
   } catch (e) { memoryOnly = true; }
+}
+// 낱말 번호가 바뀐 카드: 예전 번호에 남은 즐겨찾기·아는 단어·메모를 새 번호로 옮기고, 예전 번호는 비움
+// (비운 시각이 더 나중이라 두 폰 맞추기를 해도 예전 기록이 되살아나지 않음)
+// 118825 → 118824: '몰골'이 그림 기법(沒骨) 항목에 잘못 이어져 있던 것을 '볼품없는 모양새' 몰골로 고침
+const ID_MOVED = { 118825: 118824 };
+function moveIds() {
+  let moved = false;
+  for (const [from, to] of Object.entries(ID_MOVED)) {
+    const a = state.items[from];
+    if (!a || !(a.f || a.k || a.m)) continue;
+    state.items[to] = mergeItem(state.items[to] || {}, a);
+    const t = now(), b = Object.assign({}, a);
+    if (b.f) { b.f = 0; b.ft = Math.max(t, (+a.ft || 0) + 1); }
+    if (b.k) { b.k = 0; b.kt = Math.max(t, (+a.kt || 0) + 1); }
+    if (b.m) { b.m = ''; b.mt = Math.max(t, (+a.mt || 0) + 1); }
+    state.items[from] = b;
+    if (state.gs[from] != null) { state.gs[to] = state.gs[from]; delete state.gs[from]; }
+    moved = true;
+  }
+  return moved;
 }
 let saveTimer = null;
 function save() {
@@ -1071,7 +1113,7 @@ function renderReview() {
 }
 
 /* ================= 게임 ================= */
-const GAME_VERSION = '8';
+const GAME_VERSION = '9';
 const IC_GAME = svgI('<path d="M7.6 7.5h8.8a4.6 4.6 0 0 1 4.5 5.6l-.8 3.6a2.3 2.3 0 0 1-3.9 1.1L14.4 16H9.6l-1.8 1.8a2.3 2.3 0 0 1-3.9-1.1l-.8-3.6a4.6 4.6 0 0 1 4.5-5.6z"/><path d="M8.3 10.6v3.2M6.7 12.2h3.2"/><path d="M15.4 11.2h.01M17.6 13.2h.01" stroke-width="2.4"/>', 19);
 const IC_G_CHO = svgI('<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8.3 8.6h6.9v7.3"/>');
 const IC_G_BLANK = svgI('<path d="M4 6.5h16M4 17.5h10M14.5 12H20"/><rect x="4" y="9.8" width="7.5" height="4.4" rx="1.4"/>');
@@ -1112,6 +1154,21 @@ function maskWord(text, c) {
   if (c.c === 3) for (const part of c.w.split(/\s+/)) if (part.length >= 2) keys.add(part); // 관용구: '씀씀이가 후하고 크다' → 크다도 가리기
   for (const k of [...keys].sort((a, b) => b.length - a.length)) if (k.length >= 2) t = t.split(k).join('○'.repeat(Math.min([...k].length, 4)));
   return t;
+}
+// 초성 퀴즈·짝 맞추기에 보여 줄 설명: 퀴즈용으로 따로 고쳐 쓴 설명(q)이 있으면 그것, 없으면 쉬운 뜻에서 정답이 든 괄호(쓰임 예)만 뺀 것
+function quizClueRaw(c) {
+  if (c.q) return c.q;
+  const m = meanOf(c), out = m.replace(/\s*\(([^()]*)\)/g, (all, inner) => maskWord(inner, c).includes('○') ? '' : all).trim();
+  return (out || m).replace(/\.$/, ''); // 사전 뜻을 그대로 쓴 것(사자성어 등)은 끝 마침표만 뺌
+}
+const quizClue = c => maskWord(quizClueRaw(c), c); // 혹시 남은 정답 글자는 그래도 가림
+// 초성 퀴즈 '쓰임 보기': 쉬운 뜻 괄호 속 쓰임 예(정답이 든 것). 설명에 쓰임(~)이 이미 있거나 그런 괄호가 없으면 예문 하나 ({m: 가린 것, p: 원래})
+function choUse(c) {
+  if (!c.q || !c.q.includes('~')) {
+    const us = [...meanOf(c).matchAll(/\(([^()]*)\)/g)].map(x => x[1].trim()).filter(t => maskWord(t, c).includes('○'));
+    if (us.length) return { m: us.map(t => maskWord(t, c)).join(' · '), p: us.join(' · ') };
+  }
+  return maskedExample(c, '', true);
 }
 function posGroup(c) {
   const p = c.p || '';
@@ -1241,7 +1298,7 @@ function choTiles(c, reveal, show) {
 }
 function renderCho() {
   const c = gm.words[gm.i];
-  if (!gm.cur || gm.cur.id !== c.i) gm.cur = { id: c.i, tries: 0, hint: 0, done: false, ok: false, typed: '' };
+  if (!gm.cur || gm.cur.id !== c.i) gm.cur = { id: c.i, tries: 0, hint: 0, done: false, ok: false, typed: '', use: choUse(c), hu: false };
   gameHead(playTitle(), true, gm.i / gm.words.length);
   const body = $('#game-body');
   if (!$('#g-form')) {
@@ -1250,7 +1307,7 @@ function renderCho() {
       <form id="g-form" class="gform" autocomplete="off" action="#">
         <div class="ginput-wrap">
           <input id="g-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="정답 쓰기" aria-label="정답">
-          <button class="ginput-clear" type="button" data-act="g-clear-input" aria-label="입력 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <button class="ginput-clear keep" type="button" data-act="g-clear-input" aria-label="입력 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <button class="btn keep" id="g-ok" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>확인</span></button>
       </form>
@@ -1262,8 +1319,7 @@ function renderCho() {
   }
   body.scrollTop = 0;
   updateCho();
-  const inp = $('#g-in'); inp.value = '';
-  try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+  const inp = $('#g-in'); inp.value = ''; // 커서는 안 옮김: 키보드는 정답 쓰기 칸을 눌렀을 때만
 }
 function updateCho() {
   const q = gm.cur, c = BY_ID.get(q.id);
@@ -1271,13 +1327,12 @@ function updateCho() {
   $('#g-num').textContent = `${gm.i + 1} / ${gm.words.length}`;
   $('#g-cat').textContent = `${CATS[c.c]} · ${[...c.w.replace(/\s/g, '')].length}글자`;
   const reveal = q.done ? (q.ok ? 'ok' : 'bad') : '';
-  const mean = meanOf(c);
   const sub = q.done ? [state.settings.hanja && c.h ? c.h : '', c.p || ''].filter(Boolean).join(' · ') : '';
   const box = $('#g-q');
   box.className = 'gq' + (reveal ? ' ' + reveal : '');
-  const example = c.s && c.s[0] && c.s[0].x && c.s[0].x[0] ? plain(c.s[0].x[0][0]) : '';
-  const usage = example ? `<div class="g-usage-divider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3.2-1.5 6.1-1.2 8.5.8v13c-2.4-2-5.3-2.3-8.5-.8z"/><path d="M20.5 5.5c-3.2-1.5-6.1-1.2-8.5.8v13c2.4-2 5.3-2.3 8.5-.8z"/></svg></div><div class="g-usage"><span class="g-usage-label">쓰임</span><span>${esc(q.done || q.showUsage ? example : maskWord(example, c))}</span></div>` : '';
-  box.innerHTML = choTiles(c, reveal, q.hint) + `<div class="gmean">${esc(q.done ? mean : maskWord(mean, c))}</div>` + usage + (sub ? `<div class="gsub">${esc(sub)}</div>` : '');
+  // 쓰임은 '쓰임 보기'를 눌러야 정답을 가린 채 나오고, 다 풀면 힌트를 안 썼어도 가리지 않고 보여 줌
+  const use = q.use && (q.hu || q.done) ? `<div class="g-usage-divider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3.2-1.5 6.1-1.2 8.5.8v13c-2.4-2-5.3-2.3-8.5-.8z"/><path d="M20.5 5.5c-3.2-1.5-6.1-1.2-8.5.8v13c2.4-2 5.3-2.3 8.5-.8z"/></svg></div><div class="g-usage" id="g-hu"><span class="g-usage-label">쓰임</span><span>${esc(q.done ? q.use.p : q.use.m)}</span></div>` : '';
+  box.innerHTML = choTiles(c, reveal, q.hint) + `<div class="gmean">${esc(q.done ? quizClueRaw(c) : quizClue(c))}</div>` + use + (sub ? `<div class="gsub">${esc(sub)}</div>` : '');
   const st = $('#g-stat');
   if (q.done) { st.className = 'gstat ' + (q.ok ? 'ok' : 'bad'); st.textContent = q.ok ? '맞았어!' : `정답은 ‘${c.w}’${iya(c.w)}.`; }
   else if (q.tries) { st.className = 'gstat bad'; st.textContent = `‘${q.typed}’ 말고. 한 번 더 써 봐.`; }
@@ -1285,6 +1340,7 @@ function updateCho() {
   $('#g-ok span').textContent = q.done ? (gm.i + 1 >= gm.words.length ? '결과 보기' : '다음') : '확인';
   $('#g-tools').style.visibility = q.done ? 'hidden' : '';
   $('#g-tools [data-act="g-hint"]').disabled = q.hint >= Math.max(0, total - 1);
+  $('#g-tools [data-act="g-usage"]').disabled = !q.use || q.hu; // 쓰임이 없는 낱말이거나 이미 봤으면
 }
 function choSubmit() {
   if (!gm || gm.game !== 'cho' || !gm.cur) return;
@@ -1293,20 +1349,20 @@ function choSubmit() {
   if (!inp) return;
   if (q.done) { gameNext(); return; }
   const v = inp.value.trim();
-  if (!normalize(v)) { gShake(inp); inp.focus(); return; }
+  if (!normalize(v)) { gShake(inp); return; }
   if (normalize(v) === normalize(c.w)) choFinish(true);
   else {
     q.tries++; q.typed = v;
     if (q.tries >= 2) choFinish(false);
-    else { updateCho(); gShake(inp); inp.select(); }
+    else { updateCho(); gShake(inp); if (document.activeElement === inp) inp.select(); }
   }
-  inp.focus();
 }
 function choFinish(ok) {
   const q = gm.cur; if (q.done) return;
   q.done = true; q.ok = ok;
-  gm.res.push({ id: q.id, ok, hint: q.hint > 0 });
-  gameStreak(q.id, ok, ok && !q.hint && !q.tries);
+  const hinted = q.hint > 0 || q.hu; // 쓰임 보기도 힌트로 침
+  gm.res.push({ id: q.id, ok, hint: hinted });
+  gameStreak(q.id, ok, ok && !hinted && !q.tries);
   updateCho();
   $('#g-prog i').style.width = Math.round((gm.i + 1) / gm.words.length * 1000) / 10 + '%';
 }
@@ -1315,7 +1371,11 @@ function choHint() {
   const c = BY_ID.get(gm.cur.id), total = [...c.w].filter(isHangul).length;
   if (gm.cur.hint < total - 1) gm.cur.hint++;
   updateCho();
-  const inp = $('#g-in'); if (inp) inp.focus();
+}
+function choShowUse() {
+  if (!gm || gm.game !== 'cho' || !gm.cur || gm.cur.done || !gm.cur.use) return;
+  gm.cur.hu = true;
+  updateCho();
 }
 
 /* ---- 예문 빈칸 ---- */
@@ -1329,19 +1389,27 @@ function maskSeg(seg, w, stem) {
   return '○'.repeat(Math.min(n || [...seg].length, 4)) + (n ? seg.slice(n) : '');
 }
 // 힌트용 '예문 하나 더': 문제에 쓴 예문 말고, 정답을 가린 다른 예문 ({m: 가린 것, p: 원래 문장})
-function blankExtra(c, qd) {
-  const used = String(qd[1]).replace(/[{}]/g, ''), w = c.w.replace(/\s/g, ''), stem = wordStem(w);
+function blankExtra(c, qd) { return maskedExample(c, String(qd[1]).replace(/[{}]/g, '')); }
+// 정답을 가린 예문 하나 (used: 이미 문제에 쓴 문장이면 빼고 고름)
+// cho: 초성 퀴즈 힌트용 — 설명과 같은 첫 뜻의 예문부터, 출처 없는 짧은 예문(28글자 안팎)을 먼저
+function maskedExample(c, used, cho) {
+  const w = c.w.replace(/\s/g, ''), stem = wordStem(w);
   const keys = new Set([w, stem + '하다', stem + '되다']);
   const key = w.endsWith('다') ? w.slice(0, -1) : stem;
   let best = null;
-  for (const s of c.s || []) for (const ex of s.x || []) {
-    const raw = String(ex[0] || ''), p = plain(raw);
-    if (!p || p === used) continue;
-    let m = raw.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (all, seg, lem) => keys.has(String(lem || seg).replace(/\s/g, '')) ? maskSeg(seg, w, stem) : seg);
-    m = maskWord(m, c);
-    if (!m.includes('○') || m.includes(w) || (key.length >= 2 && m.includes(key))) continue;
-    const L = [...p].length, sc = (L >= 12 && L <= 90 ? 1000 : 0) + Math.min(L, 90);
-    if (!best || sc > best.sc) best = { sc, m, p };
+  for (const s of c.s || []) {
+    for (const ex of s.x || []) {
+      const raw = String(ex[0] || ''), p = plain(raw);
+      if (!p || p === used) continue;
+      let m = raw.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (all, seg, lem) => keys.has(String(lem || seg).replace(/\s/g, '')) ? maskSeg(seg, w, stem) : seg);
+      m = maskWord(m, c);
+      if (!m.includes('○') || m.includes(w) || (key.length >= 2 && m.includes(key))) continue;
+      const L = [...p].length;
+      const sc = cho ? (L >= 10 && L <= 50 ? 1000 - Math.abs(L - 28) : 500 - Math.abs(L - 28)) + (ex[1] ? 0 : 60)
+        : (L >= 12 && L <= 90 ? 1000 : 0) + Math.min(L, 90);
+      if (!best || sc > best.sc) best = { sc, m, p };
+    }
+    if (cho && best) break; // 초성 퀴즈는 첫 뜻 예문이 있으면 다른 뜻으로 안 넘어감
   }
   return best && { m: best.m, p: best.p };
 }
@@ -1394,19 +1462,19 @@ function renderBlank() {
   const m = qd[1].match(/^([\s\S]*?)\{([^}]*)\}([\s\S]*)$/) || ['', qd[1], '', ''];
   const sent = esc(m[1]) + `<span class="gblank${done ? (ok ? ' ok' : ' bad') : ''}">${done ? esc(m[2]) : '​'}</span>` + esc(m[3]);
   let h = `<div class="gtop"><span>${gm.i + 1} / ${gm.words.length}</span><span>${CATS[c.c]}</span></div>`;
-  h += `<div class="gq"><div class="gsent">${sent}</div>`;
-  if (typ === 'p') h += `<div class="gmeanb"><b>뜻</b>${esc(plain(c.s[0] && c.s[0].d))}</div>`;
+  h += `<div class="gq blank-q"><div class="gsent">${sent}</div>`;
+  if (typ === 'p') h += `<div class="gmeanb blank-info"><span class="blank-label">뜻</span><span class="blank-info-text">${esc(plain(c.s[0] && c.s[0].d))}</span></div>`;
   else {
-    if (short || q.hm) h += `<div class="gmeanb" id="g-hm"><b>뜻</b>${esc(done ? meanOf(c) : maskWord(meanOf(c), c))}</div>`;
-    if (q.hx && q.ex) h += `<div class="gmeanb" id="g-hx"><b>예문</b>${esc(done ? q.ex.p : q.ex.m)}</div>`;
+    if (short || q.hm) h += `<div class="gmeanb blank-info" id="g-hm"><span class="blank-label">뜻</span><span class="blank-info-text">${esc(done ? meanOf(c) : maskWord(meanOf(c), c))}</span></div>`;
+    if (q.hx && q.ex) h += `<div class="gmeanb blank-info" id="g-hx"><span class="blank-label">예문</span><span class="blank-info-text">${esc(done ? q.ex.p : q.ex.m)}</span></div>`;
     if (typ === 'v' && !done) h += `<div class="gsub l">보기는 기본형으로 적었어.</div>`;
   }
   h += `</div>`;
   if (!done && typ !== 'p') {
     const bm = !short && !q.hm, bx = !!q.ex && !q.hx;
-    if (bm || bx) h += `<div class="gtools" id="g-btools">${bm ? '<button type="button" data-act="g-bhint" data-h="m">뜻 보기</button>' : '<span></span>'}${bx ? '<button type="button" data-act="g-bhint" data-h="x">예문 하나 더</button>' : '<span></span>'}</div>`;
+    if (bm || bx) h += `<div class="gtools blank-tools" id="g-btools">${bm ? '<button type="button" data-act="g-bhint" data-h="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3.2-1.5 6.1-1.2 8.5.8v13c-2.4-2-5.3-2.3-8.5-.8z"/><path d="M20.5 5.5c-3.2-1.5-6.1-1.2-8.5.8v13c2.4-2 5.3-2.3 8.5-.8z"/></svg>뜻 보기</button>' : ''}${bx ? '<button type="button" data-act="g-bhint" data-h="x"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="12" height="13" rx="2"/><path d="M8.5 4.5h10a2 2 0 0 1 2 2v10"/></svg>예문 하나 더</button>' : ''}</div>`;
   }
-  h += `<div class="gopts">`;
+  h += `<div class="gopts blank-options">`;
   q.opts.forEach((o, k) => {
     let cls = 'gopt';
     if (done) cls += o.o === qd[2] ? ' right' : o.o === q.pick ? ' wrong' : ' dim';
@@ -1446,7 +1514,7 @@ function renderPair() {
     <div class="pgrid" style="grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${rows},minmax(0,1fr))">`;
   gm.cards.forEach((pc, k) => {
     const c = gm.words[pc.k];
-    const face = pc.t === 'w' ? `<b class="pw${[...c.w].length > 6 ? ' long' : ''}">${esc(c.w)}</b>` : `<span class="pm">${esc(maskWord(meanOf(c), c))}</span>`;
+    const face = pc.t === 'w' ? `<b class="pw${[...c.w].length > 6 ? ' long' : ''}">${esc(c.w)}</b>` : `<span class="pm">${esc(quizClue(c))}</span>`;
     h += `<button class="pc${pc.t === 'm' ? ' mean' : ''}${pc.up ? ' up' : ''}${pc.done ? ' done' : ''}" data-act="g-flip" data-k="${k}" aria-label="카드 ${k + 1}"><span class="pin"><span class="pf back">${IC_SPARK}</span><span class="pf front">${face}</span></span></button>`;
   });
   h += `</div></div>`;
@@ -1654,7 +1722,7 @@ function importBackup(file) {
       if (data.app !== 'mj-vocab' || !data.items) throw new Error('형식');
       let n = 0;
       for (const [id, v] of Object.entries(data.items)) { state.items[id] = mergeItem(state.items[id] || {}, v); n++; }
-      changed(); refreshViews(); loadGone(); toast(`백업에서 ${n}개 기록을 합쳤어.`, null, 'check');
+      moveIds(); changed(); refreshViews(); loadGone(); toast(`백업에서 ${n}개 기록을 합쳤어.`, null, 'check');
     } catch (e) { toast('이 파일은 단어장 백업이 아니야.', null, 'warn'); }
   };
   r.readAsText(file);
@@ -1710,6 +1778,7 @@ async function syncNow() {
       delete m.w;
       state.items[id] = m;
     }
+    if (moveIds()) syncAgain = true; // 예전 번호 기록이 다른 폰에서 들어왔으면 옮긴 걸 다시 올림
     sy.last = now(); sy.err = ''; ok = true;
     saveNow();
   } catch (e) {
@@ -1979,9 +2048,9 @@ document.addEventListener('click', e => {
     case 'g-scope': if (GSCOPES.includes(a.dataset.s)) { state.settings.gscope = a.dataset.s; save(); renderGameTab(); } break;
     case 'g-again': if (gm) startGame(gm.game, gm.scope); break;
     case 'g-hint': choHint(); break;
-    case 'g-usage': if (gm && gm.game === 'cho' && gm.cur && !gm.cur.done) { gm.cur.showUsage = true; updateCho(); const gi = $('#g-in'); if (gi) gi.focus(); } break;
-    case 'g-clear-input': { const gi = $('#g-in'); if (gi) { gi.value = ''; gi.focus(); } break; }
-    case 'g-skip': if (gm && gm.cur && !gm.cur.done) { choFinish(false); const gi = $('#g-in'); if (gi) gi.focus(); } break;
+    case 'g-usage': choShowUse(); break;
+    case 'g-clear-input': { const gi = $('#g-in'); if (gi) gi.value = ''; break; }
+    case 'g-skip': if (gm && gm.cur && !gm.cur.done) choFinish(false); break;
     case 'g-opt': blankPick(+a.dataset.k); break;
     case 'g-bhint': blankHint(a.dataset.h); break;
     case 'g-next': gameNext(); break;
@@ -2073,6 +2142,7 @@ if (window.visualViewport) window.visualViewport.addEventListener('resize', () =
 /* ================= 시작 ================= */
 async function start() {
   load(); applyLook();
+  if (moveIds()) saveNow();
   try { await loadData(); loadGone(); }
   catch (e) { $('#card-stage').innerHTML = `<div class="card"><div class="empty"><p>단어를 불러오지 못했어.</p><p class="small">인터넷을 확인하고 다시 열어 줘.</p></div></div>`; return; }
   showTab('feed');

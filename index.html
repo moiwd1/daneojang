@@ -545,8 +545,8 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.13.0';
-const DATA_VERSION = '7';
+const APP_VERSION = '1.15.0';
+const DATA_VERSION = '9';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
 const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" width="22" height="22"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>';
@@ -708,7 +708,7 @@ function cardHTML(c, opt = {}) {
       c.pr.map(([w, n]) => `<div><span class="pw">${esc(w)}</span> — ${esc(n)}</div>`).join('') +
       (c.t ? `<div class="tip">${IC_BULB}<span>${esc(c.t)}</span></div>` : '') + `</div>`;
   }
-  h += `<div class="sec-t">사전 뜻</div><ol class="senses${c.s.length === 1 ? ' one' : ''}">`;
+  h += `<div class="sec-t">사전 뜻${c.od ? ' · 우리말샘' : ''}</div><ol class="senses${c.s.length === 1 ? ' one' : ''}">`;  // 표준국어대사전에 없어서 우리말샘에서 가져온 카드
   for (const s of c.s) {
     h += `<li><p class="def">${s.k ? `<span class="field">${esc(s.k)}</span>` : ''}${linkify(s.d)}</p>`;
     if (st.ex && s.x && s.x.length) {
@@ -913,7 +913,8 @@ async function openLookup(lem, seg, rel) {
   }
   h += `<div class="sbtns">`;
   if (card) h += `<button class="btn sm" data-act="lk-card" data-id="${card.i}">이 단어 카드 보기</button>`;
-  h += `<a class="btn ghost sm" href="https://stdict.korean.go.kr/search/searchResult.do?searchKeyword=${encodeURIComponent(lem)}" target="_blank" rel="noopener">표준국어대사전에서 보기</a>`;
+  if (data && data.e.some(e => e.od)) h += `<a class="btn ghost sm" href="https://opendict.korean.go.kr/search/searchResult?query=${encodeURIComponent(lem)}" target="_blank" rel="noopener">우리말샘에서 보기</a>`;
+  else h += `<a class="btn ghost sm" href="https://stdict.korean.go.kr/search/searchResult.do?searchKeyword=${encodeURIComponent(lem)}" target="_blank" rel="noopener">표준국어대사전에서 보기</a>`;
   h += `<button class="btn ghost sm" data-act="close-sheet">닫기</button></div>`;
   sh.innerHTML = h;
 }
@@ -1043,7 +1044,7 @@ function renderReview() {
 }
 
 /* ================= 게임 ================= */
-const GAME_VERSION = '6';
+const GAME_VERSION = '8';
 const IC_GAME = svgI('<path d="M7.6 7.5h8.8a4.6 4.6 0 0 1 4.5 5.6l-.8 3.6a2.3 2.3 0 0 1-3.9 1.1L14.4 16H9.6l-1.8 1.8a2.3 2.3 0 0 1-3.9-1.1l-.8-3.6a4.6 4.6 0 0 1 4.5-5.6z"/><path d="M8.3 10.6v3.2M6.7 12.2h3.2"/><path d="M15.4 11.2h.01M17.6 13.2h.01" stroke-width="2.4"/>', 19);
 const IC_G_CHO = svgI('<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8.3 8.6h6.9v7.3"/>');
 const IC_G_BLANK = svgI('<path d="M4 6.5h16M4 17.5h10M14.5 12H20"/><rect x="4" y="9.8" width="7.5" height="4.4" rx="1.4"/>');
@@ -1331,7 +1332,7 @@ function blankOptions(qd, c) {
     if (typ === 'p' && PHRASES.has(tpl.replace(/\{[^}]*\}/, a2).replace(/\s/g, ''))) continue; // 다른 관용구가 돼 버리면 빼기
     let s = Math.random() * 1.5;
     if (t2 === typ) s += 8;
-    if (posGroup(c2) === pg) s += 4;
+    if (posGroup(c2) === pg) s += 30; // 품사가 다르면 문법만 봐도 티가 나니까, 같은 품사를 다른 점수보다 먼저
     if ((typ === '' || typ === 'p') && hasBatchim(a2) === bat) s += 4; // 조사(이/가, 을/를)로 티 나지 않게
     if (gm.poolSet.has(id2)) s += fav ? 3 : 0.5;
     const it2 = state.items[id2];
@@ -1570,6 +1571,7 @@ function renderSet() {
   h += `<div class="group"><h3>정보</h3>
     <div class="row" style="display:block"><div class="rs">민지의 단어장 ${APP_VERSION} · 단어 ${CARDS.length.toLocaleString()}개${memoryOnly ? ' · <span class="err">이 브라우저에선 저장이 안 돼</span>' : ''}<br>
     뜻·예문: 국립국어원 「표준국어대사전」(2026년 6월판, CC BY-SA 2.0 KR)<br>
+    '우리말샘' 표시가 있는 낱말: 국립국어원 「우리말샘」(2026년 6월판, CC BY-SA 2.0 KR)<br>
     한자 훈음: 한국어문회 급수 한자(rycont/hanja-grade-dataset), libhangul 한자 사전<br>
     쉬운 풀이·헷갈리는 말 팁은 따로 덧붙인 것이라 사전 내용이 아니야.</div></div></div>`;
   $('#set-body').innerHTML = h;

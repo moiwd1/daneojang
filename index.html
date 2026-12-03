@@ -546,6 +546,30 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
 .sbtn:disabled svg{opacity:.28}
 .sbtn:active{transform:scale(.93)}
 .vbody.sb-pad{padding-bottom:128px}
+/* 난이도(1·2·3단계): 단어 탭은 종류 칩 끝 '난이도' 칩 + 누르면 메뉴, 게임 창은 '난이도는?' 단추. 막대 셋 중 채워진 수 = 단계 */
+.lvbars{display:inline-flex;align-items:flex-end;gap:1.5px;height:11px;flex:none}
+.lvbars i{display:block;width:3px;border-radius:1px;background:currentColor;opacity:.25}
+.lvbars i:nth-child(1){height:5px}.lvbars i:nth-child(2){height:8px}.lvbars i:nth-child(3){height:11px}
+.lvbars.l0 i{opacity:.6}
+.lvbars.l1 i:nth-child(-n+1),.lvbars.l2 i:nth-child(-n+2),.lvbars.l3 i:nth-child(-n+3){opacity:1}
+.cchip.lvc{gap:7px}
+.cchip.lvc::before{display:none}
+.cchip.lvc.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.cchip.lvc:disabled{opacity:.4}
+.lvpop-bg{position:fixed;inset:0;z-index:46}
+.lvpop{position:fixed;z-index:47;width:226px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.16);padding:6px;animation:lvIn .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes lvIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.lvpop button{display:flex;align-items:center;gap:11px;width:100%;height:46px;padding:0 12px;border-radius:12px;font-size:.95rem;font-weight:600;color:var(--ink);text-align:left}
+.lvpop button .n{margin-left:auto;font-size:.8rem;font-weight:500;color:var(--ink3);font-variant-numeric:tabular-nums}
+.lvpop button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+.lvpop .lvnote{font-size:.75rem;color:var(--ink3);line-height:1.5;padding:8px 12px 6px;margin-top:4px;border-top:1px solid var(--line);word-break:keep-all}
+.gdlg-lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.gdlg-lv button{min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);font-family:var(--serif);font-size:1.5rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.05}
+.gdlg-lv button small{font-family:var(--sans);font-size:.7rem;font-weight:600;color:var(--ink3)}
+.gdlg-lv button.all{font-size:1.05rem}
+.gdlg-lv button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.gdlg-lv button.on small{color:var(--on-accent);opacity:.75}
+@media (prefers-reduced-motion:reduce){.lvpop{animation:none}}
 </style>
 </head>
 <body>
@@ -689,10 +713,11 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.16.10';
-const DATA_VERSION = '10';
+const APP_VERSION = '1.17.0';
+const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
+const LEVELED = [1, 1, 1, 0, 1, 0]; // 난이도(1·2·3단계)가 있는 종류 — 관용구·헷갈리는 말은 단계 없음
 const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" width="22" height="22"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>';
 const DAY = 86400000;
 const svgI = (d, w = 24) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -714,7 +739,7 @@ const plain = s => String(s || '').replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, '$
 function defaults() {
   return {
     items: {},                       // 카드 id → {s:처음 본 시각, f:0없음/1복습중/2외움, ft, k:아는 단어, kt}
-    settings: { cats: [1, 1, 1, 1, 1, 1], font: 1, theme: 'auto', tint: 'ink', hanja: true, ex: true, view: 'card', favSort: 'recent', gscope: 'fav', gcats: [1, 1, 1, 1, 1, 1], gcount: {} },
+    settings: { cats: [1, 1, 1, 1, 1, 1], font: 1, theme: 'auto', tint: 'ink', hanja: true, ex: true, view: 'card', favSort: 'recent', gscope: 'fav', gcats: [1, 1, 1, 1, 1, 1], gcount: {}, lv: 0, glv: 0 },
     feed: { seed: Math.floor(Math.random() * 2 ** 31), round: 1, roundSeen: {}, hist: [], hp: -1, pos: 0 },
     sync: { url: '', key: '', last: 0, err: '' },
     hintSeen: false,
@@ -740,7 +765,9 @@ function load() {
 // 낱말 번호가 바뀐 카드: 예전 번호에 남은 즐겨찾기·아는 단어·메모를 새 번호로 옮기고, 예전 번호는 비움
 // (비운 시각이 더 나중이라 두 폰 맞추기를 해도 예전 기록이 되살아나지 않음)
 // 118825 → 118824: '몰골'이 그림 기법(沒骨) 항목에 잘못 이어져 있던 것을 '볼품없는 모양새' 몰골로 고침
-const ID_MOVED = { 118825: 118824 };
+// 1.17.0: 한자어 동음이의어에 잘못 이어져 있던 고유어 넷을 고침 — 철(鐵 → 철이 들다의 철), 고비(古碑 → 중요한 대목),
+//         투박하다(偸薄 → 둔하고 볼품없다), 수수하다(垂手 → 평범하고 무난하다)
+const ID_MOVED = { 118825: 118824, 324865: 488629, 24763: 396297, 350383: 496080, 194623: 194604 };
 function moveIds() {
   let moved = false;
   for (const [from, to] of Object.entries(ID_MOVED)) {
@@ -824,7 +851,51 @@ function makeOrder() {
   ORDER = CARDS.map((_, i) => i);
   for (let i = ORDER.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ORDER[i], ORDER[j]] = [ORDER[j], ORDER[i]]; }
 }
-const catOn = c => !!state.settings.cats[c.c];
+/* ---- 난이도(1·2·3단계) ----
+   단어 탭: 종류 칩 끝 '난이도' 칩 → 누르면 골고루·1·2·3단계 메뉴(단어 수와 함께). 고르면 카드·목록이 그 단계만.
+   관용구·헷갈리는 말은 단계가 없어서, 단계를 고르면 빠지고 그 둘만 골랐을 땐 칩이 흐려짐(골고루로 봄). */
+const lvUsable = cats => cats.some((on, i) => on && LEVELED[i]);
+const lvNow = () => { const l = state.settings.lv; return [1, 2, 3].includes(l) && lvUsable(state.settings.cats) ? l : 0; };
+const catOn = c => !!state.settings.cats[c.c] && (!lvNow() || c.lv === lvNow());
+const lvBars = l => `<span class="lvbars l${l}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+function lvCounts() {
+  const cats = state.settings.cats, n = [0, 0, 0, 0];
+  for (const c of CARDS) { if (!cats[c.c]) continue; n[0]++; if (c.lv) n[c.lv]++; }
+  return n;
+}
+function lvChip() {
+  const ok = lvUsable(state.settings.cats), l = lvNow();
+  return `<button class="cchip lvc${l ? ' on' : ''}" data-act="lv-open" aria-haspopup="menu" aria-expanded="false"${ok ? '' : ' disabled'} aria-label="난이도: ${l ? l + '단계' : '골고루'}">${lvBars(l)}<span>${l ? l + '단계' : '난이도'}</span></button>`;
+}
+function closeLvPop() {
+  $$('.lvpop,.lvpop-bg').forEach(e => e.remove());
+  const chip = $('#catbar .lvc'); if (chip) chip.setAttribute('aria-expanded', 'false');
+}
+function openLvPop() {
+  closeLvPop();
+  const chip = $('#catbar .lvc'); if (!chip || chip.disabled) return;
+  const r = chip.getBoundingClientRect(), n = lvCounts(), l = lvNow();
+  const some = state.settings.cats.some((on, i) => on && !LEVELED[i]);
+  const bg = document.createElement('div'); bg.className = 'lvpop-bg'; bg.dataset.act = 'lv-close';
+  const pop = document.createElement('div'); pop.className = 'lvpop'; pop.setAttribute('role', 'menu'); pop.setAttribute('aria-label', '난이도');
+  pop.innerHTML = [0, 1, 2, 3].map(k => `<button role="menuitemradio" aria-checked="${k === l}" class="${k === l ? 'on' : ''}" data-act="lv-set" data-l="${k}">${lvBars(k)}<span>${k ? k + '단계' : '골고루'}</span><span class="n">${n[k].toLocaleString()}개</span></button>`).join('') +
+    (some ? `<div class="lvnote">관용구·헷갈리는 말은 단계가 없어서 ‘골고루’일 때만 나와.</div>` : '');
+  document.body.append(bg, pop);
+  const w = pop.offsetWidth, left = Math.max(12, Math.min(r.right - w, innerWidth - w - 12));
+  pop.style.left = left + 'px'; pop.style.top = (r.bottom + 8) + 'px';
+  chip.setAttribute('aria-expanded', 'true');
+  const on = pop.querySelector('button.on'); if (on) on.focus({ preventScroll: true });
+}
+function setLevel(l) {
+  state.settings.lv = l; save(); closeLvPop();
+  renderCatbar();
+  if (state.settings.view === 'list') { renderList(); return; }
+  const c = feedCurrent(), f = state.feed;
+  f.hist.length = Math.max(0, f.hp + 1); // 앞으로 갈 기록은 새로 고른 단계로
+  if (!c || !catOn(c)) { if (!pushNext()) f.hp = f.hist.length; renderFeed(1); }
+  else updateActions();
+}
+window.addEventListener('resize', () => closeLvPop());
 function eligible(c) {
   if (!catOn(c)) return false;
   const it = item(c.i);
@@ -947,13 +1018,13 @@ function renderFeed(dir = 0) {
   save();
 }
 function renderRoundEnd(stage) {
-  const all = state.settings.cats.every(Boolean);
-  const names = CATS.filter((_, i) => state.settings.cats[i]).join('·');
+  const all = state.settings.cats.every(Boolean), lv = lvNow();
+  const names = (all ? '' : CATS.filter((_, i) => state.settings.cats[i] && (!lv || LEVELED[i])).join('·') + ' ') + (lv ? `${lv}단계 ` : '');
   stage.innerHTML = `<div class="card"><div class="empty"><div class="big">${IC_BOOK}</div>
-    <p><b>${state.feed.round === 1 ? (all ? '새 단어를 다 봤어!' : `${names} 새 단어를 다 봤어!`) : '이번 바퀴를 다 돌았어!'}</b></p>
+    <p><b>${state.feed.round === 1 ? (names ? `${names}새 단어를 다 봤어!` : '새 단어를 다 봤어!') : '이번 바퀴를 다 돌았어!'}</b></p>
     <p class="small">한 바퀴 더 돌면 아는 단어로 뺀 것만 빼고 다시 섞어서 나와.</p>
     <p><button class="btn" data-act="new-round">한 바퀴 더 돌기</button></p>
-    ${all ? '' : `<p><button class="btn ghost sm" data-act="cat-all">전체 종류 보기</button></p>`}</div></div>`;
+    ${lv ? `<p><button class="btn ghost sm" data-act="lv-set" data-l="0">단계 상관없이 보기</button></p>` : ''}${all ? '' : `<p><button class="btn ghost sm" data-act="cat-all">전체 종류 보기</button></p>`}</div></div>`;
 }
 function updateActions() {
   const fav = $('#feed-actions [data-act="fav"]'), kn = $('#feed-actions [data-act="known"]'), mm = $('#feed-actions [data-act="memo"]');
@@ -1001,7 +1072,7 @@ let listShown = [], listObs = null;
 function renderList() {
   const wrap = $('#list-wrap');
   listShown = upcoming(30);
-  wrap.innerHTML = listShown.length ? '' : `<div class="empty"><div class="big">${IC_BOOK}</div><p><b>새 단어를 다 봤어!</b></p><p><button class="btn" data-act="new-round">한 바퀴 더 돌기</button></p>${state.settings.cats.every(Boolean) ? '' : '<p><button class="btn ghost sm" data-act="cat-all">전체 종류 보기</button></p>'}</div>`;
+  wrap.innerHTML = listShown.length ? '' : `<div class="empty"><div class="big">${IC_BOOK}</div><p><b>새 단어를 다 봤어!</b></p><p><button class="btn" data-act="new-round">한 바퀴 더 돌기</button></p>${lvNow() ? '<p><button class="btn ghost sm" data-act="lv-set" data-l="0">단계 상관없이 보기</button></p>' : ''}${state.settings.cats.every(Boolean) ? '' : '<p><button class="btn ghost sm" data-act="cat-all">전체 종류 보기</button></p>'}</div>`;
   appendListItems(wrap, listShown);
   if (listShown.length) wrap.insertAdjacentHTML('beforeend', `<button class="more" data-act="list-more">더 보기</button>`);
 }
@@ -1208,7 +1279,7 @@ function renderReview() {
 }
 
 /* ================= 게임 ================= */
-const GAME_VERSION = '9';
+const GAME_VERSION = '10';
 const IC_GAME = svgI('<path d="M7.6 7.5h8.8a4.6 4.6 0 0 1 4.5 5.6l-.8 3.6a2.3 2.3 0 0 1-3.9 1.1L14.4 16H9.6l-1.8 1.8a2.3 2.3 0 0 1-3.9-1.1l-.8-3.6a4.6 4.6 0 0 1 4.5-5.6z"/><path d="M8.3 10.6v3.2M6.7 12.2h3.2"/><path d="M15.4 11.2h.01M17.6 13.2h.01" stroke-width="2.4"/>', 19);
 const IC_G_CHO = svgI('<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8.3 8.6h6.9v7.3"/>');
 const IC_G_BLANK = svgI('<path d="M4 6.5h16M4 17.5h10M14.5 12H20"/><rect x="4" y="9.8" width="7.5" height="4.4" rx="1.4"/>');
@@ -1287,10 +1358,12 @@ function tapGcat(i) {
   else { next = cats.slice(); next[i] = next[i] ? 0 : 1; if (!next.some(Boolean)) next = CATS.map(() => 1); }
   state.settings.gcats = next; save(); renderGameTab();
 }
-function gamePool(game, scope) {
+function glvUsable(scope) { return scope === 'fav' || lvUsable(gcatsNow()); }
+function glvNow(scope) { const l = state.settings.glv; return [1, 2, 3].includes(l) && glvUsable(scope) ? l : 0; }
+function gamePool(game, scope, lv = glvNow(scope)) {
   const out = [];
   if (scope === 'fav') {
-    for (const [id, it] of Object.entries(state.items)) if (it.f === 1) { const c = BY_ID.get(+id); if (c && gameOK(game, c)) out.push(c); }
+    for (const [id, it] of Object.entries(state.items)) if (it.f === 1) { const c = BY_ID.get(+id); if (c && (!lv || c.lv === lv) && gameOK(game, c)) out.push(c); }
     return out;
   }
   const cats = gcatsNow();
@@ -1299,6 +1372,7 @@ function gamePool(game, scope) {
     const it = state.items[c.i];
     if (it && it.k) continue;
     if (scope === 'seen' && !(it && it.s)) continue;
+    if (lv && c.lv !== lv) continue;
     if (gameOK(game, c)) out.push(c);
   }
   return out;
@@ -1343,7 +1417,7 @@ function renderGameTab() {
   for (const key of ['cho', 'blank', 'pair']) {
     const G = GAMES[key];
     const wait = key === 'blank' && !GQ;
-    const n = wait ? 0 : gamePool(key, sc).length;
+    const n = wait ? 0 : gamePool(key, sc, 0).length;
     const ok = !wait && n >= G.min;
     const sub = wait ? (gqErr ? '연결 필요' : '불러오는 중') : ok ? `${n.toLocaleString()}개` : n ? `${G.min}개부터` : '없음';
     h += `<button class="gcard" data-act="g-ask" data-g="${key}" data-s="${sc}"${ok ? '' : ' disabled'}><span class="gc-ic">${G.ic}</span><span class="gc-tx"><b>${G.name}</b><span>${G.desc}</span></span><span class="gc-n">${sub}${ok ? IC_GO : ''}</span></button>`;
@@ -1357,23 +1431,27 @@ const IC_PLAY = svgI('<path d="M8 5.5v13l10.5-6.5z"/>', 18);
 let gdlg = null;
 function gcountOf(game) { const n = (state.settings.gcount || {})[game]; return GCOUNTS[game].includes(n) ? n : GCOUNTS[game][0]; }
 function openGameDlg(game, scope) {
-  const pool = gamePool(game, scope);
+  const pool = gamePool(game, scope, 0);
   if (pool.length < GAMES[game].min) { renderGameTab(); return; }
-  gdlg = { game, scope, n: gcountOf(game), pool: pool.length };
+  const lv = glvNow(scope);
+  gdlg = { game, scope, n: gcountOf(game), lv, pool: gamePool(game, scope, lv).length };
   renderGameDlg();
   $('#gdlg').classList.remove('out', 'go'); $('#gdlg-bg').classList.remove('out', 'go'); // 닫히는 중에 다시 열면 처음부터 올라옴
   $('#gdlg-bg').hidden = false; $('#gdlg').hidden = false;
 }
 function renderGameDlg() {
-  const { game, scope, n, pool } = gdlg, G = GAMES[game], pair = game === 'pair';
-  const words = pair ? n / 2 : n;
+  const { game, scope, n, pool, lv } = gdlg, G = GAMES[game], pair = game === 'pair';
+  const words = pair ? n / 2 : n, few = pool < G.min;
   let note = '';
-  if (pool < words) note = pair ? `고를 수 있는 단어가 ${pool}개라 ${pool}쌍(${pool * 2}장)으로 할게.` : `고를 수 있는 단어가 ${pool}개라 ${pool}문제로 할게.`;
-  $('#gdlg').innerHTML = `<div class="gdlg-top"><span class="gc-ic">${G.ic}</span><span class="gc-tx"><b>${G.name}</b><span>${SCOPE_NAME[scope]} · 단어 ${pool.toLocaleString()}개</span></span></div>
-    <div class="gdlg-q">${pair ? '카드 몇 장으로 할까?' : '몇 문제 할까?'}</div>
+  if (few) note = pool ? `${lv}단계에는 고를 수 있는 단어가 ${pool}개뿐이라 시작할 수 없어. 다른 단계를 골라 줘.` : `${lv}단계에는 고를 수 있는 단어가 없어. 다른 단계를 골라 줘.`;
+  else if (pool < words) note = pair ? `고를 수 있는 단어가 ${pool}개라 ${pool}쌍(${pool * 2}장)으로 할게.` : `고를 수 있는 단어가 ${pool}개라 ${pool}문제로 할게.`;
+  // 난이도 줄: 고른 종류에 단계 있는 게 없으면(관용구·헷갈리는 말만) 안 보임
+  const lvRow = !glvUsable(scope) ? '' : `<div class="gdlg-q">난이도는?</div><div class="gdlg-lv">${[0, 1, 2, 3].map(k => `<button type="button" class="${k ? '' : 'all'}${k === lv ? ' on' : ''}" data-act="gdlg-lv" data-l="${k}" aria-pressed="${k === lv}">${k ? `${k}<small>단계</small>` : '골고루'}</button>`).join('')}</div>`;
+  $('#gdlg').innerHTML = `<div class="gdlg-top"><span class="gc-ic">${G.ic}</span><span class="gc-tx"><b>${G.name}</b><span>${SCOPE_NAME[scope]}${lv ? ` · ${lv}단계` : ''} · 단어 ${pool.toLocaleString()}개</span></span></div>
+    ${lvRow}<div class="gdlg-q">${pair ? '카드 몇 장으로 할까?' : '몇 문제 할까?'}</div>
     <div class="gdlg-opts${pair ? ' two' : ''}">${GCOUNTS[game].map(v => `<button type="button" class="${v === n ? 'on' : ''}" data-act="gdlg-n" data-n="${v}" aria-pressed="${v === n}">${v}<small>${pair ? `장 · ${v / 2}쌍` : '문제'}</small></button>`).join('')}</div>
     <div class="gdlg-note">${esc(note)}</div>
-    <div class="gdlg-btns"><button type="button" class="btn ghost" data-act="gdlg-close">취소</button><button type="button" class="btn" data-act="gdlg-go">${IC_PLAY}<span>시작</span></button></div>`;
+    <div class="gdlg-btns"><button type="button" class="btn ghost" data-act="gdlg-close">취소</button><button type="button" class="btn" data-act="gdlg-go"${few ? ' disabled' : ''}>${IC_PLAY}<span>시작</span></button></div>`;
 }
 // 창 닫기: 취소·바깥·Esc는 아래로 내려가며(out), 시작은 0.12초 페이드(go). 'now'나 움직임 줄이기면 바로. 닫히는 중엔 안 눌림
 function closeGameDlg(how) {
@@ -1410,7 +1488,7 @@ function playIntro(fresh) {
   endIntro();
   if (!gm) return;
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cap = `${gm.game === 'pair' ? gm.words.length * 2 + '장' : gm.words.length + '문제'} · ${SCOPE_NAME[gm.scope]}`;
+  const glv = glvNow(gm.scope), cap = `${gm.game === 'pair' ? gm.words.length * 2 + '장' : gm.words.length + '문제'} · ${SCOPE_NAME[gm.scope]}${glv ? ` · ${glv}단계` : ''}`;
   const el = document.createElement('div');
   el.className = 'gintro' + (fresh ? '' : ' fade-in'); // 한 판 더: 결과 화면 위로 살짝 페이드
   el.dataset.act = 'gi-skip';
@@ -1987,6 +2065,7 @@ async function syncNow() {
 let tab = 'feed';
 function showTab(t) {
   tab = t;
+  closeLvPop();
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'v-' + t));
   if (t === 'feed') renderFeedArea();
@@ -2042,7 +2121,7 @@ function renderCatbar() {
   const cats = state.settings.cats, all = cats.every(Boolean);
   const el = $('#catbar'); if (!el) return;
   el.innerHTML = `<button class="cchip all${all ? ' on' : ''}" data-act="cat-all" aria-pressed="${all}">전체</button>` +
-    CATS.map((n, i) => `<button class="cchip k${i}${!all && cats[i] ? ' on' : ''}" data-act="cat-${i}" aria-pressed="${!all && !!cats[i]}">${n}</button>`).join('');
+    CATS.map((n, i) => `<button class="cchip k${i}${!all && cats[i] ? ' on' : ''}" data-act="cat-${i}" aria-pressed="${!all && !!cats[i]}">${n}</button>`).join('') + lvChip();
 }
 function setCats(next) {
   state.settings.cats = next; save();
@@ -2275,7 +2354,8 @@ document.addEventListener('click', e => {
     case 'g-start': startGame(a.dataset.g, a.dataset.s); break;
     case 'g-ask': openGameDlg(a.dataset.g, a.dataset.s); break;
     case 'gdlg-n': if (gdlg) { gdlg.n = +a.dataset.n; state.settings.gcount = Object.assign({}, state.settings.gcount, { [gdlg.game]: gdlg.n }); save(); renderGameDlg(); } break;
-    case 'gdlg-go': if (gdlg) { const d = gdlg; closeGameDlg('go'); startGame(d.game, d.scope, d.n); } break;
+    case 'gdlg-go': if (gdlg && gdlg.pool >= GAMES[gdlg.game].min) { const d = gdlg; closeGameDlg('go'); startGame(d.game, d.scope, d.n); } break;
+    case 'gdlg-lv': if (gdlg) { const l = +a.dataset.l; gdlg.lv = l; state.settings.glv = l; save(); gdlg.pool = gamePool(gdlg.game, gdlg.scope, l).length; renderGameDlg(); } break;
     case 'gdlg-close': closeGameDlg(); break;
     case 'g-cat': tapGcat(+a.dataset.k); break;
     case 'g-scope': if (GSCOPES.includes(a.dataset.s)) { state.settings.gscope = a.dataset.s; save(); renderGameTab(); } break;
@@ -2318,6 +2398,9 @@ document.addEventListener('click', e => {
     case 'sync-off': state.sync = { url: '', key: '', last: 0, err: '' }; saveNow(); renderSet(); toast('연결을 끊었어. 기록은 이 폰에 그대로 있어.'); break;
     case 'reload': location.reload(); break;
     case 'cat-all': setCats(CATS.map(() => 1)); break;
+    case 'lv-open': openLvPop(); break;
+    case 'lv-close': closeLvPop(); break;
+    case 'lv-set': setLevel(+a.dataset.l); break;
     default:
       if (/^cat-\d$/.test(act)) tapCat(+act.slice(4));
       else if (act.startsWith('font-')) { state.settings.font = +act.slice(5); applyLook(); save(); renderSet(); }
@@ -2350,6 +2433,7 @@ document.addEventListener('keydown', e => {
   if (!$('#memo').hidden && e.key === 'Escape') return closeMemo();
   if (!$('#sheet').hidden && e.key === 'Escape') return closeSheet();
   if (!$('#modal').hidden && e.key === 'Escape') return closeModal();
+  if ($('.lvpop') && e.key === 'Escape') { closeLvPop(); const ch = $('#catbar .lvc'); if (ch) ch.focus(); return; }
   if (gdlg && e.key === 'Escape') return closeGameDlg();
   if (gi && !$('#game').hidden && ['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); return skipIntro(); }
   if (!$('#game').hidden && e.key === 'Escape') return closeGame();

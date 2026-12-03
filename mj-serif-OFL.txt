@@ -1,4 +1,4 @@
-Noto Serif CJK KR (명조 글씨체) — mj-serif-*.woff2 파일들은 원본에서 앱에 쓰는 글자만 골라 담은 것
+Noto Serif CJK KR (명조 글씨체) — mj-serif-intro.woff2는 원본(굵게)에서 게임 시작 화면 제목 글자만 골라 담은 것
 원본: https://github.com/notofonts/noto-cjk   © 2017-2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 Noto is a trademark of Google Inc.
 

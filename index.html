@@ -12,14 +12,22 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <title>민지의 단어장</title>
+<link rel="preload" href="fonts/mj-serif-kor-400.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mj-serif-kor-700.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <style>
+/* 명조 글씨체: 앱에 같이 넣은 Noto Serif CJK KR — 폰마다 깔린 글씨체가 달라서(아이폰엔 한글 명조가 없음) 어느 폰에서나 똑같이 나오게.
+   한글·영문 파일은 작고, 한자 파일은 한자가 화면에 나올 때 받아짐. 만드는 법: 개발용 tools/build_font.py (낱말 자료가 바뀌면 다시 만들고 ?v= 올리기) */
+@font-face{font-family:"MJ Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/mj-serif-kor-400.woff2?v=1) format("woff2");unicode-range:U+0000-33FF,U+AC00-D7AF,U+FE10-FE6F,U+FF00-FFEF}
+@font-face{font-family:"MJ Serif";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/mj-serif-kor-700.woff2?v=1) format("woff2");unicode-range:U+0000-33FF,U+AC00-D7AF,U+FE10-FE6F,U+FF00-FFEF}
+@font-face{font-family:"MJ Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/mj-serif-hanja-400.woff2?v=1) format("woff2");unicode-range:U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+20000-2FFFF}
+@font-face{font-family:"MJ Serif";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/mj-serif-hanja-700.woff2?v=1) format("woff2");unicode-range:U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+20000-2FFFF}
 :root{
   /* A · 한지와 먹색 (기본) */
   --bg:#F4EFE6; --paper:#FFFDF8; --paper2:#F7F2E9; --ink:#2A2620; --ink2:#6B6358; --ink3:#7A7266;
   --line:#E6DED0; --accent:#2F2A24; --on-accent:#FFFDF8; --accent-ink:#2F2A24; --accent-soft:#EFE8DB; --star:#B9862A;
   --ok:#4F7A5E; --ok-soft:#E3ECE1; --shadow:0 1px 2px rgba(60,45,20,.05),0 8px 22px rgba(60,45,20,.06);
   --toast:#2A2620; --toast-ink:#FFFDF8; --toast-btn:#E2C08A; --toast-btn-bg:rgba(255,253,248,.12); --toast-ok:#8DC4A0; --toast-star:#E6B656; --dim:rgba(40,32,20,.38);
-  --serif:"AppleMyungjo","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang",serif;
+  --serif:"MJ Serif","AppleMyungjo","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
   --fs:16px; --tabh:62px;
   --c0:#A65F4B; --c1:#8C7040; --c2:#4F6A84; --c3:#5C7556; --c4:#7D6487; --c5:#A4553A;
@@ -670,7 +678,7 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.16.6';
+const APP_VERSION = '1.16.7';
 const DATA_VERSION = '10';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1853,6 +1861,7 @@ function renderSet() {
     뜻·예문: 국립국어원 「표준국어대사전」(2026년 6월판, CC BY-SA 2.0 KR)<br>
     '우리말샘' 표시가 있는 낱말: 국립국어원 「우리말샘」(2026년 6월판, CC BY-SA 2.0 KR)<br>
     한자 훈음: 한국어문회 급수 한자(rycont/hanja-grade-dataset), libhangul 한자 사전<br>
+    명조 글씨체: Noto Serif CJK KR (SIL Open Font License 1.1)<br>
     쉬운 풀이·헷갈리는 말 팁은 따로 덧붙인 것이라 사전 내용이 아니야.</div></div></div>`;
   $('#set-body').innerHTML = h;
 }

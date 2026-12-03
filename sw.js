@@ -1,7 +1,8 @@
 /* 민지의 단어장 — 인터넷 없이도 열리게 저장해 두는 일꾼
    index.html은 늘 새 걸 먼저 받아 오고(고친 게 바로 보이게), 나머지는 저장해 둔 걸 써. */
-const CACHE = 'mj-vocab-1.16.6';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './words.json?v=10', './game.json?v=9'];
+const CACHE = 'mj-vocab-1.16.7';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './words.json?v=10', './game.json?v=9',
+  './fonts/mj-serif-kor-400.woff2?v=1', './fonts/mj-serif-kor-700.woff2?v=1', './fonts/mj-serif-hanja-400.woff2?v=1', './fonts/mj-serif-hanja-700.woff2?v=1'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

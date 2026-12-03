@@ -604,7 +604,7 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.16.1';
+const APP_VERSION = '1.16.3';
 const DATA_VERSION = '10';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1295,20 +1295,22 @@ function playTitle() { return `${GAMES[gm.game].name} · ${SCOPE_NAME[gm.scope]}
 function gShake(el) { if (!el) return; el.classList.remove('gshake'); void el.offsetWidth; el.classList.add('gshake'); }
 
 /* ---- 초성 퀴즈 ---- */
-function choTiles(c, reveal, show) {
+// open: 힌트로 연 글자 자리(한글 글자만 센 순서). 가린 칸은 누르면 그 글자만 열림 — 다 열면 정답이라 한 칸은 늘 가려 둠
+function choTiles(c, reveal, open) {
   const total = [...c.w].filter(isHangul).length;
+  const canOpen = !reveal && open.length < total - 1;
   let n = 0;
   const html = c.w.split(/\s+/).map(part => `<span class="tgrp">${[...part].map(ch => {
-    const h = isHangul(ch), open = !!reveal || !h || n < show;
-    const got = h && !reveal && n < show;
+    const h = isHangul(ch), k = n, got = h && !reveal && open.includes(k);
     if (h) n++;
-    return `<span class="tile${got ? ' got' : ''}">${esc(open ? ch : choOf(ch))}</span>`;
+    const tap = h && !reveal && !got && canOpen ? ` data-act="g-tile" data-k="${k}" role="button" aria-label="${k + 1}번째 글자 보기"` : '';
+    return `<span class="tile${got ? ' got' : ''}${h && !reveal ? ' keep' : ''}"${tap}>${esc(reveal || !h || got ? ch : choOf(ch))}</span>`;
   }).join('')}</span>`).join('');
   return `<div class="tiles${total > 5 ? ' sm' : ''}" aria-label="${reveal ? esc(c.w) : '초성'}">${html}</div>`;
 }
 function renderCho() {
   const c = gm.words[gm.i];
-  if (!gm.cur || gm.cur.id !== c.i) gm.cur = { id: c.i, tries: 0, hint: 0, done: false, ok: false, typed: '', use: choUse(c), hu: false };
+  if (!gm.cur || gm.cur.id !== c.i) gm.cur = { id: c.i, tries: 0, open: [], done: false, ok: false, typed: '', use: choUse(c), hu: false };
   gameHead(playTitle(), true, gm.i / gm.words.length);
   const body = $('#game-body');
   if (!$('#g-form')) {
@@ -1342,14 +1344,14 @@ function updateCho() {
   box.className = 'gq' + (reveal ? ' ' + reveal : '');
   // 쓰임은 '쓰임 보기'를 눌러야 정답을 가린 채 나오고, 다 풀면 힌트를 안 썼어도 가리지 않고 보여 줌
   const use = q.use && (q.hu || q.done) ? `<div class="g-usage-divider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3.2-1.5 6.1-1.2 8.5.8v13c-2.4-2-5.3-2.3-8.5-.8z"/><path d="M20.5 5.5c-3.2-1.5-6.1-1.2-8.5.8v13c2.4-2 5.3-2.3 8.5-.8z"/></svg></div><div class="g-usage" id="g-hu"><span class="g-usage-label">쓰임</span><span>${esc(q.done ? q.use.p : q.use.m)}</span></div>` : '';
-  box.innerHTML = choTiles(c, reveal, q.hint) + `<div class="gmean">${esc(q.done ? quizClueRaw(c) : quizClue(c))}</div>` + use + (sub ? `<div class="gsub">${esc(sub)}</div>` : '');
+  box.innerHTML = choTiles(c, reveal, q.open) + `<div class="gmean">${esc(q.done ? quizClueRaw(c) : quizClue(c))}</div>` + use + (sub ? `<div class="gsub">${esc(sub)}</div>` : '');
   const st = $('#g-stat');
   if (q.done) { st.className = 'gstat ' + (q.ok ? 'ok' : 'bad'); st.textContent = q.ok ? '맞았어!' : `정답은 ‘${c.w}’${iya(c.w)}.`; }
   else if (q.tries) { st.className = 'gstat bad'; st.textContent = `‘${q.typed}’ 말고. 한 번 더 써 봐.`; }
-  else { st.className = 'gstat'; st.textContent = q.hint ? `앞 글자를 ${q.hint}개 보여 줬어.` : ''; }
+  else { st.className = 'gstat'; st.textContent = q.open.length ? `글자를 ${q.open.length}개 보여 줬어.` : ''; }
   $('#g-ok span').textContent = q.done ? (gm.i + 1 >= gm.words.length ? '결과 보기' : '다음') : '확인';
   $('#g-tools').style.visibility = q.done ? 'hidden' : '';
-  $('#g-tools [data-act="g-hint"]').disabled = q.hint >= Math.max(0, total - 1);
+  $('#g-tools [data-act="g-hint"]').disabled = q.open.length >= Math.max(0, total - 1);
   $('#g-tools [data-act="g-usage"]').disabled = !q.use || q.hu; // 쓰임이 없는 낱말이거나 이미 봤으면
 }
 function choSubmit() {
@@ -1370,16 +1372,25 @@ function choSubmit() {
 function choFinish(ok) {
   const q = gm.cur; if (q.done) return;
   q.done = true; q.ok = ok;
-  const hinted = q.hint > 0 || q.hu; // 쓰임 보기도 힌트로 침
+  const hinted = q.open.length > 0 || q.hu; // 글자 열기·쓰임 보기 모두 힌트로 침
   gm.res.push({ id: q.id, ok, hint: hinted });
   gameStreak(q.id, ok, ok && !hinted && !q.tries);
   updateCho();
   $('#g-prog i').style.width = Math.round((gm.i + 1) / gm.words.length * 1000) / 10 + '%';
+  const inp = $('#g-in'); if (inp && document.activeElement === inp) inp.blur(); // 다 풀면 키보드는 내려감 (다음 문제에서도 정답 쓰기 칸을 눌러야 올라옴)
 }
 function choHint() {
   if (!gm || gm.game !== 'cho' || !gm.cur || gm.cur.done) return;
   const c = BY_ID.get(gm.cur.id), total = [...c.w].filter(isHangul).length;
-  if (gm.cur.hint < total - 1) gm.cur.hint++;
+  const open = gm.cur.open;
+  if (open.length < total - 1) { for (let k = 0; k < total; k++) if (!open.includes(k)) { open.push(k); break; } }
+  updateCho();
+}
+function choTile(k) { // 초성 칸을 눌러 그 글자만 보기
+  if (!gm || gm.game !== 'cho' || !gm.cur || gm.cur.done) return;
+  const c = BY_ID.get(gm.cur.id), total = [...c.w].filter(isHangul).length, open = gm.cur.open;
+  if (!(k >= 0 && k < total) || open.includes(k) || open.length >= total - 1) return;
+  open.push(k);
   updateCho();
 }
 function choShowUse() {
@@ -2058,6 +2069,7 @@ document.addEventListener('click', e => {
     case 'g-scope': if (GSCOPES.includes(a.dataset.s)) { state.settings.gscope = a.dataset.s; save(); renderGameTab(); } break;
     case 'g-again': if (gm) startGame(gm.game, gm.scope); break;
     case 'g-hint': choHint(); break;
+    case 'g-tile': choTile(+a.dataset.k); break;
     case 'g-usage': choShowUse(); break;
     case 'g-clear-input': { const gi = $('#g-in'); if (gi) gi.value = ''; break; }
     case 'g-skip': if (gm && gm.cur && !gm.cur.done) choFinish(false); break;

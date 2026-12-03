@@ -465,6 +465,23 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 .tag.gone{background:var(--paper2);color:var(--ink3);border:1px solid var(--line)}
 #g-foot .btn{max-width:none}
 .loading{display:flex;align-items:center;justify-content:center;height:100%;color:var(--ink3)}
+/* 게임 시작 전 '몇 문제 할까?' 창 */
+.gdlg-bg{position:fixed;inset:0;z-index:44;background:var(--dim);animation:fade .18s}
+.gdlg{position:fixed;left:50%;top:50%;z-index:45;width:min(calc(100% - 36px),360px);transform:translate(-50%,-50%);background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:22px 20px 18px;animation:gdlgIn .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes gdlgIn{from{opacity:0;transform:translate(-50%,-46%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%)}}
+.gdlg-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.gdlg-top .gc-tx b{font-size:1.1rem}
+.gdlg-q{font-size:.88rem;font-weight:700;color:var(--ink2);margin:0 2px 10px}
+.gdlg-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gdlg-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gdlg-opts button{min-height:80px;border-radius:16px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);font-family:var(--serif);font-size:1.8rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.05}
+.gdlg-opts button small{font-family:var(--sans);font-size:.72rem;font-weight:600;color:var(--ink3)}
+.gdlg-opts button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.gdlg-opts button.on small{color:var(--on-accent);opacity:.75}
+.gdlg-note{min-height:1.5em;font-size:.8rem;color:var(--ink3);margin:10px 2px 0;line-height:1.5}
+.gdlg-btns{display:flex;gap:8px;margin-top:14px}
+.gdlg-btns .btn{flex:1;height:54px;border-radius:999px;font-size:1rem}
+.gdlg-btns .btn svg{width:18px;height:18px;flex:none}
 </style>
 </head>
 <body>
@@ -600,11 +617,13 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 <div id="sheet-bg" class="sheet-bg" hidden data-act="close-sheet"></div>
 <div id="sheet" class="sheet" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" data-act="toast-close" hidden></div>
+<div id="gdlg-bg" class="gdlg-bg" hidden data-act="gdlg-close"></div>
+<div id="gdlg" class="gdlg" role="dialog" aria-modal="true" aria-label="게임 시작" hidden></div>
 
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.16.3';
+const APP_VERSION = '1.16.4';
 const DATA_VERSION = '10';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -629,7 +648,7 @@ const plain = s => String(s || '').replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, '$
 function defaults() {
   return {
     items: {},                       // 카드 id → {s:처음 본 시각, f:0없음/1복습중/2외움, ft, k:아는 단어, kt}
-    settings: { cats: [1, 1, 1, 1, 1, 1], font: 1, theme: 'auto', tint: 'ink', hanja: true, ex: true, view: 'card', favSort: 'recent', gscope: 'fav', gcats: [1, 1, 1, 1, 1, 1] },
+    settings: { cats: [1, 1, 1, 1, 1, 1], font: 1, theme: 'auto', tint: 'ink', hanja: true, ex: true, view: 'card', favSort: 'recent', gscope: 'fav', gcats: [1, 1, 1, 1, 1, 1], gcount: {} },
     feed: { seed: Math.floor(Math.random() * 2 ** 31), round: 1, roundSeen: {}, hist: [], hp: -1, pos: 0 },
     sync: { url: '', key: '', last: 0, err: '' },
     hintSeen: false,
@@ -1261,20 +1280,45 @@ function renderGameTab() {
     const n = wait ? 0 : gamePool(key, sc).length;
     const ok = !wait && n >= G.min;
     const sub = wait ? (gqErr ? '연결 필요' : '불러오는 중') : ok ? `${n.toLocaleString()}개` : n ? `${G.min}개부터` : '없음';
-    h += `<button class="gcard" data-act="g-start" data-g="${key}" data-s="${sc}"${ok ? '' : ' disabled'}><span class="gc-ic">${G.ic}</span><span class="gc-tx"><b>${G.name}</b><span>${G.desc}</span></span><span class="gc-n">${sub}${ok ? IC_GO : ''}</span></button>`;
+    h += `<button class="gcard" data-act="g-ask" data-g="${key}" data-s="${sc}"${ok ? '' : ' disabled'}><span class="gc-ic">${G.ic}</span><span class="gc-tx"><b>${G.name}</b><span>${G.desc}</span></span><span class="gc-n">${sub}${ok ? IC_GO : ''}</span></button>`;
   }
   h += `<p class="gnote">${sc === 'fav' ? '' : '여기서 고른 종류는 게임에만 적용돼. 단어 탭은 그대로야.<br>'}즐겨찾기 단어를 힌트 없이 3번 연속으로 맞히면 외운 단어로 옮길지 물어볼게.</p>`;
   const top = body.scrollTop; body.innerHTML = h; body.scrollTop = top;
 }
-function startGame(game, scope) {
+// 게임마다 고를 수 있는 문제 수 (짝 맞추기는 카드 장수 — 2장이 한 짝)
+const GCOUNTS = { cho: [10, 20, 30], blank: [10, 20, 30], pair: [12, 18] };
+const IC_PLAY = svgI('<path d="M8 5.5v13l10.5-6.5z"/>', 18);
+let gdlg = null;
+function gcountOf(game) { const n = (state.settings.gcount || {})[game]; return GCOUNTS[game].includes(n) ? n : GCOUNTS[game][0]; }
+function openGameDlg(game, scope) {
+  const pool = gamePool(game, scope);
+  if (pool.length < GAMES[game].min) { renderGameTab(); return; }
+  gdlg = { game, scope, n: gcountOf(game), pool: pool.length };
+  renderGameDlg();
+  $('#gdlg-bg').hidden = false; $('#gdlg').hidden = false;
+}
+function renderGameDlg() {
+  const { game, scope, n, pool } = gdlg, G = GAMES[game], pair = game === 'pair';
+  const words = pair ? n / 2 : n;
+  let note = '';
+  if (pool < words) note = pair ? `고를 수 있는 단어가 ${pool}개라 ${pool}쌍(${pool * 2}장)으로 할게.` : `고를 수 있는 단어가 ${pool}개라 ${pool}문제로 할게.`;
+  $('#gdlg').innerHTML = `<div class="gdlg-top"><span class="gc-ic">${G.ic}</span><span class="gc-tx"><b>${G.name}</b><span>${SCOPE_NAME[scope]} · 단어 ${pool.toLocaleString()}개</span></span></div>
+    <div class="gdlg-q">${pair ? '카드 몇 장으로 할까?' : '몇 문제 할까?'}</div>
+    <div class="gdlg-opts${pair ? ' two' : ''}">${GCOUNTS[game].map(v => `<button type="button" class="${v === n ? 'on' : ''}" data-act="gdlg-n" data-n="${v}" aria-pressed="${v === n}">${v}<small>${pair ? `장 · ${v / 2}쌍` : '문제'}</small></button>`).join('')}</div>
+    <div class="gdlg-note">${esc(note)}</div>
+    <div class="gdlg-btns"><button type="button" class="btn ghost" data-act="gdlg-close">취소</button><button type="button" class="btn" data-act="gdlg-go">${IC_PLAY}<span>시작</span></button></div>`;
+}
+function closeGameDlg() { gdlg = null; $('#gdlg').hidden = true; $('#gdlg-bg').hidden = true; }
+function startGame(game, scope, n) {
   const G = GAMES[game];
   const pool = gamePool(game, scope);
   if (pool.length < G.min) { renderGameTab(); return; }
+  n = GCOUNTS[game].includes(n) ? n : gcountOf(game);
   const a = shuffle(pool.slice());
   a.sort((x, y) => (gLast.has(x.i) ? 1 : 0) - (gLast.has(y.i) ? 1 : 0)); // 바로 전 판 단어는 뒤로
-  const words = a.slice(0, G.n);
+  const words = a.slice(0, game === 'pair' ? n / 2 : n);
   gLast = new Set(words.map(c => c.i));
-  gm = { game, scope, pool, poolSet: new Set(pool.map(c => c.i)), words, i: 0, res: [], cur: null, asked: false, ready: null };
+  gm = { game, scope, n, pool, poolSet: new Set(pool.map(c => c.i)), words, i: 0, res: [], cur: null, asked: false, ready: null };
   if (game === 'pair') {
     const cards = [];
     words.forEach((c, k) => cards.push({ k, t: 'w' }, { k, t: 'm' }));
@@ -2065,9 +2109,13 @@ document.addEventListener('click', e => {
     case 'g-close': closeGame(); break;
     case 'g-back': case 'g-pick': closeGame(); break;
     case 'g-start': startGame(a.dataset.g, a.dataset.s); break;
+    case 'g-ask': openGameDlg(a.dataset.g, a.dataset.s); break;
+    case 'gdlg-n': if (gdlg) { gdlg.n = +a.dataset.n; state.settings.gcount = Object.assign({}, state.settings.gcount, { [gdlg.game]: gdlg.n }); save(); renderGameDlg(); } break;
+    case 'gdlg-go': if (gdlg) { const d = gdlg; closeGameDlg(); startGame(d.game, d.scope, d.n); } break;
+    case 'gdlg-close': closeGameDlg(); break;
     case 'g-cat': tapGcat(+a.dataset.k); break;
     case 'g-scope': if (GSCOPES.includes(a.dataset.s)) { state.settings.gscope = a.dataset.s; save(); renderGameTab(); } break;
-    case 'g-again': if (gm) startGame(gm.game, gm.scope); break;
+    case 'g-again': if (gm) startGame(gm.game, gm.scope, gm.n); break;
     case 'g-hint': choHint(); break;
     case 'g-tile': choTile(+a.dataset.k); break;
     case 'g-usage': choShowUse(); break;
@@ -2135,6 +2183,7 @@ document.addEventListener('keydown', e => {
   if (!$('#memo').hidden && e.key === 'Escape') return closeMemo();
   if (!$('#sheet').hidden && e.key === 'Escape') return closeSheet();
   if (!$('#modal').hidden && e.key === 'Escape') return closeModal();
+  if (gdlg && e.key === 'Escape') return closeGameDlg();
   if (!$('#game').hidden && e.key === 'Escape') return closeGame();
   if (!$('#review').hidden && rv && $('#modal').hidden && $('#sheet').hidden) {
     if (e.key === 'ArrowRight') return rvGo(1);

@@ -482,6 +482,44 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 .gdlg-btns{display:flex;gap:8px;margin-top:14px}
 .gdlg-btns .btn{flex:1;height:54px;border-radius:999px;font-size:1rem}
 .gdlg-btns .btn svg{width:18px;height:18px;flex:none}
+/* 게임 시작 화면 (한 줄): 큰 명조 제목이 그 게임을 한 번 해 보이고(초성 → 글자, 빈칸 → 채워짐, 별 카드 → 뒤집힘)
+   밑의 가는 줄이 차오른 뒤 사라짐(약 1.2초). 누르면 바로 넘어감 */
+.gintro{position:absolute;inset:0;z-index:6;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.gintro .gi-bg{position:absolute;inset:0;background:var(--bg);animation:giOut .2s ease-in .96s forwards}
+.gintro.fade-in .gi-bg{animation:giBgIn .14s ease-out both,giOut .2s ease-in .96s forwards}
+.gintro .gi-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px 8vh;animation:giOutUp .16s ease-in .9s forwards}
+.gintro .gi-title{display:flex;align-items:baseline;gap:.3em;font-family:var(--serif);font-size:2.5rem;font-weight:700;line-height:1.3;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;animation:giInUp .24s cubic-bezier(.2,.8,.2,1) both}
+.gintro .gi-word{display:flex}
+.gintro .gi-s{position:relative;display:inline-grid;place-items:center}
+.gintro .gi-s>span{grid-area:1/1}
+.gintro .gi-s .a{opacity:0;color:var(--ink2);animation:giBlurOut .3s ease var(--t) both}
+.gintro .gi-s .b.blur{animation:giBlurIn .3s ease var(--t) both}
+.gintro .gi-slot{position:relative;overflow:hidden}
+.gintro .gi-slot::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:2px;border-radius:2px;background:var(--ink2);opacity:0;animation:giLineOut .22s ease .6s both}
+.gintro .gi-slot .b.rise{animation:giRise .34s cubic-bezier(.2,.8,.2,1) var(--t) both}
+.gintro .gi-s.cd{perspective:420px}
+.gintro .gi-s.cd .pin{display:grid;place-items:center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateY(180deg);animation:giFlip .38s cubic-bezier(.3,.7,.3,1) var(--t) both}
+.gintro .gi-s.cd .f{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gintro .gi-s.cd .bk{display:flex;color:var(--accent-ink)}
+.gintro .gi-s.cd .bk svg{width:.6em;height:.6em;opacity:.6}
+.gintro .gi-s.cd .fr{transform:rotateY(180deg)}
+.gintro .gi-line{width:76px;height:3px;border-radius:3px;background:var(--line);margin-top:24px;overflow:hidden;animation:giInUp .2s ease .05s both}
+.gintro .gi-line i{display:block;width:100%;height:100%;background:var(--accent);transform-origin:left center;animation:giBar .76s cubic-bezier(.45,0,.55,1) .14s both}
+.gintro .gi-cap{margin-top:14px;font-size:.9rem;font-weight:600;color:var(--ink3);letter-spacing:-.01em;animation:giInUp .24s ease .44s both}
+@keyframes giBgIn{from{opacity:0}}
+@keyframes giOut{to{opacity:0}}
+@keyframes giInUp{from{opacity:0;transform:translateY(8px)}}
+@keyframes giOutUp{to{opacity:0;transform:translateY(-10px)}}
+@keyframes giBlurOut{from{opacity:1;filter:blur(0)}to{opacity:0;filter:blur(8px)}}
+@keyframes giBlurIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+@keyframes giLineOut{from{opacity:1}to{opacity:0}}
+@keyframes giRise{from{opacity:0;transform:translateY(.55em)}}
+@keyframes giFlip{from{transform:rotateY(0)}}
+@keyframes giBar{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){
+  .gintro *,.gintro *::after{animation:none!important}
+  .gintro .gi-bg,.gintro .gi-in{animation:giOut .2s ease-in .7s forwards!important}
+}
 </style>
 </head>
 <body>
@@ -623,7 +661,7 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.16.4';
+const APP_VERSION = '1.16.5';
 const DATA_VERSION = '10';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1254,7 +1292,7 @@ function openGameTab() {
 }
 function closeGame() {
   const a = document.activeElement; if (a && a.blur && a.id === 'g-in') a.blur();
-  $('#game').hidden = true; gm = null;
+  endIntro(); $('#game').hidden = true; gm = null;
   if (tab === 'fav') renderFav();
   if (tab === 'game') renderGameTab();
 }
@@ -1309,6 +1347,49 @@ function renderGameDlg() {
     <div class="gdlg-btns"><button type="button" class="btn ghost" data-act="gdlg-close">취소</button><button type="button" class="btn" data-act="gdlg-go">${IC_PLAY}<span>시작</span></button></div>`;
 }
 function closeGameDlg() { gdlg = null; $('#gdlg').hidden = true; $('#gdlg-bg').hidden = true; }
+/* ---- 게임 시작 화면 (한 줄) ----
+   시작하면 게임 화면 위에 잠깐 덮임: 큰 명조 제목이 그 게임을 한 번 해 보임
+   (초성 퀴즈: ㅊㅅ ㅋㅈ가 흐릿하게 바뀌어 글자로 / 예문 빈칸: 밑줄 빈칸에 '빈칸'이 올라옴 / 짝 맞추기: 별 카드가 두 장씩 뒤집힘),
+   밑의 가는 줄이 차오르고 'N문제 · 범위'가 나온 뒤 1.2초쯤에 사라짐. 아무 데나 누르면(Esc·Enter·스페이스도) 바로 넘어감.
+   움직임 줄이기를 켠 폰은 움직임 없이 잠깐만 보여 줌. 커서·키보드는 건드리지 않음. */
+let gi = null;
+function introTitle(game) {
+  const words = GAMES[game].name.split(' ');
+  let k = 0;
+  const syl = fn => words.map(w => `<span class="gi-word">${[...w].map(ch => fn(ch, k++)).join('')}</span>`).join('');
+  if (game === 'cho') return syl((ch, i) => `<span class="gi-s" style="--t:${220 + i * 70}ms"><span class="a">${choOf(ch)}</span><span class="b blur">${ch}</span></span>`);
+  if (game === 'blank') return words.map((w, wi) => wi === 0 ? `<span class="gi-word">${[...w].map(ch => `<span class="gi-s"><span class="b">${ch}</span></span>`).join('')}</span>`
+    : `<span class="gi-word gi-slot">${[...w].map((ch, j) => `<span class="gi-s"><span class="b rise" style="--t:${260 + j * 90}ms">${ch}</span></span>`).join('')}</span>`).join('');
+  return syl((ch, i) => `<span class="gi-s cd"><span class="pin" style="--t:${220 + Math.floor(i / 2) * 150}ms"><span class="f bk">${IC_SPARK}</span><span class="f fr">${ch}</span></span></span>`);
+}
+function playIntro(fresh) {
+  endIntro();
+  if (!gm) return;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cap = `${gm.game === 'pair' ? gm.words.length * 2 + '장' : gm.words.length + '문제'} · ${SCOPE_NAME[gm.scope]}`;
+  const el = document.createElement('div');
+  el.className = 'gintro' + (fresh ? '' : ' fade-in'); // 한 판 더: 결과 화면 위로 살짝 페이드
+  el.dataset.act = 'gi-skip';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<div class="gi-bg"></div><div class="gi-in"><div class="gi-title">${introTitle(gm.game)}</div><div class="gi-line"><i></i></div><div class="gi-cap">${esc(cap)}</div></div>`;
+  $('#game').appendChild(el);
+  gi = { el, timer: setTimeout(() => { if (gi && gi.el === el) endIntro(); }, rm ? 940 : 1200), anim: null };
+}
+function skipIntro() {
+  if (!gi || gi.anim) return;
+  const el = gi.el;
+  clearTimeout(gi.timer);
+  if (!el.animate) return endIntro();
+  gi.anim = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'ease-in', fill: 'forwards' });
+  gi.anim.onfinish = () => { if (gi && gi.el === el) endIntro(); };
+}
+function endIntro() {
+  if (!gi) return;
+  const g = gi; gi = null;
+  clearTimeout(g.timer);
+  if (g.anim) g.anim.cancel();
+  g.el.remove();
+}
 function startGame(game, scope, n) {
   const G = GAMES[game];
   const pool = gamePool(game, scope);
@@ -1324,9 +1405,11 @@ function startGame(game, scope, n) {
     words.forEach((c, k) => cards.push({ k, t: 'w' }, { k, t: 'm' }));
     gm.cards = shuffle(cards); gm.open = []; gm.found = 0; gm.moves = 0; gm.lock = false;
   }
+  const fresh = $('#game').hidden;
   $('#game').hidden = false;
   $('#game-body').innerHTML = '';
   renderGame();
+  playIntro(fresh);
 }
 function renderGame() {
   if (!gm) return closeGame();
@@ -2116,6 +2199,7 @@ document.addEventListener('click', e => {
     case 'g-cat': tapGcat(+a.dataset.k); break;
     case 'g-scope': if (GSCOPES.includes(a.dataset.s)) { state.settings.gscope = a.dataset.s; save(); renderGameTab(); } break;
     case 'g-again': if (gm) startGame(gm.game, gm.scope, gm.n); break;
+    case 'gi-skip': skipIntro(); break;
     case 'g-hint': choHint(); break;
     case 'g-tile': choTile(+a.dataset.k); break;
     case 'g-usage': choShowUse(); break;
@@ -2184,6 +2268,7 @@ document.addEventListener('keydown', e => {
   if (!$('#sheet').hidden && e.key === 'Escape') return closeSheet();
   if (!$('#modal').hidden && e.key === 'Escape') return closeModal();
   if (gdlg && e.key === 'Escape') return closeGameDlg();
+  if (gi && !$('#game').hidden && ['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); return skipIntro(); }
   if (!$('#game').hidden && e.key === 'Escape') return closeGame();
   if (!$('#review').hidden && rv && $('#modal').hidden && $('#sheet').hidden) {
     if (e.key === 'ArrowRight') return rvGo(1);

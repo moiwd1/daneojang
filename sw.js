@@ -1,11 +1,12 @@
 /* 민지의 단어장 — 인터넷 없이도 열리게 저장해 두는 일꾼
    index.html은 늘 새 걸 먼저 받아 오고(고친 게 바로 보이게), 나머지는 저장해 둔 걸 써. */
-const CACHE = 'mj-vocab-1.16.7';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './words.json?v=10', './game.json?v=9',
-  './fonts/mj-serif-kor-400.woff2?v=1', './fonts/mj-serif-kor-700.woff2?v=1', './fonts/mj-serif-hanja-400.woff2?v=1', './fonts/mj-serif-hanja-700.woff2?v=1'];
+const CACHE = 'mj-vocab-1.16.8';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './words.json?v=10', './game.json?v=9'];
+// 명조 글씨체: 따로 저장 — 혹시 하나가 안 올라가 있어도 앱 업데이트는 막지 않음 (그땐 그 글씨만 폰 기본 글씨체로)
+const FONTS = ['./mj-serif-kor-400.woff2?v=1', './mj-serif-kor-700.woff2?v=1', './mj-serif-hanja-400.woff2?v=1', './mj-serif-hanja-700.woff2?v=1'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => Promise.all(FONTS.map(u => c.add(u).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

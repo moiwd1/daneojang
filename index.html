@@ -569,6 +569,127 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
 .gdlg-lv button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .gdlg-lv button.on small{color:var(--on-accent);opacity:.75}
 @media (prefers-reduced-motion:reduce){.lvpop{animation:none}}
+/* ---- 학습 통계 (게임·즐겨찾기·기록 탭 오른쪽 위 막대 아이콘으로 열림) ---- */
+.vhead h2{flex:1}
+.vstat{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink2);margin:-4px -8px -4px -2px}
+.vstat svg{width:24px;height:24px}
+#st-title{font-size:1.06rem;letter-spacing:-.01em}
+#stats .obody{display:flex;flex-direction:column;gap:12px}
+.st-period{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px}
+.st-period button{height:38px;border-radius:999px;color:var(--ink2);font-size:.94rem}
+.st-period button.on{background:var(--ink);color:var(--paper);font-weight:700}
+.st-period button:not(.on)+button:not(.on){background:linear-gradient(var(--line),var(--line)) left center/1px 16px no-repeat}
+.st-card{flex:none;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px;text-align:left}
+.st-head{display:flex;align-items:center;gap:8px;min-height:28px}
+.st-head>svg{width:20px;height:20px;flex:none;color:var(--ink2)}
+.st-head>b{flex:1;font-size:.97rem}
+.st-sub{font-size:.75rem;color:var(--ink3)}
+.st-hbtn{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:10px;color:var(--ink2);margin:-4px -6px -4px 0}
+.st-hbtn svg{width:19px;height:19px}
+.st-hbtn:disabled{opacity:.3}
+.st-hgrid{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:12px;align-items:center}
+.st-hh{display:flex;align-items:center;gap:10px;min-width:0}
+.st-circ{width:40px;height:40px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.st-circ svg{width:21px;height:21px}
+.st-circ.star svg{fill:var(--star);stroke:var(--star);stroke-width:1.6;stroke-linejoin:round}
+.st-hh.quiet .st-circ{background:var(--paper2);color:var(--ink3)}
+.st-ht{min-width:0}
+.st-lab{font-size:.78rem;color:var(--ink2);line-height:1.3;word-break:keep-all}
+.st-hh.quiet .st-lab{color:var(--ink3)}
+.st-big{display:flex;align-items:center;gap:4px;font-size:min(1.7rem,7vw);font-weight:700;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.st-big small{font-size:.94rem;font-weight:600;margin-left:2px;letter-spacing:0}
+.st-big.quiet{color:var(--ink2)}
+.st-flame{width:19px;height:19px;flex:none}
+.st-vl{width:1px;height:44px;background:var(--line)}
+.st-hfoot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.st-bar{height:6px;border-radius:9px;background:var(--accent-soft);overflow:hidden}
+.st-bar.big{height:10px;margin-top:12px}
+.st-bar i{display:block;height:100%;border-radius:9px;background:var(--ink)}
+.st-hrow{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:.78rem;line-height:1.4;color:var(--ink3)}
+.st-hfoot .st-hrow:first-child{margin-top:0}
+.st-hrow b{color:var(--ink2);white-space:nowrap}
+.st-acc{display:flex;align-items:center;gap:18px;margin-top:12px}
+.st-donut{position:relative;width:104px;height:104px;flex:none}
+.st-donut svg{display:block;width:104px;height:104px}
+.st-donut circle{fill:none;stroke-width:12}
+.st-donut .trk{stroke:var(--accent-soft)}
+.st-donut .c1{stroke:var(--ink)}
+.st-donut .c2{stroke:var(--ink3);stroke:color-mix(in srgb,var(--ink) 42%,var(--paper))}
+.st-donut .c3{stroke:var(--line);stroke:color-mix(in srgb,var(--ink) 12%,var(--line))}
+.st-lr i.c1{background:var(--ink)}
+.st-lr i.c2{background:var(--ink3);background:color-mix(in srgb,var(--ink) 42%,var(--paper))}
+.st-lr i.c3{background:var(--line);background:color-mix(in srgb,var(--ink) 12%,var(--line))}
+.st-dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.st-dc b{font-size:1.44rem;letter-spacing:-.02em}
+.st-dc b.none{color:var(--ink3)}
+.st-dc span{font-size:.69rem;color:var(--ink3)}
+.st-leg{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;font-size:.84rem;line-height:1.4}
+.st-lr{display:flex;align-items:center;gap:8px}
+.st-lr i{width:9px;height:9px;border-radius:50%;flex:none}
+.st-lr span{flex:1;min-width:0;color:var(--ink2)}
+.st-lr b{white-space:nowrap}
+.st-hr{height:1px;background:var(--line);margin:2px 0}
+.st-note{margin:0;font-size:.875rem;color:var(--ink2);line-height:1.55;word-break:keep-all}
+.st-acc .st-note{flex:1;min-width:0}
+.st-wlist{display:flex;flex-direction:column;margin-top:4px}
+.st-wrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border-bottom:1px solid var(--line);text-align:left}
+.st-wrow:last-child{border-bottom:0}
+.st-rank{width:26px;height:26px;flex:none;border-radius:8px;background:var(--paper2);font-size:.81rem;font-weight:700;color:var(--ink2);display:flex;align-items:center;justify-content:center}
+.st-ww{flex:1;min-width:0;font-size:1rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-wn{font-size:.81rem;color:var(--ink2);white-space:nowrap}
+.st-wn b{color:var(--ink)}
+.st-retry{width:100%;height:44px;margin-top:8px;border-radius:14px;border:1px solid var(--line);background:var(--paper2);display:flex;align-items:center;justify-content:center;gap:6px;font-size:.9rem;font-weight:700;color:var(--ink)}
+.st-retry svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.st-empty{margin:8px 0 0;padding:14px;border-radius:12px;background:var(--paper2);font-size:.875rem;color:var(--ink2);line-height:1.55;word-break:keep-all}
+.st-cap{margin:0 4px;font-size:.8rem;color:var(--ink3);line-height:1.5;word-break:keep-all}
+.st-fav{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px}
+.st-ft{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.st-ft b{font-size:1.31rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.st-ft b small{font-size:.875rem;font-weight:600;margin-left:1px}
+.st-go{display:flex;align-items:center;gap:2px;font-size:.81rem;color:var(--ink2);white-space:nowrap}
+.st-go svg{width:16px;height:16px}
+.st-ym{font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-wk,.st-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.st-wk{margin-top:6px;font-size:.72rem;color:var(--ink3)}
+.st-days{margin-top:2px}
+.st-d{height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.st-d .n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.84rem;font-variant-numeric:tabular-nums;color:var(--ink3)}
+.st-d i{width:5px;height:5px;border-radius:50%}
+.st-d.on .n{color:var(--ink);font-weight:600}
+.st-d.on i{background:var(--ink)}
+.st-d.today .n{box-shadow:inset 0 0 0 1.5px var(--line)}
+.st-d.sel .n{background:var(--ink);color:var(--paper);font-weight:700;box-shadow:none}
+.st-d.out{opacity:.45}
+.st-d.fut .n{opacity:.6}
+.st-dd{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--paper2);font-size:.81rem;color:var(--ink2);line-height:1.5}
+.st-dd b{color:var(--ink)}
+.st-gnum{font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-gnum span{color:var(--ink3);font-weight:500}
+.st-gpct{font-size:.81rem;color:var(--ink3);font-variant-numeric:tabular-nums}
+.st-gfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;font-size:.78rem;color:var(--ink3)}
+.st-gfoot button{font-size:.81rem;color:var(--ink2);font-weight:600;padding:8px 2px;white-space:nowrap}
+.st-goal .st-note{margin-top:6px}
+.st-gbtn{margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:11px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:.875rem;font-weight:700}
+.st-gbtn svg{width:16px;height:16px}
+.goal-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.goal-opts button{height:46px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:1rem;font-weight:700;letter-spacing:-.01em;line-height:44px;display:flex;align-items:baseline;justify-content:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.goal-opts button small{font-size:.78rem;font-weight:500;color:var(--ink3);margin-left:1px;letter-spacing:0}
+.goal-opts button small:first-child{margin:0 3px 0 0;font-weight:600}
+.goal-opts button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.goal-opts button.on small{color:var(--paper);opacity:.72}
+.goal-note{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.goal-note button{flex:none;font-size:.8rem;font-weight:600;color:var(--ink2);padding:0 2px;line-height:1.5}
+.goal-ask{position:fixed;left:12px;right:12px;margin:0 auto;max-width:520px;top:calc(env(safe-area-inset-top) + 10px);z-index:60;background:var(--toast);color:var(--toast-ink);border-radius:16px;padding:12px 8px 8px 14px;box-shadow:0 10px 28px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.1);animation:gaIn .32s cubic-bezier(.16,1,.3,1)}
+.goal-ask.out{animation:gaOut .2s ease forwards;pointer-events:none}
+@keyframes gaIn{from{opacity:0;transform:translateY(-14px)}}
+@keyframes gaOut{to{opacity:0;transform:translateY(-10px)}}
+.ga-row{display:flex;align-items:flex-start;gap:10px}
+.ga-row svg{width:22px;height:22px;flex:none;margin-top:1px;color:var(--toast-btn)}
+.ga-msg{font-size:.9rem;font-weight:500;line-height:1.45}
+.ga-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.ga-btns button{height:36px;padding:0 14px;border-radius:11px;border:1px solid rgba(128,128,128,.5);border-color:color-mix(in srgb,var(--toast-ink) 30%,transparent);color:var(--toast-ink);font-size:.875rem;font-weight:600}
+.ga-btns button.go{border-color:var(--toast-btn);background:var(--toast-btn);color:var(--toast);font-weight:700}
+@media (prefers-reduced-motion:reduce){.goal-ask,.goal-ask.out{animation:none}}
 </style>
 </head>
 <body>
@@ -610,6 +731,7 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
           <button data-act="fav-tab-1" class="on">복습 중</button>
           <button data-act="fav-tab-2">외운 단어</button>
         </div>
+        <button class="vstat" data-act="stats-open" aria-label="학습 통계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 19v-5.5M12 19v-9M17.5 19V5"/></svg></button>
       </div>
       <div class="vbody" id="fav-body"></div>
       <div class="scrollbtns" aria-hidden="true"><button class="sbtn" data-act="scroll-top" aria-label="맨 위로" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button class="sbtn" data-act="scroll-bottom" aria-label="맨 아래로" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
@@ -617,7 +739,7 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
 
     <!-- 게임 -->
     <section id="v-game" class="view" aria-label="게임">
-      <div class="vhead"><h2>게임</h2></div>
+      <div class="vhead"><h2>게임</h2><button class="vstat" data-act="stats-open" aria-label="학습 통계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 19v-5.5M12 19v-9M17.5 19V5"/></svg></button></div>
       <div class="vbody" id="gtab-body"></div>
     </section>
 
@@ -629,6 +751,7 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
           <button data-act="hist-tab-seen" class="on" aria-selected="true">본 단어</button>
           <button data-act="hist-tab-memo" aria-selected="false">메모</button>
         </div>
+        <button class="vstat" data-act="stats-open" aria-label="학습 통계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 19v-5.5M12 19v-9M17.5 19V5"/></svg></button>
       </div>
       <div class="vbody" id="memo-body" hidden>
         <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -672,6 +795,16 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
   <div class="ofoot" id="g-foot" hidden></div>
 </div>
 
+<!-- 학습 통계 -->
+<div id="stats" class="overlay" hidden>
+  <div class="ohead">
+    <button class="x" data-act="st-back" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <b id="st-title">학습 통계</b>
+    <span class="x" aria-hidden="true"></span>
+  </div>
+  <div class="obody" id="stats-body"></div>
+</div>
+
 <div id="modal" class="overlay" hidden>
   <div class="ohead"><span></span><button class="x" data-act="close-modal" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="obody" id="modal-body"></div>
@@ -708,11 +841,14 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
 <div id="toast" class="toast" role="status" aria-live="polite" data-act="toast-close" hidden></div>
 <div id="gdlg-bg" class="gdlg-bg" hidden data-act="gdlg-close"></div>
 <div id="gdlg" class="gdlg" role="dialog" aria-modal="true" aria-label="게임 시작" hidden></div>
+<div id="sdlg-bg" class="gdlg-bg" hidden data-act="goal-close"></div>
+<div id="sdlg" class="gdlg" role="dialog" aria-modal="true" aria-label="목표 정하기" hidden></div>
+<div id="goal-ask" class="goal-ask" role="status" aria-live="polite" hidden></div>
 
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.17.1';
+const APP_VERSION = '1.18.0';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -743,6 +879,9 @@ function defaults() {
     sync: { url: '', key: '', last: 0, err: '' },
     hintSeen: false,
     gs: {},                          // 게임 연속 정답 (즐겨찾기 단어만, 이 폰에만 저장)
+    qlog: [],                        // 학습 통계 기록 [시각, 카드 id, 결과, 게임, 기기] (아래 '학습 통계')
+    qsent: 0, lcur: 0,               // 두 폰 맞추기: 이 폰 기록을 시트에 올린 개수, 시트에서 받아 온 줄 수
+    kv: { goal: { v: 0, t: 0 }, goalAsk: { v: 0, t: 0 } }, // 목표(본 단어 몇 개)·목표 띠를 띄웠는지 — 두 폰이 같이 씀
   };
 }
 let state = defaults();
@@ -758,6 +897,8 @@ function load() {
       state.sync = Object.assign(d.sync, s.sync || {});
       state.items = s.items || {};
       state.gs = s.gs && typeof s.gs === 'object' ? s.gs : {};
+      state.qlog = Array.isArray(s.qlog) ? s.qlog.filter(e => Array.isArray(e) && e.length >= 5) : [];
+      state.kv = Object.assign(d.kv, s.kv && typeof s.kv === 'object' ? s.kv : {});
     }
   } catch (e) { memoryOnly = true; }
 }
@@ -800,8 +941,9 @@ function isFav(id) { const it = item(id); return !!(it && it.f); }
 function isKnown(id) { const it = item(id); return !!(it && it.k); }
 function markSeen(id) {
   const it = touch(id);
-  if (!it.s) { it.s = now(); changed(); }
+  if (!it.s) { it.s = now(); changed(); askGoalSoon(); }
   if (state.feed.round > 1) state.feed.roundSeen[id] = 1;
+  markActive();
 }
 function setFav(id, f) { const it = touch(id); it.f = f; it.ft = now(); if (f !== 1 && state.gs[id] != null) delete state.gs[id]; changed(); }
 function setKnown(id, k) { const it = touch(id); it.k = k ? 1 : 0; it.kt = now(); changed(); }
@@ -1113,6 +1255,7 @@ function openCard(id, push = true) {
   $('#modal-body').innerHTML = `<div class="card">${cardHTML(c)}</div>`;
   $('#modal-body').scrollTop = 0;
   renderModalFoot(c);
+  markActive();
 }
 function renderModalFoot(c) {
   const it = item(c.i) || {};
@@ -1262,6 +1405,7 @@ function renderReview() {
     return;
   }
   const c = rv.list[rv.i];
+  markActive();
   const q = c.n || plain(c.s[0].d);
   let front;
   if (rv.mode === 'w') front = `<div class="hw${c.w.length > 6 ? ' long' : ''}">${esc(c.w)}</div>${c.h && state.settings.hanja ? `<div class="hj">${esc(c.h)}</div>` : ''}`;
@@ -1290,7 +1434,7 @@ const GAMES = {
   blank: { name: '예문 빈칸', desc: '예문 속 빈칸에 들어갈 말을 넷 중에서 골라. 막히면 뜻이나 다른 예문을 힌트로 볼 수 있어.', min: 1, n: 10, ic: IC_G_BLANK },
   pair: { name: '짝 맞추기', desc: '카드를 두 장씩 뒤집어서 단어와 뜻의 짝을 찾아.', min: 3, n: 6, ic: IC_G_PAIR },
 };
-const SCOPE_NAME = { fav: '즐겨찾기', seen: '본 단어', all: '모든 단어' };
+const SCOPE_NAME = { fav: '즐겨찾기', seen: '본 단어', all: '모든 단어', wrong: '자주 틀리는 단어' };
 const GSCOPES = ['fav', 'seen', 'all'];
 const IC_GO = svgI('<path d="M9.5 6l6 6-6 6"/>', 16);
 let GQ = null, gqLoading = null, gqErr = false, PHRASES = null;
@@ -1357,10 +1501,11 @@ function tapGcat(i) {
   else { next = cats.slice(); next[i] = next[i] ? 0 : 1; if (!next.some(Boolean)) next = CATS.map(() => 1); }
   state.settings.gcats = next; save(); renderGameTab();
 }
-function glvUsable(scope) { return scope === 'fav' || lvUsable(gcatsNow()); }
+function glvUsable(scope) { return scope === 'fav' || (scope !== 'wrong' && lvUsable(gcatsNow())); }
 function glvNow(scope) { const l = state.settings.glv; return [1, 2, 3].includes(l) && glvUsable(scope) ? l : 0; }
 function gamePool(game, scope, lv = glvNow(scope)) {
   const out = [];
+  if (scope === 'wrong') { for (const id of gWrong) { const c = BY_ID.get(id); if (c && !GONE.has(id) && gameOK(game, c)) out.push(c); } return out; }
   if (scope === 'fav') {
     for (const [id, it] of Object.entries(state.items)) if (it.f === 1) { const c = BY_ID.get(+id); if (c && (!lv || c.lv === lv) && gameOK(game, c)) out.push(c); }
     return out;
@@ -1622,6 +1767,7 @@ function choFinish(ok) {
   q.done = true; q.ok = ok;
   const hinted = q.open.length > 0 || q.hu; // 글자 열기·쓰임 보기 모두 힌트로 침
   gm.res.push({ id: q.id, ok, hint: hinted });
+  logQ(q.id, ok ? (hinted || q.tries ? 1 : 2) : 0, 'c');
   gameStreak(q.id, ok, ok && !hinted && !q.tries);
   updateCho();
   $('#g-prog i').style.width = Math.round((gm.i + 1) / gm.words.length * 1000) / 10 + '%';
@@ -1769,6 +1915,7 @@ function blankPick(k) {
   gm.cur.pick = o.o; gm.cur.pickId = o.id;
   const usedHint = !!(gm.cur.hm || gm.cur.hx); // 처음부터 보여 준 뜻은 힌트로 안 센다
   gm.res.push({ id: gm.cur.id, ok, hint: usedHint });
+  logQ(gm.cur.id, ok ? (usedHint ? 1 : 2) : 0, 'b');
   gameStreak(gm.cur.id, ok, ok && !usedHint);
   renderBlank();
   const nx = $('#game-body .gnext');
@@ -1973,7 +2120,7 @@ function renderKnownList() {
 
 /* ================= 백업 ================= */
 function exportBackup() {
-  const data = { app: 'mj-vocab', v: 1, at: new Date().toISOString(), items: state.items, settings: state.settings };
+  const data = { app: 'mj-vocab', v: 1, at: new Date().toISOString(), items: state.items, settings: state.settings, qlog: state.qlog, kv: state.kv };
   const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
   const d = new Date();
   const name = `단어장백업_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
@@ -1993,6 +2140,8 @@ function importBackup(file) {
       if (data.app !== 'mj-vocab' || !data.items) throw new Error('형식');
       let n = 0;
       for (const [id, v] of Object.entries(data.items)) { state.items[id] = mergeItem(state.items[id] || {}, v); n++; }
+      if (Array.isArray(data.qlog)) mergeLog(data.qlog.map(e => [e[4], e[0], e[1], e[2], e[3]]));
+      mergeKv(data.kv);
       moveIds(); changed(); refreshViews(); loadGone(); toast(`백업에서 ${n}개 기록을 합쳤어.`, null, 'check');
     } catch (e) { toast('이 파일은 단어장 백업이 아니야.', null, 'warn'); }
   };
@@ -2041,7 +2190,8 @@ async function syncNow() {
       const c = BY_ID.get(+id);
       items[id] = Object.assign({}, it, c ? { w: c.w } : {});
     }
-    const res = await fetch(sy.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: sy.key, items }) });
+    const mine = state.qlog.filter(e => e[4] === DEV), log = mine.slice(Math.min(+state.qsent || 0, mine.length)).map(e => [e[4], e[0], e[1], e[2], e[3]]);
+    const res = await fetch(sy.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: sy.key, items, log, lcur: +state.lcur || 0, kv: state.kv }) });
     const data = await res.json();
     if (!data.ok) throw new Error(data.error === 'key' ? '비밀 키가 맞지 않아' : (data.error || '시트에서 오류가 났어'));
     for (const [id, v] of Object.entries(data.items || {})) {
@@ -2049,6 +2199,8 @@ async function syncNow() {
       delete m.w;
       state.items[id] = m;
     }
+    if (Array.isArray(data.log)) { mergeLog(data.log); state.qsent = mine.length; state.lcur = +data.lcount || 0; } // 통계를 아는 Code.gs(1.18.0~)일 때만
+    mergeKv(data.kv);
     if (moveIds()) syncAgain = true; // 예전 번호 기록이 다른 폰에서 들어왔으면 옮긴 걸 다시 올림
     sy.last = now(); sy.err = ''; ok = true;
     saveNow();
@@ -2059,6 +2211,307 @@ async function syncNow() {
   if (ok) { refreshViews(true); loadGone(); }
   if (syncAgain) { syncAgain = false; scheduleSync(); }
   return ok;
+}
+
+/* ================= 학습 통계 =================
+   기록(state.qlog) 한 줄: [시각, 카드 id, 결과, 게임, 기기]
+   결과: 0 틀림 · 1 힌트 쓰고(또는 두 번째에) 맞힘 · 2 힌트 없이 한 번에 맞힘 · 9 카드를 본 날 표시(하루 한 번)
+   게임: c 초성 퀴즈 · b 예문 빈칸 (짝 맞추기는 안 셈). 기기: 폰마다 다른 짧은 이름 (두 폰 기록이 겹치지 않게)
+   공부한 날 = 처음 본 날(items.s)이 있거나 기록이 남은 날. 연속 일수는 오늘 아직 안 했어도 어제까지 이어졌으면 그대로.
+   목표·목표 띠는 state.kv ({v, t}: 바꾼 시각이 나중인 쪽이 이김). 두 폰 맞추기는 Code.gs의 '통계기록'·'통계설정' 시트 */
+const DEV = (() => {
+  try { let d = localStorage.getItem('mj-vocab-dev'); if (!d) { d = Math.random().toString(36).slice(2, 8); localStorage.setItem('mj-vocab-dev', d); } return d; }
+  catch (e) { return 'm' + Math.random().toString(36).slice(2, 7); }
+})();
+const DAY_MS = 86400000;
+function dayKey(t) { const d = new Date(t); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+function dayFrom(k, n) { return dayKey(new Date(Math.floor(k / 10000), Math.floor(k / 100) % 100 - 1, k % 100 + n).getTime()); }
+function dayStart(t) { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+let qkeys = null, actDay = 0, lastQT = 0;
+function qkey(e) { return e[4] + '|' + e[0] + '|' + e[1] + '|' + e[2]; }
+function qkeySet() { if (!qkeys) qkeys = new Set(state.qlog.map(qkey)); return qkeys; }
+function logQ(id, r, g) {
+  const t = lastQT = Math.max(now(), lastQT + 1); // 같은 순간 두 줄도 서로 다른 줄로 (두 폰 맞추기에서 하나로 합쳐지지 않게)
+  const e = [t, +id || 0, r, g || '', DEV];
+  state.qlog.push(e); qkeySet().add(qkey(e)); actDay = dayKey(e[0]);
+  changed();
+}
+function markActive() { // 카드를 본 날: 이 폰에서 오늘 남긴 기록이 없을 때만 한 줄
+  const k = dayKey(now());
+  if (actDay === k) return;
+  actDay = k;
+  if (state.qlog.some(e => e[4] === DEV && dayKey(e[0]) === k)) return;
+  logQ(0, 9, '');
+}
+function mergeLog(rows) { // 시트·백업에서 온 줄 [기기, 시각, id, 결과, 게임] → 없는 것만 더함
+  const ks = qkeySet(); let n = 0;
+  for (const r of rows || []) {
+    if (!Array.isArray(r)) continue;
+    const e = [+r[1] || 0, +r[2] || 0, +r[3], String(r[4] || ''), String(r[0] || '')];
+    if (!e[0] || !e[4] || ![0, 1, 2, 9].includes(e[2])) continue;
+    const k = qkey(e); if (ks.has(k)) continue;
+    ks.add(k); state.qlog.push(e); n++;
+  }
+  return n;
+}
+function mergeKv(kv) {
+  if (!kv || typeof kv !== 'object') return;
+  for (const k of Object.keys(state.kv)) { const v = kv[k]; if (v && +v.t > (+state.kv[k].t || 0)) state.kv[k] = { v: v.v, t: +v.t }; }
+}
+function stFrom(p) { return p === 'all' ? 0 : dayStart(now()) - (p - 1) * DAY_MS; }
+function seenStats(from) {
+  let seen = 0, mem = 0, known = 0, rev = 0;
+  for (const [k, it] of Object.entries(state.items)) {
+    const id = +k, has = BY_ID.has(id), cur = has && !GONE.has(id);
+    if (cur && it.s && it.s >= from) seen++;
+    if (has && it.f === 2 && (+it.ft || 0) >= from) mem++;
+    if (cur && it.k && (+it.kt || 0) >= from) known++;
+    if (has && it.f === 1) rev++;
+  }
+  return { seen, mem, known, rev };
+}
+function activeDays() {
+  const s = new Set();
+  for (const it of Object.values(state.items)) if (it.s) s.add(dayKey(it.s));
+  for (const e of state.qlog) s.add(dayKey(e[0]));
+  return s;
+}
+function streakOf(days, today = dayKey(now())) {
+  let d = days.has(today) ? today : dayFrom(today, -1), cur = 0;
+  while (days.has(d)) { cur++; d = dayFrom(d, -1); }
+  let best = 0, run = 0, prev = 0;
+  for (const k of [...days].sort((a, b) => a - b)) { run = prev && dayFrom(prev, 1) === k ? run + 1 : 1; if (run > best) best = run; prev = k; }
+  return { cur, best };
+}
+function quizStats(from) {
+  let clean = 0, hint = 0, wrong = 0;
+  const per = new Map();
+  for (const e of state.qlog) {
+    const r = e[2]; if (r > 2 || e[0] < from) continue;
+    if (r === 2) clean++; else if (r === 1) hint++; else wrong++;
+    let a = per.get(e[1]); if (!a) per.set(e[1], a = []);
+    a.push(e);
+  }
+  const list = [];
+  for (const [id, a] of per) { // 자주 틀리는 단어: 두 번 이상 풀었고 틀린 적이 있는데, 마지막 두 번을 연속으로 맞히지는 않은 단어
+    if (a.length < 2 || !BY_ID.has(id)) continue;
+    a.sort((x, y) => x[0] - y[0]);
+    let w = 0, lastW = 0, cg = 0, bg = 0;
+    for (const e of a) if (e[2] === 0) { w++; lastW = e[0]; if (e[3] === 'b') bg++; else cg++; }
+    if (!w || (a[a.length - 1][2] > 0 && a[a.length - 2][2] > 0)) continue;
+    list.push({ id, n: a.length, w, lastW, cg, bg });
+  }
+  list.sort((x, y) => y.w - x.w || y.w / y.n - x.w / x.n || y.lastW - x.lastW);
+  return { clean, hint, wrong, total: clean + hint + wrong, list };
+}
+function dayDetail(k) {
+  let seen = 0, q = 0;
+  for (const it of Object.values(state.items)) if (it.s && dayKey(it.s) === k) seen++;
+  for (const e of state.qlog) if (e[2] <= 2 && dayKey(e[0]) === k) q++;
+  return { seen, q };
+}
+function goalN() { const g = state.kv.goal; return g && +g.v > 0 ? +g.v : 0; }
+
+const IC_ST = {
+  cal: svgI('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+  target: svgI('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>'),
+  dart: svgI('<circle cx="11" cy="13" r="7.5"/><circle cx="11" cy="13" r="3.8"/><path d="M11 13l8-8M15.5 5H19v3.5"/>'),
+  trophy: svgI('<path d="M8 4.5h8V9a4 4 0 0 1-8 0z"/><path d="M8 6.5H5.5a2.5 2.5 0 0 0 2.7 3.3M16 6.5h2.5a2.5 2.5 0 0 1-2.7 3.3M12 13v3.5M8.5 20h7M9.5 16.5h5V20h-5z"/>'),
+  next: svgI('<path d="M9 6l6 6-6 6"/>'),
+  prev: svgI('<path d="M15 6l-6 6 6 6"/>'),
+  plus: svgI('<path d="M12 6v12M6 12h12"/>'),
+  check: svgI('<path d="M5.5 12.5l4 4 9-9"/>', 18),
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>',
+  flame: '<svg class="st-flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.4c.5 2.7 2.1 4.3 3.6 6 1.6 1.8 2.8 3.7 2.8 6.2 0 3.9-3 6.9-7 6.9s-7-3-7-6.9c0-2.4 1.1-4.3 2.6-5.8.1 1.6.9 2.9 2.1 3.4-.4-3.7.9-7.2 2.9-9.8z" fill="#E8803A"/><path d="M12 21.2c-2 0-3.5-1.5-3.5-3.4 0-1.7 1.1-2.9 2.3-4 .3 1 .9 1.7 1.8 1.9.1-1.5.7-2.8 1.6-3.9 1.1 1.3 1.9 2.7 1.9 4.6 0 2.6-1.8 4.8-4.1 4.8z" fill="#F7BE5C"/></svg>',
+};
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+let st = null;  // 통계 화면: { p: 'all'|7|30, view: 'main'|'wrong', y, m: 보는 달, sel: 누른 날 }
+function openStats() {
+  const d = new Date();
+  st = { p: 'all', view: 'main', y: d.getFullYear(), m: d.getMonth(), sel: dayKey(d.getTime()) };
+  $('#stats').hidden = false;
+  renderStats();
+  $('#stats-body').scrollTop = 0;
+}
+function closeStats() { $('#stats').hidden = true; st = null; }
+function statsBack() {
+  if (st && st.view !== 'main') { st.view = 'main'; renderStats(); $('#stats-body').scrollTop = 0; }
+  else closeStats();
+}
+function renderStats() {
+  if (!st) return;
+  const body = $('#stats-body'), from = stFrom(st.p), qs = quizStats(from), top = body.scrollTop;
+  $('#st-title').textContent = st.view === 'wrong' ? '자주 틀리는 단어' : '학습 통계';
+  if (st.view === 'wrong') body.innerHTML = stWrongAll(qs);
+  else {
+    const s = seenStats(from), all = st.p === 'all' ? s : seenStats(0), days = activeDays();
+    body.innerHTML = stPeriodHTML() + stHeroHTML(s, days) + stAccHTML(qs) + stWrongHTML(qs) + stFavHTML(all.rev) + stCalHTML(days) + stGoalHTML(all.seen);
+  }
+  body.scrollTop = top;
+}
+function stPeriodHTML() {
+  return `<div class="st-period" role="tablist" aria-label="기간">${[['all', '전체'], [7, '최근 7일'], [30, '최근 30일']].map(([p, n]) =>
+    `<button role="tab" data-act="st-p" data-p="${p}" class="${st.p === p ? 'on' : ''}" aria-selected="${st.p === p}">${n}</button>`).join('')}</div>`;
+}
+function stHeroHTML(s, days) {
+  const total = CARDS.length, sk = streakOf(days);
+  const pct = s.seen ? Math.min(s.seen >= total ? 100 : 99, Math.max(1, Math.round(s.seen * 100 / total))) : 0;
+  const lab = st.p === 'all' ? '지금까지 본 단어' : `최근 ${st.p}일 본 단어`;
+  const streak = sk.cur
+    ? `<div class="st-lab">연속 학습 일수</div><div class="st-big"><span>${sk.cur.toLocaleString()}<small>일</small></span>${IC_ST.flame}</div>`
+    : `<div class="st-lab">가장 긴 연속 기록</div><div class="st-big quiet"><span>${sk.best ? sk.best.toLocaleString() + '<small>일</small>' : '–'}</span></div>`;
+  return `<section class="st-card st-hero"><div class="st-hgrid">
+    <div class="st-hh"><span class="st-circ">${IC_BOOK}</span><div class="st-ht"><div class="st-lab">${lab}</div><div class="st-big"><span>${s.seen.toLocaleString()}<small>개</small></span></div></div></div>
+    <i class="st-vl" aria-hidden="true"></i>
+    <div class="st-hh${sk.cur ? '' : ' quiet'}"><span class="st-circ">${IC_ST.cal}</span><div class="st-ht">${streak}</div></div>
+  </div><div class="st-hfoot">${st.p === 'all' ? `<div class="st-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ''}
+    <div class="st-hrow"><span>외운 단어 ${s.mem.toLocaleString()} · 아는 단어 ${s.known.toLocaleString()}</span>${st.p === 'all' ? `<b>${total.toLocaleString()}개 중 ${pct}%</b>` : ''}</div></div></section>`;
+}
+function stAccHTML(q) {
+  const head = `<div class="st-head">${IC_ST.target}<b>정답률</b><span class="st-sub">초성 퀴즈 · 예문 빈칸</span></div>`;
+  if (!q.total) return `<section class="st-card st-accc">${head}<div class="st-acc"><div class="st-donut"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="42" class="trk"/></svg><div class="st-dc"><b class="none">–</b></div></div><p class="st-note">아직 푼 문제가 없어.<br>초성 퀴즈나 예문 빈칸을 하면 여기에 쌓여.</p></div></section>`;
+  const C = 2 * Math.PI * 42, parts = [[q.clean, 'c1'], [q.hint, 'c2'], [q.wrong, 'c3']].filter(x => x[0] > 0), gap = parts.length > 1 ? 3 : 0;
+  let off = 0, segs = '';
+  for (const [n, cls] of parts) {
+    const len = C * n / q.total;
+    segs += `<circle cx="52" cy="52" r="42" class="${cls}" stroke-dasharray="${Math.max(len - gap, 0.6).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`;
+    off += len;
+  }
+  const row = (cls, name, n) => `<div class="st-lr"><i class="${cls}"></i><span>${name}</span><b>${n.toLocaleString()}개</b></div>`;
+  return `<section class="st-card st-accc">${head}<div class="st-acc"><div class="st-donut"><svg viewBox="0 0 104 104" aria-hidden="true"><g transform="rotate(-90 52 52)">${segs}</g></svg><div class="st-dc"><b>${Math.round(q.clean * 100 / q.total)}%</b><span>힌트 없이</span></div></div>
+    <div class="st-leg">${row('c1', '힌트 없이 맞힘', q.clean)}${row('c2', '힌트 쓰고 맞힘', q.hint)}${row('c3', '틀림', q.wrong)}<i class="st-hr"></i><div class="st-lr"><span>총 문제 수</span><b>${q.total.toLocaleString()}개</b></div></div></div></section>`;
+}
+function stWrongRow(x, k) {
+  const c = BY_ID.get(x.id);
+  return `<button class="st-wrow" data-act="open" data-id="${x.id}"><span class="st-rank">${k + 1}</span><span class="st-ww">${esc(c.w)}</span><span class="st-wn">${x.n}번 중 <b>${x.w}번</b> 틀림</span></button>`;
+}
+const ST_RETRY = () => `<button class="st-retry" data-act="st-retry">${IC_PLAY}<span>이 단어들만 다시 풀기</span></button>`;
+function stWrongHTML(q) {
+  const L = q.list;
+  return `<section class="st-card st-wrong"><div class="st-head">${IC_ST.dart}<b>자주 틀리는 단어</b>${L.length ? `<button class="st-hbtn" data-act="st-wrong-all" aria-label="자주 틀리는 단어 전부 보기">${IC_ST.next}</button>` : ''}</div>` +
+    (L.length ? `<div class="st-wlist">${L.slice(0, 3).map(stWrongRow).join('')}</div>${ST_RETRY()}`
+      : `<p class="st-empty">아직 없어. 두 번 이상 푼 단어 중에 자주 틀린 게 생기면 여기에 나와.</p>`) + `</section>`;
+}
+function stWrongAll(q) {
+  const when = st.p === 'all' ? '지금까지' : `최근 ${st.p}일 동안`;
+  if (!q.list.length) return `<section class="st-card st-wrong"><p class="st-empty">아직 없어. 두 번 이상 푼 단어 중에 자주 틀린 게 생기면 여기에 나와.</p></section>`;
+  return `<p class="st-cap">${when} 두 번 이상 푼 단어 중에 틀린 적이 있는 단어 ${q.list.length.toLocaleString()}개야. 두 번 연속으로 맞히면 빠져.</p>
+    <section class="st-card st-wrong"><div class="st-wlist">${q.list.map(stWrongRow).join('')}</div>${ST_RETRY()}</section>`;
+}
+function stFavHTML(n) {
+  return `<button class="st-card st-fav" data-act="st-fav"><span class="st-circ star">${IC_ST.star}</span><span class="st-ft"><span class="st-lab">즐겨찾기 복습 중</span><b>${n.toLocaleString()}<small>개</small></b></span><span class="st-go">복습하러 가기${IC_ST.next}</span></button>`;
+}
+function stCalHTML(days) {
+  const today = dayKey(now()), { y, m } = st, t = new Date();
+  const lead = new Date(y, m, 1).getDay(), nDays = new Date(y, m + 1, 0).getDate();
+  const ym = y * 12 + m, curYM = t.getFullYear() * 12 + t.getMonth();
+  const first = days.size ? Math.min(...days) : today, minYM = Math.floor(first / 10000) * 12 + Math.floor(first / 100) % 100 - 1;
+  let cells = '';
+  for (let i = lead; i > 0; i--) { const k = dayKey(new Date(y, m, 1 - i).getTime()); cells += `<span class="st-d out${days.has(k) ? ' on' : ''}" aria-hidden="true"><span class="n">${k % 100}</span><i></i></span>`; }
+  for (let d = 1; d <= nDays; d++) {
+    const k = y * 10000 + (m + 1) * 100 + d, on = days.has(k), fut = k > today;
+    const cls = (on ? ' on' : '') + (k === st.sel ? ' sel' : '') + (k === today ? ' today' : '') + (fut ? ' fut' : '');
+    cells += fut ? `<span class="st-d${cls}"><span class="n">${d}</span><i></i></span>`
+      : `<button class="st-d${cls}" data-act="st-day" data-k="${k}" aria-label="${m + 1}월 ${d}일${on ? ', 공부한 날' : ''}" aria-pressed="${k === st.sel}"><span class="n">${d}</span><i></i></button>`;
+  }
+  let det = '<div class="st-dd">날짜를 누르면 그날 기록을 보여 줘.</div>';
+  if (st.sel && Math.floor(st.sel / 100) === y * 100 + m + 1) {
+    const k = st.sel, sd = new Date(y, m, k % 100), dd = dayDetail(k), parts = [];
+    if (dd.seen) parts.push(`본 단어 ${dd.seen.toLocaleString()}개`);
+    if (dd.q) parts.push(`푼 문제 ${dd.q.toLocaleString()}개`);
+    det = `<div class="st-dd"><b>${m + 1}월 ${k % 100}일 ${WD[sd.getDay()]}요일</b> · ${parts.length ? parts.join(' · ') : days.has(k) ? '카드를 다시 본 날' : '기록이 없는 날이야'}</div>`;
+  }
+  return `<section class="st-card st-cal"><div class="st-head">${IC_ST.cal}<b>공부한 날</b><button class="st-hbtn" data-act="st-mon" data-d="-1" aria-label="지난달"${ym <= minYM ? ' disabled' : ''}>${IC_ST.prev}</button><span class="st-ym">${y}년 ${m + 1}월</span><button class="st-hbtn" data-act="st-mon" data-d="1" aria-label="다음 달"${ym >= curYM ? ' disabled' : ''}>${IC_ST.next}</button></div>
+    <div class="st-wk" aria-hidden="true">${WD.map(w => `<span>${w}</span>`).join('')}</div><div class="st-days">${cells}</div>${det}</section>`;
+}
+function stGoalHTML(seen) {
+  const g = goalN(), head = `<div class="st-head">${IC_ST.trophy}<b>학습 목표</b>`;
+  if (!g) return `<section class="st-card st-goal">${head}</div><p class="st-note">본 단어를 몇 개까지 볼지 정해 둘 수 있어. 기한은 없어.</p><button class="st-gbtn" data-act="goal-open">${IC_ST.plus}<span>목표 정해 보기</span></button></section>`;
+  const done = seen >= g, pct = done ? 100 : Math.floor(seen * 100 / g);
+  return `<section class="st-card st-goal">${head}<span class="st-gnum">${Math.min(seen, g).toLocaleString()} <span>/ ${g.toLocaleString()}개</span></span><span class="st-gpct">(${pct}%)</span></div>
+    <div class="st-bar big" aria-hidden="true"><i style="width:${pct}%"></i></div>
+    <div class="st-gfoot"><span>${done ? '목표를 이뤘어!' : '본 단어 기준 · 기한 없음'}</span><button data-act="goal-open">${done ? '새 목표 정하기' : '바꾸기'}</button></div></section>`;
+}
+/* ---- 자주 틀리는 단어만 다시 풀기: 게임 범위 'wrong' ---- */
+let gWrong = [];
+async function stRetry() {
+  const q = quizStats(stFrom(st ? st.p : 'all'));
+  gWrong = q.list.map(x => x.id);
+  if (!GQ) { try { await loadGame(); } catch (e) { /* 초성 퀴즈는 없어도 됨 */ } }
+  let cg = 0, bg = 0; for (const x of q.list) { cg += x.cg; bg += x.bg; }
+  let game = bg > cg ? 'blank' : 'cho';
+  if (gamePool(game, 'wrong', 0).length < GAMES[game].min) game = game === 'cho' ? 'blank' : 'cho';
+  if (gamePool(game, 'wrong', 0).length < GAMES[game].min) { toast('다시 풀 수 있는 단어가 없어'); return; }
+  closeStats();
+  openGameDlg(game, 'wrong');
+}
+/* ---- 목표 정하기 창 (게임 시작 창과 같은 모양, 칸만 낮은 알약) ---- */
+const GOAL_STEPS = [500, 1000, 1500, 3000, 5000, 7000, 8000, 9000];
+let gol = null;
+function goalOpts(seen) { const total = CARDS.length, a = GOAL_STEPS.filter(n => n > seen && n < total).slice(0, 5); if (seen < total) a.push(total); return a; }
+function openGoalDlg() {
+  const seen = seenStats(0).seen, opts = goalOpts(seen), cur = goalN();
+  gol = { seen, opts, n: opts.includes(cur) ? cur : (opts[0] || 0) };
+  renderGoalDlg();
+  const box = $('#sdlg'), bg = $('#sdlg-bg');
+  box.classList.remove('out', 'go'); bg.classList.remove('out', 'go');
+  bg.hidden = false; box.hidden = false;
+}
+function renderGoalDlg() {
+  const { seen, opts, n } = gol, total = CARDS.length, cur = goalN();
+  const btn = v => `<button type="button" class="${v === n ? 'on' : ''}" data-act="goal-n" data-n="${v}" aria-pressed="${v === n}">${v === total ? `<small>전부</small>${v.toLocaleString()}` : `${v.toLocaleString()}<small>개</small>`}</button>`;
+  $('#sdlg').innerHTML = `<div class="gdlg-top"><span class="gc-ic">${IC_ST.trophy}</span><span class="gc-tx"><b>학습 목표</b><span>지금까지 본 단어 ${seen.toLocaleString()}개</span></span></div>
+    ${opts.length ? `<div class="gdlg-q">본 단어 몇 개까지 볼까?</div><div class="goal-opts">${opts.map(btn).join('')}</div>` : '<div class="gdlg-q">모든 단어를 다 봤어!</div>'}
+    <div class="gdlg-note goal-note"><span>기한은 없어. 목표는 통계에서 언제든 바꾸거나 지울 수 있어.</span>${cur ? '<button type="button" data-act="goal-del">목표 지우기</button>' : ''}</div>
+    <div class="gdlg-btns"><button type="button" class="btn ghost" data-act="goal-close">취소</button><button type="button" class="btn" data-act="goal-save"${n ? '' : ' disabled'}>${IC_ST.check}<span>정하기</span></button></div>`;
+}
+function closeGoalDlg(how) {
+  gol = null;
+  const box = $('#sdlg'), bg = $('#sdlg-bg');
+  if (box.hidden) return;
+  const clean = () => { box.classList.remove('out', 'go'); bg.classList.remove('out', 'go'); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.hidden = bg.hidden = true; clean(); return; }
+  if (box.classList.contains('out') || box.classList.contains('go')) return;
+  const c = how === 'go' ? 'go' : 'out';
+  box.classList.add(c); bg.classList.add(c);
+  let t = 0;
+  const done = () => { clearTimeout(t); box.removeEventListener('animationend', onEnd); if (gol) return; box.hidden = bg.hidden = true; clean(); };
+  const onEnd = e => { if (e.target === box) done(); };
+  box.addEventListener('animationend', onEnd);
+  t = setTimeout(done, 450);
+}
+function saveGoal() {
+  if (!gol || !gol.n) return;
+  state.kv.goal = { v: gol.n, t: now() }; changed();
+  closeGoalDlg('go'); renderStats();
+  toast('목표를 정했어', null, 'check');
+}
+function delGoal() {
+  state.kv.goal = { v: 0, t: now() }; changed();
+  closeGoalDlg(); renderStats();
+  toast('목표를 지웠어');
+}
+/* ---- 목표 권하는 띠: 본 단어가 200개를 넘으면 위에 딱 한 번 (12초 뒤 저절로 사라짐) ---- */
+const GOAL_ASK_AT = 200;
+let gaTimer = null, gaSoon = null;
+function askGoalSoon() { clearTimeout(gaSoon); gaSoon = setTimeout(maybeAskGoal, 500); }
+function maybeAskGoal() {
+  if (+state.kv.goalAsk.v || goalN() || !$('#goal-ask').hidden) return;
+  const n = seenStats(0).seen;
+  if (n < GOAL_ASK_AT) return;
+  state.kv.goalAsk = { v: 1, t: now() }; changed(); // 띄운 순간 한 번 쓴 걸로 침 (다른 폰에서도 안 뜸)
+  const el = $('#goal-ask');
+  el.innerHTML = `<div class="ga-row">${IC_ST.trophy}<div class="ga-msg">벌써 단어 ${n.toLocaleString()}개를 봤어.<br>목표를 하나 정해 볼래?</div></div><div class="ga-btns"><button type="button" data-act="ga-no">괜찮아</button><button type="button" class="go" data-act="ga-yes">정해 보기</button></div>`;
+  el.classList.remove('out'); el.hidden = false;
+  clearTimeout(gaTimer); gaTimer = setTimeout(hideGoalAsk, 12000);
+}
+function hideGoalAsk() {
+  clearTimeout(gaTimer);
+  const el = $('#goal-ask');
+  if (el.hidden || el.classList.contains('out')) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.hidden = true; return; }
+  el.classList.add('out');
+  setTimeout(() => { el.hidden = true; el.classList.remove('out'); }, 220);
 }
 
 /* ================= 화면 이동·공통 ================= */
@@ -2163,6 +2616,7 @@ function refreshViews(fromSync) {
   if (!$('#modal').hidden && modalStack.length && modalStack[modalStack.length - 1] > 0) {
     const c = BY_ID.get(modalStack[modalStack.length - 1]); if (c) renderModalFoot(c);
   }
+  if (st) renderStats();
 }
 let toastTimer = null;
 const STAR_PATH = 'M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z';
@@ -2353,6 +2807,21 @@ document.addEventListener('click', e => {
     case 'g-back': case 'g-pick': closeGame(); break;
     case 'g-start': startGame(a.dataset.g, a.dataset.s); break;
     case 'g-ask': openGameDlg(a.dataset.g, a.dataset.s); break;
+    case 'stats-open': openStats(); break;
+    case 'st-back': statsBack(); break;
+    case 'st-p': if (st) { st.p = a.dataset.p === 'all' ? 'all' : +a.dataset.p; renderStats(); } break;
+    case 'st-wrong-all': if (st) { st.view = 'wrong'; renderStats(); $('#stats-body').scrollTop = 0; } break;
+    case 'st-retry': stRetry(); break;
+    case 'st-fav': closeStats(); favTab = 1; showTab('fav'); break;
+    case 'st-mon': if (st) { const d = new Date(st.y, st.m + +a.dataset.d, 1), t = new Date(); st.y = d.getFullYear(); st.m = d.getMonth(); st.sel = st.y === t.getFullYear() && st.m === t.getMonth() ? dayKey(t.getTime()) : 0; renderStats(); } break;
+    case 'st-day': if (st) { st.sel = +a.dataset.k; renderStats(); } break;
+    case 'goal-open': openGoalDlg(); break;
+    case 'goal-n': if (gol) { gol.n = +a.dataset.n; renderGoalDlg(); } break;
+    case 'goal-save': saveGoal(); break;
+    case 'goal-del': delGoal(); break;
+    case 'goal-close': closeGoalDlg(); break;
+    case 'ga-yes': hideGoalAsk(); openGoalDlg(); break;
+    case 'ga-no': hideGoalAsk(); break;
     case 'gdlg-n': if (gdlg) { gdlg.n = +a.dataset.n; state.settings.gcount = Object.assign({}, state.settings.gcount, { [gdlg.game]: gdlg.n }); save(); renderGameDlg(); } break;
     case 'gdlg-go': if (gdlg && gdlg.pool >= GAMES[gdlg.game].min) { const d = gdlg; closeGameDlg('go'); startGame(d.game, d.scope, d.n); } break;
     case 'gdlg-lv': if (gdlg) { const l = +a.dataset.l; gdlg.lv = l; state.settings.glv = l; save(); gdlg.pool = gamePool(gdlg.game, gdlg.scope, l).length; renderGameDlg(); } break;
@@ -2435,8 +2904,10 @@ document.addEventListener('keydown', e => {
   if (!$('#modal').hidden && e.key === 'Escape') return closeModal();
   if ($('.lvpop') && e.key === 'Escape') { closeLvPop(); const ch = $('#catbar .lvc'); if (ch) ch.focus(); return; }
   if (gdlg && e.key === 'Escape') return closeGameDlg();
+  if (gol && e.key === 'Escape') return closeGoalDlg();
   if (gi && !$('#game').hidden && ['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); return skipIntro(); }
   if (!$('#game').hidden && e.key === 'Escape') return closeGame();
+  if (!$('#stats').hidden && e.key === 'Escape') return statsBack();
   if (!$('#review').hidden && rv && $('#modal').hidden && $('#sheet').hidden) {
     if (e.key === 'ArrowRight') return rvGo(1);
     if (e.key === 'ArrowLeft') return rvGo(-1);

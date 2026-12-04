@@ -815,6 +815,95 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+/* 학습 홈 · 복습 · 빠른 검색 */
+.feed-main{flex:1;min-height:0;display:flex;flex-direction:column}
+.home-body{width:100%;max-width:960px;margin:0 auto;padding:10px 24px 30px}
+.home-search{margin:2px 0 18px;flex:none}
+.home-search>span:last-child{font-size:.72rem;color:var(--ink3);white-space:nowrap}
+.home-search-results{margin:-10px 0 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.home-search-results[hidden]{display:none}
+.home-search-head{display:flex;justify-content:space-between;padding:8px 12px;color:var(--ink3);font-size:.75rem;border-bottom:1px solid var(--line)}
+.home-result{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.home-result:last-child{border-bottom:0}
+.home-result .hw{flex:none;font-size:1rem;font-weight:700;margin:0;letter-spacing:0}
+.home-result .hn{flex:1;min-width:0;font-size:.8rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-result .hc{flex:none;color:var(--ink3);font-size:.7rem}
+.home-empty{padding:12px;color:var(--ink3);font-size:.82rem}
+.home-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.home-section-head h3{margin:0;font-size:1rem;letter-spacing:-.02em}
+.home-section-head>span{font-size:.72rem;color:var(--ink3)}
+.home-hero{display:grid;grid-template-columns:minmax(0,1fr) 86px;align-items:center;gap:18px;padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:var(--shadow)}
+.home-eyebrow{display:block;color:var(--ink3);font-size:.72rem;font-weight:700;letter-spacing:.02em}
+.home-hero h3{margin:6px 0 4px;font-size:1.3rem;letter-spacing:-.035em;line-height:1.35}
+.home-hero p{margin:0;color:var(--ink2);font-size:.84rem;line-height:1.55}
+.home-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:15px}
+.home-hero-actions .btn{min-height:40px;padding:0 15px}
+.home-hero-actions .btn:disabled{opacity:.46}
+.home-hero-actions span{font-size:.77rem;color:var(--ink3)}
+.home-count{text-align:center;border-left:1px solid var(--line);padding-left:18px}
+.home-count strong{display:block;font-size:2.1rem;line-height:1;letter-spacing:-.06em}
+.home-count span{display:block;margin-top:7px;color:var(--ink3);font-size:.68rem;white-space:nowrap}
+.home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:11px 0 22px}
+.home-shortcut{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--paper) 68%,transparent)}
+.home-shortcut strong{display:block;margin-top:2px;font-size:.88rem;line-height:1.35}
+.home-shortcut p{margin:3px 0 0;color:var(--ink3);font-size:.7rem}
+.home-shortcut .btn{flex:none}
+.home-category-section{margin:2px 0 0}
+.home-help{padding:4px 0;background:none;border:0;color:var(--ink3);font-size:.74rem;text-decoration:underline;text-underline-offset:3px}
+.home-cats{display:flex;flex-wrap:wrap;gap:7px}
+.home-cat{min-height:33px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink2);font-size:.78rem}
+.home-cat.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.home-error{margin-top:14px;padding:12px 14px;border-radius:13px;background:var(--accent-soft);color:var(--ink2);font-size:.82rem}
+.home-error[hidden]{display:none}
+/* 분류 안내 */
+#study-guide.overlay{inset:0;width:auto;max-width:none;margin:0;padding:18px;border:0;border-radius:0;box-shadow:none;background:var(--dim);align-items:center;justify-content:center}
+.guide-dialog{display:flex;flex-direction:column;width:min(700px,100%);max-height:min(84dvh,780px);background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 55px rgba(0,0,0,.18)}
+.guide-dialog .ohead{flex:none;padding:10px 16px;border-bottom:1px solid var(--line)}
+.guide-dialog .ohead>b{font-size:1rem}
+.guide-dialog .obody{padding:16px 22px 24px}
+.guide-intro{margin:0 0 18px;color:var(--ink2);font-size:.86rem}
+.guide-body h3{margin:0 0 8px;font-size:.95rem}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;border-top:1px solid var(--line)}
+.guide-row{padding:10px 2px;border-bottom:1px solid var(--line)}
+.guide-row>b{font-size:.82rem}
+.guide-row p{margin:3px 0 0;color:var(--ink2);font-size:.76rem;line-height:1.5}
+.guide-row p span{display:block;color:var(--ink3);font-size:.7rem;margin-top:2px}
+.guide-body .guide-level-title{margin:22px 0 8px}
+.guide-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.guide-levels>div{padding:9px 10px;border-top:2px solid var(--line)}
+.guide-levels b{font-size:.76rem}
+.guide-levels b span{margin-left:5px;color:var(--accent);letter-spacing:2px;font-size:.7rem}
+.guide-levels p{margin:4px 0 0;color:var(--ink2);font-size:.72rem;line-height:1.45}
+.guide-note{margin:11px 0 0;color:var(--ink3);font-size:.72rem;line-height:1.5}
+.rv-queue{max-width:620px;margin:0 auto;padding:8px 0 22px}
+.rv-queue-intro{display:flex;align-items:center;gap:13px;margin:4px 0 16px}
+.rv-queue-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--accent-soft);color:var(--accent);flex:none}
+.rv-queue-intro h2{margin:0;font-size:1.16rem;letter-spacing:-.03em}
+.rv-queue-intro p{margin:4px 0 0;color:var(--ink3);font-size:.79rem;line-height:1.45}
+.rv-queue-list{max-height:44dvh;overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.rv-queue-row{display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid var(--line)}
+.rv-queue-row:last-child{border-bottom:0}
+.rv-queue-n{display:grid;place-items:center;width:25px;height:25px;border-radius:9px;background:var(--paper2);color:var(--ink3);font-size:.72rem;flex:none}
+.rv-queue-word{min-width:0;flex:1;font-weight:700;font-size:.9rem}
+.rv-queue-word small,.rv-queue-meta small{display:block;margin-top:2px;color:var(--ink3);font-size:.69rem;font-weight:400}
+.rv-queue-meta{text-align:right;color:var(--ink2);font-size:.72rem;white-space:nowrap}
+.rv-queue-note{margin:11px 2px 16px;color:var(--ink3);font-size:.73rem;line-height:1.5}
+.rv-auto-meta{display:flex;justify-content:space-between;gap:10px;margin:-5px 0 10px;color:var(--ink3);font-size:.73rem}
+@media (max-width:600px){
+  .home-body{padding:6px 16px 24px}
+  .home-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px}
+  .home-count{display:none}
+  .home-shortcuts{grid-template-columns:1fr}
+  .home-shortcut{min-height:72px}
+  #study-guide.overlay{padding:0;align-items:flex-end}
+  .guide-dialog{width:100%;max-height:88dvh;border-radius:22px 22px 0 0}
+  .guide-dialog .obody{padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+  .guide-grid{grid-template-columns:1fr}
+  .guide-levels{grid-template-columns:1fr;gap:3px}
+  .guide-levels>div{display:grid;grid-template-columns:114px 1fr;gap:0 8px;padding:8px 2px}
+  .guide-levels p{margin:0}
+  .rv-queue-list{max-height:42dvh}
+}
 </style>
 </head>
 <body>
@@ -824,11 +913,40 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     <section id="v-feed" class="view active" aria-label="단어">
       <div class="vhead">
         <h2>단어</h2>
-        <div class="seg" role="tablist">
-          <button data-act="view-card" class="on">카드</button>
-          <button data-act="view-list">목록</button>
+        <div class="seg" role="tablist" aria-label="단어 화면">
+          <button data-act="view-home" class="on" aria-selected="true">오늘</button>
+          <button data-act="view-card" aria-selected="false">카드</button>
+          <button data-act="view-list" aria-selected="false">목록</button>
         </div>
       </div>
+      <div class="vbody home-body" id="feed-home">
+        <label class="search home-search" aria-label="단어와 뜻 검색">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+          <input id="home-q" type="search" placeholder="단어 또는 뜻을 검색해 보세요" autocomplete="off" enterkeyhint="search">
+          <span>단어·뜻</span>
+        </label>
+        <div id="home-search-results" class="home-search-results" hidden aria-live="polite"></div>
+        <div class="home-section-head"><h3>오늘의 학습</h3><span>복습 시점이 된 단어</span></div>
+        <section class="home-hero" aria-label="오늘 복습">
+          <div class="home-hero-copy">
+            <span class="home-eyebrow">짧게, 꾸준히</span>
+            <h3 id="home-review-title">오늘 복습할 단어가 있어요</h3>
+            <p id="home-review-copy">틀린 횟수와 마지막 복습일을 바탕으로 다시 볼 단어를 골라요.</p>
+            <div class="home-hero-actions"><button class="btn" id="home-review-action" data-act="auto-review-start">복습 시작</button><span id="home-review-time"></span></div>
+          </div>
+          <div class="home-count"><strong id="home-review-count">0</strong><span>복습할 단어</span></div>
+        </section>
+        <div class="home-shortcuts">
+          <section class="home-shortcut"><div><span class="home-eyebrow">오늘 볼 새 단어</span><strong id="home-new-count">0개</strong><p>현재 선택한 분류에서 추천해요.</p></div><button class="btn ghost sm" data-act="home-new-start">새 단어 보기</button></section>
+          <section class="home-shortcut"><div><span class="home-eyebrow">이어서 보기</span><strong id="home-resume-word">아직 이어 볼 단어가 없어요</strong><p>최근 보던 단어로 돌아가요.</p></div><button class="btn ghost sm" data-act="home-resume">이어 보기</button></section>
+        </div>
+        <section class="home-category-section" aria-label="분류로 단어 찾기">
+          <div class="home-section-head"><h3>분류별로 둘러보기</h3><button class="home-help" data-act="guide-open">분류·난이도 기준</button></div>
+          <div class="home-cats" id="home-cats"></div>
+        </section>
+        <div class="home-error" id="home-data-error" hidden>단어를 불러오지 못했어. 인터넷을 확인하고 다시 열어 줘.</div>
+      </div>
+      <div id="feed-main" class="feed-main" hidden>
       <div class="catbar" id="catbar" role="group" aria-label="단어 종류 고르기"></div>
       <div id="update-banner" class="banner" hidden><span>새 버전이 있어.</span><button class="btn sm" data-act="reload">새로고침</button></div>
       <div id="feed-wrap">
@@ -846,6 +964,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         </div>
       </div>
       <div id="list-wrap" class="vbody" hidden></div>
+      </div>
     </section>
 
     <!-- 즐겨찾기 -->
@@ -975,10 +1094,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <div id="sdlg" class="gdlg" role="dialog" aria-modal="true" aria-label="목표 정하기" hidden></div>
 <div id="goal-ask" class="goal-ask" role="status" aria-live="polite" hidden></div>
 
+<!-- 분류와 난이도 안내 -->
+<div id="study-guide" class="overlay" hidden>
+  <section class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="study-guide-title">
+    <div class="ohead"><b id="study-guide-title">분류와 난이도 안내</b><button class="x" id="guide-close" data-act="guide-close" aria-label="안내 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="obody guide-body">
+      <p class="guide-intro">분류는 단어의 종류를, 난이도는 낱말의 익숙함과 뜻의 섬세함을 살펴볼 때 참고해.</p>
+      <h3>분류</h3>
+      <div class="guide-grid">
+        <div class="guide-row"><b>고유어</b><p>한자어가 아닌 우리말 고유의 낱말 <span>예: 살갑다, 시나브로</span></p></div>
+        <div class="guide-row"><b>한자어</b><p>한자를 바탕으로 만들어진 낱말 <span>예: 방증, 정제</span></p></div>
+        <div class="guide-row"><b>사자성어</b><p>네 글자 한자에 뜻을 담은 성어 <span>예: 연목구어, 와신상담</span></p></div>
+        <div class="guide-row"><b>관용구</b><p>여러 낱말이 어울려 굳어진 표현 <span>예: 발 벗고 나서다</span></p></div>
+        <div class="guide-row"><b>속담</b><p>생활 경험과 교훈을 담아 전해 온 말 <span>예: 가는 말이 고와야 오는 말이 곱다</span></p></div>
+        <div class="guide-row"><b>헷갈리는 말</b><p>모양이나 뜻이 비슷해 혼동하기 쉬운 말 <span>예: 결재와 결제</span></p></div>
+      </div>
+      <h3 class="guide-level-title">난이도</h3>
+      <div class="guide-levels">
+        <div><b>1단계 <span>▰▱▱</span></b><p>자주 접하고 뜻이 비교적 분명해.</p></div>
+        <div><b>2단계 <span>▰▰▱</span></b><p>문맥이나 비슷한 말과 함께 보면 좋아.</p></div>
+        <div><b>3단계 <span>▰▰▰</span></b><p>낯설거나 뜻의 차이가 섬세해.</p></div>
+      </div>
+      <p class="guide-note">난이도는 고유어·한자어·사자성어·속담에 표시돼. 관용구와 헷갈리는 말에는 단계가 없어.</p>
+    </div>
+  </section>
+</div>
+
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.24.0';
+const APP_VERSION = '1.25.0';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1181,6 +1326,115 @@ function upcoming(n, fromPos = state.feed.pos) { // 앞으로 나올 카드들 (
     if (eligible(c)) out.push(c);
   }
   return out;
+}
+
+/* ================= 오늘의 학습·자동 복습 ================= */
+function autoReviewCandidates() {
+  const attempts = new Map();
+  for (const e of state.qlog) {
+    const id = +e[1], r = +e[2], ts = +e[0];
+    if (!id || !ts || r < 0 || r > 2 || !BY_ID.has(id) || GONE.has(id)) continue;
+    let list = attempts.get(id); if (!list) attempts.set(id, list = []);
+    list.push({ ts, r });
+  }
+  const today = dayKey(now()), due = [];
+  for (const c of CARDS) {
+    const it = item(c.i) || {};
+    const list = attempts.get(c.i) || [];
+    if (it.k || it.f === 2 && (!list.length || list[list.length - 1].ts <= (+it.ft || 0))) continue;
+    if (!list.length) {
+      if (it.f === 1) due.push({ c, last: +it.ft || +it.s || 0, wrong: 0, due: today, first: true });
+      continue;
+    }
+    list.sort((a, b) => a.ts - b.ts);
+    const last = list[list.length - 1];
+    let streak = 0;
+    for (let i = list.length - 1; i >= 0 && list[i].r === 2; i--) streak++;
+    const interval = last.r === 2 ? [1, 3, 7, 14][Math.min(Math.max(0, streak - 1), 3)] : 1;
+    const dueDay = dayFrom(dayKey(last.ts), interval);
+    if (dueDay <= today) due.push({ c, last: last.ts, wrong: list.filter(x => x.r === 0).length, due: dueDay, first: false });
+  }
+  due.sort((a, b) => b.wrong - a.wrong || a.due - b.due || a.last - b.last || a.c.w.localeCompare(b.c.w, 'ko'));
+  return due;
+}
+function recentFeedCard() {
+  const current = feedCurrent(); if (current) return current;
+  let best = null, ts = 0;
+  for (const [id, it] of Object.entries(state.items)) if (+it.s > ts && BY_ID.has(+id)) { ts = +it.s; best = BY_ID.get(+id); }
+  return best;
+}
+function renderHome() {
+  const allDue = autoReviewCandidates(), due = Math.min(allDue.length, 20);
+  const count = $('#home-review-count'), title = $('#home-review-title'), copy = $('#home-review-copy');
+  const action = $('#home-review-action'), time = $('#home-review-time');
+  if (count) count.textContent = allDue.length > 20 ? '20+' : allDue.length.toLocaleString();
+  if (allDue.length) {
+    if (title) title.textContent = `오늘 복습할 단어가 ${allDue.length > 20 ? '20개 이상' : allDue.length + '개'} 있어요`;
+    if (copy) copy.textContent = allDue.length > 20 ? '자주 틀린 단어부터 20개씩 나눠서 복습해요.' : '틀린 횟수와 마지막 복습일을 바탕으로 다시 볼 단어를 골라요.';
+    if (action) { action.dataset.act = 'auto-review-start'; action.textContent = `복습 시작 (${due}개)`; action.disabled = false; }
+    if (time) time.textContent = `약 ${Math.max(1, Math.ceil(due * .45))}분`;
+  } else {
+    if (title) title.textContent = '오늘 복습할 단어가 없어요';
+    if (copy) copy.textContent = '새 단어를 살펴보거나, 복습 중인 즐겨찾기를 이어서 볼 수 있어요.';
+    if (action) { action.dataset.act = 'home-new-start'; action.textContent = '새 단어 살펴보기'; action.disabled = !upcoming(1).length; }
+    if (time) time.textContent = '';
+  }
+  const fresh = upcoming(5), freshCount = $('#home-new-count');
+  if (freshCount) freshCount.textContent = fresh.length ? `${fresh.length}개` : '오늘은 다 봤어요';
+  const recent = recentFeedCard(), resumeWord = $('#home-resume-word'), resumeButton = $('[data-act="home-resume"]');
+  if (resumeWord) resumeWord.textContent = recent ? recent.w : '아직 이어 볼 단어가 없어요';
+  if (resumeButton) resumeButton.disabled = !recent;
+  const cats = state.settings.cats, all = cats.every(Boolean), homeCats = $('#home-cats');
+  if (homeCats) homeCats.innerHTML = `<button class="home-cat${all ? ' on' : ''}" data-act="cat-all" aria-pressed="${all}">전체</button>` +
+    CATS.map((name, i) => `<button class="home-cat${!all && cats[i] ? ' on' : ''}" data-act="home-cat-${i}" aria-pressed="${!all && !!cats[i]}">${name}</button>`).join('');
+}
+function homeSearchScore(c, query) {
+  const q = normalize(query), w = normalize(c.w), h = normalize(c.h), easy = normalize(c.n);
+  if (!q) return -1;
+  if (w === q) return 0;
+  if (w.startsWith(q)) return 1;
+  if (w.includes(q)) return 2;
+  if (h.includes(q)) return 3;
+  if (q.length < 2) return -1;
+  if (easy.includes(q)) return 4;
+  if (c.s.some(s => normalize(plain(s.d)).includes(q))) return 5;
+  if (c.s.some(s => (s.x || []).some(x => normalize(plain(x[0])).includes(q)))) return 6;
+  return -1;
+}
+function renderHomeSearch() {
+  const q = $('#home-q').value.trim(), out = $('#home-search-results');
+  if (!q) { out.hidden = true; out.innerHTML = ''; return; }
+  const matches = CARDS.map(c => ({ c, rank: homeSearchScore(c, q) })).filter(x => x.rank >= 0)
+    .sort((a, b) => a.rank - b.rank || a.c.w.localeCompare(b.c.w, 'ko'));
+  const shown = matches.slice(0, 10);
+  let h = `<div class="home-search-head"><span>${matches.length.toLocaleString()}개 찾음</span><span>단어 · 한자 · 뜻 · 예문</span></div>`;
+  if (!shown.length) h += `<div class="home-empty">일치하는 단어가 없어요. 다른 단어나 뜻으로 검색해 보세요.</div>`;
+  else h += shown.map(({ c }) => `<button class="home-result" data-act="open" data-id="${c.i}"><span class="hw">${esc(c.w)}</span><span class="hn">${esc(c.n || plain(c.s[0] && c.s[0].d))}</span><span class="hc">${CATS[c.c]}${LEVELED[c.c] && c.lv ? ` · ${c.lv}단계` : ''}</span></button>`).join('');
+  out.innerHTML = h; out.hidden = false;
+}
+function resumeFromHome(fresh = false) {
+  let c = fresh ? upcoming(1)[0] : recentFeedCard();
+  if (!c) { toast('이어 볼 단어가 없어.'); return; }
+  feedMode = 'words'; state.settings.view = 'card';
+  const cardIndex = CARDS.findIndex(x => x.i === c.i), orderPos = ORDER.indexOf(cardIndex);
+  if (fresh) {
+    if (orderPos >= 0) { state.feed.pos = orderPos; state.feed.hist = []; state.feed.hp = -1; }
+  } else if (!feedCurrent()) {
+    state.feed.hist = [c.i]; state.feed.hp = 0;
+    if (orderPos >= 0) state.feed.pos = orderPos;
+  }
+  save(); renderFeedArea();
+}
+let guideReturnFocus = null;
+function openStudyGuide() {
+  guideReturnFocus = document.activeElement;
+  $('#study-guide').hidden = false;
+  $('#guide-close').focus({ preventScroll: true });
+}
+function closeStudyGuide() {
+  $('#study-guide').hidden = true;
+  if (guideReturnFocus && guideReturnFocus.isConnected) guideReturnFocus.focus({ preventScroll: true });
+  guideReturnFocus = null;
 }
 
 /* ================= 카드 그리기 ================= */
@@ -1516,21 +1770,38 @@ function listRow(c, extra = '') {
 let rv = null;
 const IC_PREV = svgI('<path d="M14.5 6l-6 6 6 6"/>', 18);
 const IC_NEXT = svgI('<path d="M9.5 6l6 6-6 6"/>', 18);
-function rvGo(d) { if (!rv) return; const i = rv.i + d; if (i < 0 || i > rv.list.length) return; rv.i = i; rv.shown = false; renderReview(); }
-function startReview() {
-  const list = favCards(1);
+function rvGo(d) { if (!rv || rv.auto && rv.stage === 'queue') return; const i = rv.i + d; if (i < 0 || i > rv.list.length) return; rv.i = i; rv.shown = false; renderReview(); }
+function startReview(listOverride = null, automatic = false, reviewInfo = [], totalDue = 0) {
+  const list = listOverride || favCards(1);
   if (!list.length) return;
-  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
-  rv = { list, i: 0, shown: false, mem: new Set(), mode: rv ? rv.mode : 'w' };
+  if (!automatic) for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  rv = { list, i: 0, shown: false, mem: new Set(), outcomes: new Map(), mode: rv ? rv.mode : 'w', auto: automatic, stage: automatic ? 'queue' : 'cards', info: new Map(reviewInfo.map(x => [x.c.i, x])), totalDue };
   $('#review').hidden = false;
   renderReview();
+}
+function startAutoReview() {
+  const due = autoReviewCandidates();
+  if (!due.length) { toast('지금 복습할 단어가 없어.'); return; }
+  const queue = due.slice(0, 20);
+  startReview(queue.map(x => x.c), true, queue, due.length);
 }
 function renderReview() {
   const body = $('#review-body');
   $$('[data-act^="rv-mode-"]').forEach(b => b.classList.toggle('on', b.dataset.act === 'rv-mode-' + rv.mode));
   $('#review .rv-prog i').style.width = (rv.i / rv.list.length * 100) + '%';
+  if (rv.auto && rv.stage === 'queue') {
+    const rows = rv.list.map((c, i) => {
+      const info = rv.info.get(c.i) || {}, when = info.first ? '첫 복습' : info.last ? new Date(info.last).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' }) + ' 복습' : '복습 기록';
+      return `<div class="rv-queue-row"><span class="rv-queue-n">${i + 1}</span><span class="rv-queue-word">${esc(c.w)}<small>${CATS[c.c]}${LEVELED[c.c] && c.lv ? ` · ${c.lv}단계` : ''}</small></span><span class="rv-queue-meta">${when}<small>틀림 ${info.wrong || 0}회</small></span></div>`;
+    }).join('');
+    body.innerHTML = `<div class="rv-queue"><div class="rv-queue-intro"><span class="rv-queue-icon">${IC_CLOCK}</span><div><h2>오늘 복습할 단어</h2><p>${rv.totalDue > rv.list.length ? `밀린 단어 ${rv.totalDue}개 중 먼저 ${rv.list.length}개를 골랐어.` : `${rv.list.length}개를 틀린 횟수와 복습한 날짜 순으로 정리했어.`}</p></div></div><div class="rv-queue-list">${rows}</div><p class="rv-queue-note">힌트 없이 맞히면 1일, 3일, 7일, 14일 간격으로 다시 만나고, 헷갈리면 다음 날 다시 볼게.</p><button class="btn" data-act="rv-begin" style="width:100%">오늘 복습 시작</button></div>`;
+    return;
+  }
   if (rv.i >= rv.list.length) {
-    body.innerHTML = `<div class="empty"><div class="big">${IC_CHECK}</div><p><b>복습 끝!</b></p><p class="small">${rv.list.length}개 중 ${rv.mem.size}개를 외운 단어로 옮겼어.</p>
+    if (rv.auto) {
+      const answered = rv.outcomes.size, correct = [...rv.outcomes.values()].filter(x => x === 2).length;
+      body.innerHTML = `<div class="empty"><div class="big">${IC_CHECK}</div><p><b>오늘 복습을 마쳤어!</b></p><p class="small">${rv.list.length}개 중 ${answered}개에 답했어. ${correct}개를 맞힌 기록을 다음 복습 일정에 반영했어.</p><p><button class="btn" data-act="close-review">닫기</button></p></div>`;
+    } else body.innerHTML = `<div class="empty"><div class="big">${IC_CHECK}</div><p><b>복습 끝!</b></p><p class="small">${rv.list.length}개 중 ${rv.mem.size}개를 외운 단어로 옮겼어.</p>
       <p><button class="btn" data-act="review-again">한 번 더</button> <button class="btn ghost" data-act="close-review">닫기</button></p></div>`;
     return;
   }
@@ -1544,6 +1815,10 @@ function renderReview() {
   if (!rv.shown) {
     h += `<div class="front">${front}</div><button class="btn" data-act="rv-show" style="width:100%">${rv.mode === 'w' ? '뜻 보기' : '정답 보기'}</button>`;
   } else {
+    if (rv.auto) {
+      const info = rv.info.get(c.i) || {}, when = info.first ? '처음 복습하는 단어' : info.last ? `${new Date(info.last).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' })}에 복습했어` : '복습 기록이 있어';
+      h += `<div class="rv-auto-meta"><span>${when}</span><span>틀림 ${info.wrong || 0}회</span></div>`;
+    }
     h += `<div class="card" style="margin-bottom:14px">${cardHTML(c)}</div>
       <div class="rv-btns"><button class="btn ghost" data-act="rv-again">아직 헷갈려</button><button class="btn ok" data-act="rv-mem">외웠어</button></div>`;
   }
@@ -2417,7 +2692,7 @@ function quizStats(from) {
   let clean = 0, hint = 0, wrong = 0;
   const per = new Map();
   for (const e of state.qlog) {
-    const r = e[2]; if (r > 2 || e[0] < from) continue;
+    const r = e[2]; if (r > 2 || e[3] === 'r' || e[0] < from) continue;
     if (r === 2) clean++; else if (r === 1) hint++; else wrong++;
     let a = per.get(e[1]); if (!a) per.set(e[1], a = []);
     a.push(e);
@@ -2437,7 +2712,7 @@ function quizStats(from) {
 function dayDetail(k) {
   let seen = 0, q = 0;
   for (const it of Object.values(state.items)) if (it.s && dayKey(it.s) === k) seen++;
-  for (const e of state.qlog) if (e[2] <= 2 && dayKey(e[0]) === k) q++;
+  for (const e of state.qlog) if (e[2] <= 2 && e[3] !== 'r' && dayKey(e[0]) === k) q++;
   return { seen, q };
 }
 function goalN() { const g = state.kv.goal; return g && +g.v > 0 ? +g.v : 0; }
@@ -2646,6 +2921,7 @@ function hideGoalAsk() {
 
 /* ================= 화면 이동·공통 ================= */
 let tab = 'feed';
+let feedMode = 'home';
 function showTab(t) {
   tab = t;
   closeLvPop();
@@ -2709,6 +2985,7 @@ function renderCatbar() {
 function setCats(next) {
   state.settings.cats = next; save();
   renderCatbar();
+  if (feedMode === 'home') { renderHome(); return; }
   if (state.settings.view === 'list') { renderList(); return; }
   const c = feedCurrent();
   const f = state.feed;
@@ -2728,9 +3005,15 @@ function tapCat(i) {
 }
 function renderFeedArea() {
   renderCatbar();
+  const home = feedMode === 'home';
   const list = state.settings.view === 'list';
+  $('#feed-home').hidden = !home; $('#feed-main').hidden = home;
   $('#feed-wrap').hidden = list; $('#list-wrap').hidden = !list;
-  $$('[data-act="view-card"],[data-act="view-list"]').forEach(b => b.classList.toggle('on', (b.dataset.act === 'view-list') === list));
+  $$('[data-act="view-home"],[data-act="view-card"],[data-act="view-list"]').forEach(b => {
+    const on = b.dataset.act === 'view-home' ? home : !home && (b.dataset.act === 'view-list') === list;
+    b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+  });
+  if (home) { renderHome(); return; }
   if (list) renderList(); else renderFeed(0);
 }
 function refreshViews(fromSync) {
@@ -2740,7 +3023,8 @@ function refreshViews(fromSync) {
   if (tab === 'game' && $('#game').hidden) renderGameTab();
   if (tab === 'set') renderSet();
   if (tab === 'feed') {
-    if (state.settings.view === 'card') { if (fromSync && curId != null && isKnown(curId)) goNext(); else updateActions(); }
+    if (feedMode === 'home') renderHome();
+    else if (state.settings.view === 'card') { if (fromSync && curId != null && isKnown(curId)) goNext(); else updateActions(); }
     else $$('#list-wrap .lstar').forEach(b => { const id = +b.closest('.litem').dataset.id; b.classList.toggle('on', isFav(id)); });
   }
   if (!$('#modal').hidden && modalStack.length && modalStack[modalStack.length - 1] > 0) {
@@ -2860,6 +3144,7 @@ function newRound() {
 
 /* ================= 누르기 처리 ================= */
 document.addEventListener('click', e => {
+  if (e.target.id === 'study-guide') { closeStudyGuide(); return; }
   const lk = e.target.closest('.lk');
   if (lk) { openLookup(lk.dataset.l, lk.textContent); return; }
   const tb = e.target.closest('#tabs button');
@@ -2869,6 +3154,12 @@ document.addEventListener('click', e => {
   const act = a.dataset.act;
   const id = a.dataset.id ? +a.dataset.id : null;
   switch (act) {
+    case 'view-home': feedMode = 'home'; renderFeedArea(); break;
+    case 'home-new-start': resumeFromHome(true); break;
+    case 'home-resume': resumeFromHome(false); break;
+    case 'auto-review-start': startAutoReview(); break;
+    case 'guide-open': openStudyGuide(); break;
+    case 'guide-close': closeStudyGuide(); break;
     case 'next': goNext(); break;
     case 'prev': goPrev(); break;
     case 'fav': {
@@ -2890,8 +3181,8 @@ document.addEventListener('click', e => {
     }
     case 'undo': { const t = $('#toast'); if (Date.now() - (t._swiped || 0) < 450) break; if (t._undo) { const u = t._undo; hideToast(); u(); } break; }
     case 'toast-close': if (Date.now() - ($('#toast')._swiped || 0) < 450) break; hideToast(); break;
-    case 'view-card': state.settings.view = 'card'; save(); renderFeedArea(); break;
-    case 'view-list': state.settings.view = 'list'; save(); renderFeedArea(); break;
+    case 'view-card': feedMode = 'words'; state.settings.view = 'card'; save(); renderFeedArea(); break;
+    case 'view-list': feedMode = 'words'; state.settings.view = 'list'; save(); renderFeedArea(); break;
     case 'list-toggle': {
       const li = a.closest('.litem'); const cid = +li.dataset.id; const body = li.querySelector('.lbody');
       if (body) body.remove(); else { li.insertAdjacentHTML('beforeend', `<div class="lbody"><div class="card">${cardHTML(BY_ID.get(cid))}</div></div>`); markSeen(cid); }
@@ -2974,10 +3265,11 @@ document.addEventListener('click', e => {
     case 'g-mv-tog': if (gm && gm.ready) { const on = !gm.ready.has(id); if (on) gm.ready.add(id); else gm.ready.delete(id); a.classList.toggle('on', on); a.setAttribute('aria-pressed', on); } break;
     case 'g-mv-yes': gameMove(true); break;
     case 'g-mv-no': gameMove(false); break;
-    case 'close-review': $('#review').hidden = true; rv = null; renderFav(); break;
+    case 'close-review': { const wasAuto = rv && rv.auto; $('#review').hidden = true; rv = null; if (tab === 'fav') renderFav(); else if (wasAuto && tab === 'feed' && feedMode === 'home') renderHome(); break; }
+    case 'rv-begin': if (rv && rv.auto) { rv.stage = 'cards'; renderReview(); } break;
     case 'rv-show': rv.shown = true; renderReview(); break;
-    case 'rv-again': { const rid = rv.list[rv.i].i; if (rv.mem.has(rid)) { setFav(rid, 1); rv.mem.delete(rid); } rvGo(1); break; }
-    case 'rv-mem': { const rid = rv.list[rv.i].i; if (!rv.mem.has(rid)) { setFav(rid, 2); rv.mem.add(rid); } rvGo(1); break; }
+    case 'rv-again': { const rid = rv.list[rv.i].i; if (rv.auto) { logQ(rid, 0, 'r'); rv.outcomes.set(rid, 0); } else if (rv.mem.has(rid)) { setFav(rid, 1); rv.mem.delete(rid); } rvGo(1); break; }
+    case 'rv-mem': { const rid = rv.list[rv.i].i; if (rv.auto) { logQ(rid, 2, 'r'); rv.outcomes.set(rid, 2); } else if (!rv.mem.has(rid)) { setFav(rid, 2); rv.mem.add(rid); } rvGo(1); break; }
     case 'rv-next': rvGo(1); break;
     case 'rv-prev': rvGo(-1); break;
     case 'rv-mode-w': rv.mode = 'w'; rv.shown = false; renderReview(); break;
@@ -3002,6 +3294,7 @@ document.addEventListener('click', e => {
     case 'lv-set': setLevel(+a.dataset.l); break;
     default:
       if (/^cat-\d$/.test(act)) tapCat(+act.slice(4));
+      else if (/^home-cat-\d$/.test(act)) tapCat(+act.slice(9));
       else if (act.startsWith('font-')) { state.settings.font = +act.slice(5); applyLook(); save(); renderSet(); }
       else if (act.startsWith('theme-')) { state.settings.theme = act.slice(6); applyLook(); save(); renderSet(); }
       else if (act.startsWith('tint-')) { state.settings.tint = act.slice(5); applyLook(); save(); renderSet(); }
@@ -3023,12 +3316,18 @@ document.addEventListener('change', e => {
   else if (set === 'ex') { state.settings.ex = el.checked; save(); }
   else if (set === 'import') { if (el.files[0]) importBackup(el.files[0]); el.value = ''; }
 });
-let qTimer = null, mqTimer = null;
+let qTimer = null, mqTimer = null, homeQTimer = null;
 $('#memo-text').addEventListener('input', () => { clearTimeout(memoTimer); memoTimer = setTimeout(saveMemoNow, 500); });
 $('#mq').addEventListener('input', () => { clearTimeout(mqTimer); mqTimer = setTimeout(renderMemos, 120); });
 $('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(renderHist, 120); });
+$('#home-q').addEventListener('input', () => { clearTimeout(homeQTimer); homeQTimer = setTimeout(renderHomeSearch, 100); });
 document.addEventListener('keydown', e => {
-  if (/INPUT|TEXTAREA/.test(e.target.tagName)) { if (e.key === 'Escape' && !$('#memo').hidden) closeMemo(); return; }
+  if (e.key === 'Escape' && !$('#study-guide').hidden) return closeStudyGuide();
+  if (/INPUT|TEXTAREA/.test(e.target.tagName)) {
+    if (e.key === 'Escape' && !$('#memo').hidden) closeMemo();
+    else if (e.key === 'Escape' && e.target.id === 'home-q' && e.target.value) { e.target.value = ''; renderHomeSearch(); }
+    return;
+  }
   if (!$('#memo').hidden && e.key === 'Escape') return closeMemo();
   if (!$('#sheet').hidden && e.key === 'Escape') return closeSheet();
   if (!$('#modal').hidden && e.key === 'Escape') return closeModal();
@@ -3042,7 +3341,7 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') return rvGo(1);
     if (e.key === 'ArrowLeft') return rvGo(-1);
   }
-  if (tab === 'feed' && state.settings.view === 'card' && $('#modal').hidden && $('#review').hidden && $('#memo').hidden && $('#game').hidden) {
+  if (tab === 'feed' && feedMode !== 'home' && state.settings.view === 'card' && $('#modal').hidden && $('#review').hidden && $('#memo').hidden && $('#game').hidden) {
     if (e.key === 'ArrowRight') goNext();
     if (e.key === 'ArrowLeft') goPrev();
   }
@@ -3068,7 +3367,7 @@ async function start() {
   load(); applyLook();
   if (moveIds()) saveNow();
   try { await loadData(); loadGone(); }
-  catch (e) { $('#card-stage').innerHTML = `<div class="card"><div class="empty"><p>단어를 불러오지 못했어.</p><p class="small">인터넷을 확인하고 다시 열어 줘.</p></div></div>`; return; }
+  catch (e) { $('#card-stage').innerHTML = `<div class="card"><div class="empty"><p>단어를 불러오지 못했어.</p><p class="small">인터넷을 확인하고 다시 열어 줘.</p></div></div>`; $('#home-data-error').hidden = false; $('#home-review-action').disabled = true; return; }
   showTab('feed');
   // 게임 시작 화면 제목 명조(아주 작은 파일)를 미리 받아 둠 — 처음 게임할 때 제목 글씨가 바뀌어 보이지 않게
   if (document.fonts) document.fonts.load('700 1em "MJ Serif"', '초성 퀴즈').catch(() => {});

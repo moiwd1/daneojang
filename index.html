@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F3F6F3" id="meta-theme">
+<meta name="theme-color" content="#F4EFE6" id="meta-theme">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -690,54 +690,49 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
 .ga-btns button{height:36px;padding:0 14px;border-radius:11px;border:1px solid rgba(128,128,128,.5);border-color:color-mix(in srgb,var(--toast-ink) 30%,transparent);color:var(--toast-ink);font-size:.875rem;font-weight:600}
 .ga-btns button.go{border-color:var(--toast-btn);background:var(--toast-btn);color:var(--toast);font-weight:700}
 @media (prefers-reduced-motion:reduce){.goal-ask,.goal-ask.out{animation:none}}
-/* ---------- 디자인 개선: 맑은 종이·짙은 청록 ---------- */
-:root{
+/* ---------- 앱 디자인: 한지 기본 + 선택형 청록·담백 테마 ---------- */
+html[data-tint="teal"]{
   --bg:#F3F6F3; --paper:#FFFFFF; --paper2:#F7F9F7; --ink:#1D2926; --ink2:#5C6B65; --ink3:#829089;
   --line:#E2E9E5; --accent:#286D5D; --on-accent:#FFFFFF; --accent-ink:#1C6253; --accent-soft:#E6F1EC; --star:#B9822F;
   --ok:#3F7958; --ok-soft:#E5F0E7; --shadow:0 2px 8px rgba(24,48,39,.035),0 18px 46px rgba(24,48,39,.075);
   --toast:#1D2926; --toast-ink:#FFFFFF; --toast-btn:#D5B16C; --toast-btn-bg:rgba(255,255,255,.12); --toast-ok:#9AD0A9; --toast-star:#E3B65E; --dim:rgba(20,34,29,.42);
 }
-html[data-tint="brown"]{
-  --bg:#F5F1EA; --paper:#FFFEFB; --paper2:#F8F4ED; --ink:#2C2923; --ink2:#6C6256; --ink3:#8A7E71;
-  --line:#E9E1D5; --accent:#80583A; --on-accent:#FFFFFF; --accent-ink:#704A30; --accent-soft:#F2E9DD;
-  --shadow:0 2px 8px rgba(57,42,26,.035),0 18px 46px rgba(57,42,26,.075);
+/* 밝은 중성 바탕에 원래 한지 카드와 먹갈색 포인트를 조합 */
+html[data-tint="paper"]{
+  --bg:#F7F7F6; --paper:#FFFDF8; --paper2:#F7F2E9; --ink:#2A2620; --ink2:#6B6358; --ink3:#7A7266;
+  --line:#E6DED0; --accent:#2F2A24; --on-accent:#FFFDF8; --accent-ink:#2F2A24; --accent-soft:#EFE8DB; --star:#B9862A;
+  --ok:#4F7A5E; --ok-soft:#E3ECE1; --shadow:0 1px 2px rgba(45,39,32,.045),0 14px 36px rgba(45,39,32,.055);
+  --toast:#2A2620; --toast-ink:#FFFDF8; --toast-btn:#D0B17A; --toast-btn-bg:rgba(255,253,248,.12); --toast-ok:#8DBB96; --toast-star:#D7AB54; --dim:rgba(40,32,20,.38);
 }
-html[data-tint="wood"]{
-  --bg:#F1F5F6; --paper:#FFFFFF; --paper2:#F5F8F9; --ink:#202C34; --ink2:#596872; --ink3:#7D8A93;
-  --line:#E1E8EB; --accent:#55798A; --on-accent:#FFFFFF; --accent-ink:#456A7B; --accent-soft:#E8F0F3;
-  --shadow:0 2px 8px rgba(31,50,59,.035),0 18px 46px rgba(31,50,59,.075);
-}
-html[data-theme="dark"]{
+html[data-theme="dark"][data-tint="teal"]{
   --bg:#171E1B; --paper:#202925; --paper2:#27312C; --ink:#EBF0EC; --ink2:#B3C0B8; --ink3:#92A198;
   --line:#36443C; --accent:#8BC6AD; --on-accent:#14211B; --accent-ink:#A2D5BE; --accent-soft:#293B32; --star:#E0B35F;
   --ok:#91C5A0; --ok-soft:#263A2D; --shadow:0 12px 34px rgba(0,0,0,.28); --toast:#E8EFEA; --toast-ink:#17201B; --toast-btn:#6D987F;
   --toast-btn-bg:rgba(23,32,27,.08); --toast-ok:#3F7958; --toast-star:#B9822F; --dim:rgba(0,0,0,.56);
 }
-html[data-theme="dark"][data-tint="brown"]{
-  --bg:#211D19; --paper:#2A251F; --paper2:#332C24; --ink:#F0EAE1; --ink2:#C7BBAA; --ink3:#A99B89;
-  --line:#463B2F; --accent:#D3A77E; --on-accent:#211D19; --accent-ink:#E0BA96; --accent-soft:#403326;
-}
-html[data-theme="dark"][data-tint="wood"]{
-  --bg:#172027; --paper:#202A31; --paper2:#28343C; --ink:#ECF1F3; --ink2:#B8C4C9; --ink3:#98A6AD;
-  --line:#39464E; --accent:#9AC5D4; --on-accent:#172027; --accent-ink:#A9D1DF; --accent-soft:#2A3C44;
+html[data-theme="dark"][data-tint="paper"]{
+  --bg:#1C1B19; --paper:#25231F; --paper2:#2D2A25; --ink:#F0ECE5; --ink2:#C5BCB0; --ink3:#A79D90;
+  --line:#423C33; --accent:#D8C6AE; --on-accent:#1C1B19; --accent-ink:#E1D1BC; --accent-soft:#39332A; --star:#D8AE60;
+  --shadow:0 12px 34px rgba(0,0,0,.28); --toast:#EEEAE3; --toast-ink:#1C1B19; --toast-btn:#8B7358;
+  --toast-btn-bg:rgba(28,27,25,.08); --toast-ok:#5E8767; --toast-star:#A77A2E; --dim:rgba(0,0,0,.54);
 }
 @media (prefers-color-scheme:dark){
-  html:not([data-theme="light"]){
+  html:not([data-theme="light"])[data-tint="teal"]{
     --bg:#171E1B; --paper:#202925; --paper2:#27312C; --ink:#EBF0EC; --ink2:#B3C0B8; --ink3:#92A198;
     --line:#36443C; --accent:#8BC6AD; --on-accent:#14211B; --accent-ink:#A2D5BE; --accent-soft:#293B32; --star:#E0B35F;
     --ok:#91C5A0; --ok-soft:#263A2D; --shadow:0 12px 34px rgba(0,0,0,.28); --toast:#E8EFEA; --toast-ink:#17201B; --toast-btn:#6D987F;
     --toast-btn-bg:rgba(23,32,27,.08); --toast-ok:#3F7958; --toast-star:#B9822F; --dim:rgba(0,0,0,.56);
   }
-  html:not([data-theme="light"])[data-tint="brown"]{
-    --bg:#211D19; --paper:#2A251F; --paper2:#332C24; --ink:#F0EAE1; --ink2:#C7BBAA; --ink3:#A99B89;
-    --line:#463B2F; --accent:#D3A77E; --on-accent:#211D19; --accent-ink:#E0BA96; --accent-soft:#403326;
-  }
-  html:not([data-theme="light"])[data-tint="wood"]{
-    --bg:#172027; --paper:#202A31; --paper2:#28343C; --ink:#ECF1F3; --ink2:#B8C4C9; --ink3:#98A6AD;
-    --line:#39464E; --accent:#9AC5D4; --on-accent:#172027; --accent-ink:#A9D1DF; --accent-soft:#2A3C44;
+  html:not([data-theme="light"])[data-tint="paper"]{
+    --bg:#1C1B19; --paper:#25231F; --paper2:#2D2A25; --ink:#F0ECE5; --ink2:#C5BCB0; --ink3:#A79D90;
+    --line:#423C33; --accent:#D8C6AE; --on-accent:#1C1B19; --accent-ink:#E1D1BC; --accent-soft:#39332A; --star:#D8AE60;
+    --shadow:0 12px 34px rgba(0,0,0,.28); --toast:#EEEAE3; --toast-ink:#1C1B19; --toast-btn:#8B7358;
+    --toast-btn-bg:rgba(28,27,25,.08); --toast-ok:#5E8767; --toast-star:#A77A2E; --dim:rgba(0,0,0,.54);
   }
 }
-body{background:radial-gradient(70% 55% at 82% 0%,color-mix(in srgb,var(--accent-soft) 48%,transparent),transparent 75%),var(--bg)}
+body{background:var(--bg)}
+html[data-tint="teal"] body{background:radial-gradient(70% 55% at 82% 0%,color-mix(in srgb,var(--accent-soft) 48%,transparent),transparent 75%),var(--bg)}
+html[data-tint="paper"] body{background:radial-gradient(70% 55% at 82% 0%,color-mix(in srgb,var(--accent-soft) 28%,transparent),transparent 75%),var(--bg)}
 button,input,textarea{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 42%,transparent);outline-offset:3px}
 .card{border-radius:24px;border-color:color-mix(in srgb,var(--line) 84%,var(--accent));box-shadow:var(--shadow)}
@@ -749,7 +744,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .cchip,.seg,.gcard,.group,.litem,.mrow,.st-card{transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
 #tabs button.on{color:var(--accent-ink)}
 @media (min-width:900px){
-  body{position:fixed;background:radial-gradient(900px 600px at 80% -10%,color-mix(in srgb,var(--accent-soft) 78%,transparent),transparent 72%),var(--bg)}
+  body{position:fixed}
+  html[data-tint="teal"] body{background:radial-gradient(900px 600px at 80% -10%,color-mix(in srgb,var(--accent-soft) 78%,transparent),transparent 72%),var(--bg)}
+  html[data-tint="paper"] body{background:radial-gradient(900px 600px at 80% -10%,color-mix(in srgb,var(--accent-soft) 48%,transparent),transparent 72%),var(--bg)}
   #app{inset:0;flex-direction:row;gap:22px;padding:22px 24px}
   #tabs{order:-1;flex:0 0 228px;width:228px;height:auto;padding:16px 0;display:flex;flex-direction:column;gap:8px;border:0;background:transparent}
   .brand-lockup{display:flex;align-items:center;gap:12px;padding:8px 10px 24px}
@@ -759,13 +756,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .brand-copy span{font-size:.73rem;color:var(--ink3);margin-top:4px;letter-spacing:.01em}
   #tabs button{flex:0 0 49px;width:100%;flex-direction:row;justify-content:flex-start;gap:13px;padding:0 14px;border-radius:14px;text-align:left;font-size:.91rem;color:var(--ink2)}
   #tabs button svg{width:21px;height:21px;flex:none}
-  #tabs button.on{position:relative;background:var(--paper);color:var(--accent-ink);box-shadow:0 7px 20px rgba(26,48,38,.055);font-weight:700}
+  #tabs button.on{position:relative;background:var(--paper);color:var(--accent-ink);box-shadow:0 7px 20px rgba(33,31,28,.045);font-weight:700}
+  html[data-tint="teal"] #tabs button.on{box-shadow:0 7px 20px rgba(26,48,38,.055)}
   #tabs button.on::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 4px 4px 0;background:var(--accent)}
   #tabs button:hover:not(.on){background:color-mix(in srgb,var(--paper) 72%,transparent);color:var(--ink)}
   .rail-foot{display:flex;align-items:flex-start;gap:9px;margin-top:auto;padding:14px 12px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--paper) 70%,transparent);font-size:.72rem;line-height:1.45;color:var(--ink3)}
   .rail-foot span:last-child{word-break:keep-all}
   .rail-dot{width:8px;height:8px;flex:none;margin-top:4px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
-  #views{flex:1;min-width:0;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--paper) 55%,transparent);box-shadow:0 12px 36px rgba(24,48,39,.045)}
+  #views{flex:1;min-width:0;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--paper) 55%,transparent);box-shadow:0 12px 36px rgba(33,31,28,.035)}
+  html[data-tint="teal"] #views{box-shadow:0 12px 36px rgba(24,48,39,.045)}
   .view{padding-top:0}
   .vhead{padding:24px 32px 12px}
   .vhead h2{font-size:1.5rem;letter-spacing:-.04em}
@@ -790,7 +789,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   #list-wrap{max-width:920px}
   .group,.gcard,.litem,.mrow{border-radius:18px}
   .group{margin-bottom:18px}
-  .litem,.mrow{box-shadow:0 2px 8px rgba(24,48,39,.025)}
+  .litem,.mrow{box-shadow:0 2px 8px rgba(33,31,28,.02)}
+  html[data-tint="teal"] .litem,html[data-tint="teal"] .mrow{box-shadow:0 2px 8px rgba(24,48,39,.025)}
   .overlay{inset:22px 24px 22px 274px;width:auto;max-width:1180px;margin-left:auto;margin-right:auto;border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 80px rgba(13,26,20,.2);padding-top:0}
   .ohead{padding:14px 20px 10px}
   .obody{padding:8px 24px 28px}
@@ -808,6 +808,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   #feed-wrap{padding-left:12px;padding-right:12px}
   .easy{font-size:1rem}
 }
+.theme-row{align-items:center;flex-wrap:wrap}
+.theme-options{flex:none;max-width:100%;justify-content:flex-end}
+.theme-options button{padding:5px 8px;font-size:.78rem;white-space:nowrap}
+@media (max-width:359px){.theme-options button{padding:4px 5px;font-size:.72rem}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
@@ -974,7 +978,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.19.0';
+const APP_VERSION = '1.20.0';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -2196,7 +2200,7 @@ function renderSet() {
   let h = '';
   h += `<div class="group"><h3>보기</h3>
     <div class="row"><div class="rt">글씨 크기</div><div class="seg">${['작게', '보통', '크게', '더 크게'].map((t, i) => `<button data-act="font-${i}" class="${st.font === i ? 'on' : ''}">${t}</button>`).join('')}</div></div>
-    <div class="row"><div class="rt">화면 색</div><div class="seg">${[['ink', '먹색'], ['brown', '밤색'], ['wood', '우드']].map(([v, t]) => `<button data-act="tint-${v}" class="${(st.tint || 'ink') === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+    <div class="row theme-row"><div class="rt">화면 색</div><div class="seg theme-options">${[['ink', '한지'], ['teal', '청록'], ['paper', '담백'], ['brown', '밤색'], ['wood', '우드']].map(([v, t]) => `<button data-act="tint-${v}" class="${(st.tint || 'ink') === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>
     <div class="row"><div class="rt">밝기</div><div class="seg">${[['auto', '자동'], ['light', '밝게'], ['dark', '어둡게']].map(([v, t]) => `<button data-act="theme-${v}" class="${st.theme === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>
     <div class="row"><div class="rt">한자 보이기<div class="rs">한자와 글자별 뜻</div></div><label class="sw"><input type="checkbox" data-set="hanja" ${st.hanja ? 'checked' : ''}><span></span></label></div>
     <div class="row"><div class="rt">사전 예문 보이기</div><label class="sw"><input type="checkbox" data-set="ex" ${st.ex ? 'checked' : ''}><span></span></label></div>
@@ -2231,7 +2235,7 @@ function applyLook() {
   const st = state.settings, root = document.documentElement;
   root.style.setProperty('--fs', [14.5, 16, 17.5, 19.5][st.font] + 'px');
   if (st.theme === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', st.theme);
-  if (st.tint === 'brown' || st.tint === 'wood') root.setAttribute('data-tint', st.tint); else root.removeAttribute('data-tint');
+  if (['teal', 'paper', 'brown', 'wood'].includes(st.tint)) root.setAttribute('data-tint', st.tint); else root.removeAttribute('data-tint');
   const m = document.getElementById('meta-theme');
   if (m) m.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim() || '#F4EFE6');
 }

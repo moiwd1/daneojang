@@ -556,12 +556,18 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
 .cchip.lvc.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .cchip.lvc:disabled{opacity:.4}
 .lvpop-bg{position:fixed;inset:0;z-index:46}
-.lvpop{position:fixed;z-index:47;width:226px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.16);padding:6px;animation:lvIn .2s cubic-bezier(.2,.8,.2,1)}
+.lvpop{position:fixed;z-index:47;width:252px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.16);padding:6px;animation:lvIn .2s cubic-bezier(.2,.8,.2,1)}
 @keyframes lvIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}
 .lvpop button{display:flex;align-items:center;gap:11px;width:100%;height:46px;padding:0 12px;border-radius:12px;font-size:.95rem;font-weight:600;color:var(--ink);text-align:left}
 .lvpop button .n{margin-left:auto;font-size:.8rem;font-weight:500;color:var(--ink3);font-variant-numeric:tabular-nums}
 .lvpop button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
-.lvpop .lvnote{font-size:.75rem;color:var(--ink3);line-height:1.5;padding:8px 12px 6px;margin-top:4px;border-top:1px solid var(--line);word-break:keep-all}
+.lvpop .lvnote{font-size:.75rem;color:var(--ink3);line-height:1.5;padding:8px 12px 4px;margin-top:4px;border-top:1px solid var(--line);word-break:keep-all}
+.lvpop button.lvrow{height:auto;min-height:46px;padding:8px 12px}
+.lvpop .lvt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.lvpop .lvt b{font-size:.95rem;font-weight:700}
+.lvpop .lvt small{font-size:.75rem;font-weight:500;color:var(--ink3)}
+.lvpop button.lvhow{width:auto;height:auto;gap:2px;padding:6px 12px 8px;border-radius:8px;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.lvpop button.lvhow svg{width:14px;height:14px}
 .gdlg-lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
 .gdlg-lv button{min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);font-family:var(--sans);font-size:1.5rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.05}
 .gdlg-lv button small{font-family:var(--sans);font-size:.7rem;font-weight:600;color:var(--ink3)}
@@ -737,7 +743,6 @@ button,input,textarea{transition:background-color .16s ease,border-color .16s ea
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 42%,transparent);outline-offset:3px}
 .card{border-radius:24px;border-color:color-mix(in srgb,var(--line) 84%,var(--accent));box-shadow:var(--shadow)}
 .hw{font-weight:720;letter-spacing:-.035em}
-.easy{border:1px solid color-mix(in srgb,var(--accent) 10%,var(--line))}
 .pairbox{border:1px solid color-mix(in srgb,var(--c5) 28%,var(--line));background:color-mix(in srgb,var(--c5) 5%,var(--paper))}
 .btn{box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 15%,transparent);transition:transform .16s ease,background-color .16s ease,box-shadow .16s ease}
 .btn:active{transform:translateY(1px);box-shadow:none}
@@ -858,26 +863,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .home-cat.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
 .home-error{margin-top:14px;padding:12px 14px;border-radius:13px;background:var(--accent-soft);color:var(--ink2);font-size:.82rem}
 .home-error[hidden]{display:none}
-/* 분류 안내 */
+/* 단어 종류와 난이도 (확정 초안 그대로 · 단어 옆 ⓘ · 오늘 화면 '분류·난이도 기준' · 난이도 창 '단계는 어떻게 나눴어?') */
 #study-guide.overlay{inset:0;width:auto;max-width:none;margin:0;padding:18px;border:0;border-radius:0;box-shadow:none;background:var(--dim);align-items:center;justify-content:center}
-.guide-dialog{display:flex;flex-direction:column;width:min(700px,100%);max-height:min(84dvh,780px);background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 55px rgba(0,0,0,.18)}
-.guide-dialog .ohead{flex:none;padding:10px 16px;border-bottom:1px solid var(--line)}
-.guide-dialog .ohead>b{font-size:1rem}
-.guide-dialog .obody{padding:16px 22px 24px}
-.guide-intro{margin:0 0 18px;color:var(--ink2);font-size:.86rem}
-.guide-body h3{margin:0 0 8px;font-size:.95rem}
-.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;border-top:1px solid var(--line)}
-.guide-row{padding:10px 2px;border-bottom:1px solid var(--line)}
-.guide-row>b{font-size:.82rem}
-.guide-row p{margin:3px 0 0;color:var(--ink2);font-size:.76rem;line-height:1.5}
-.guide-row p span{display:block;color:var(--ink3);font-size:.7rem;margin-top:2px}
-.guide-body .guide-level-title{margin:22px 0 8px}
-.guide-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.guide-levels>div{padding:9px 10px;border-top:2px solid var(--line)}
-.guide-levels b{font-size:.76rem}
-.guide-levels b span{margin-left:5px;color:var(--accent);letter-spacing:2px;font-size:.7rem}
-.guide-levels p{margin:4px 0 0;color:var(--ink2);font-size:.72rem;line-height:1.45}
-.guide-note{margin:11px 0 0;color:var(--ink3);font-size:.72rem;line-height:1.5}
+.guide-dialog{width:100%;max-width:440px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-sizing:border-box;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:22px 20px 18px}
+.gd-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.gd-icon{width:42px;height:42px;flex:none;border-radius:13px;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center}
+.gd-icon svg{width:24px;height:24px}
+.gd-titles{display:flex;flex-direction:column;line-height:1.4}
+.gd-titles b{font-size:1.1rem}
+.gd-titles span{font-size:.83rem;color:var(--ink2)}
+.gd-label{display:flex;align-items:center;gap:7px;font-size:.8125rem;font-weight:700;color:var(--ink3);letter-spacing:.04em;margin-bottom:10px}
+.gd-label.lv{margin-bottom:8px}
+.gd-cats{display:flex;flex-direction:column;gap:10px}
+.gd-cat{display:flex;gap:10px;align-items:flex-start}
+.gd-cat>i{width:9px;height:9px;flex:none;margin-top:7px;border-radius:50%;background:var(--dot)}
+.gd-cat>div{flex:1;min-width:0;line-height:1.45}
+.gd-cat.k0{--dot:var(--c0)}.gd-cat.k1{--dot:var(--c1)}.gd-cat.k2{--dot:var(--c2)}.gd-cat.k3{--dot:var(--c3)}.gd-cat.k4{--dot:var(--c4)}.gd-cat.k5{--dot:var(--c5)}
+.gd-d{font-size:.875rem;color:var(--ink2);word-break:keep-all}
+.gd-d b{color:var(--ink);margin-right:6px}
+.gd-e{font-size:.78rem;color:var(--ink3)}
+.gd-sep{height:1px;background:var(--line);margin:16px 0 14px}
+.gd-p{margin:0;font-size:.875rem;color:var(--ink2);line-height:1.55;word-break:keep-all}
+.gd-box{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--paper2);font-size:.8125rem;color:var(--ink2);line-height:1.55;word-break:keep-all}
+.gd-ok{display:block;width:100%;height:50px;margin-top:16px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:1rem;font-weight:700;text-align:center}
+/* 단어 옆 ⓘ */
+#v-feed .vhead h2{flex:none;margin-right:auto}
+.vinfo{display:inline-flex;vertical-align:middle;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;color:var(--ink3);margin:-6px 0 -6px 4px;font-size:1rem}
+.vinfo svg{width:20px;height:20px}
+/* 처음 한 번만 뜨는 안내 (× 누르면 다시 안 뜸) */
+.cat-tip{display:flex;align-items:flex-start;gap:10px;margin:0 16px 10px;padding:12px 8px 12px 14px;border-radius:14px;background:var(--accent-soft);flex:none}
+.cat-tip[hidden]{display:none}
+.cat-tip .ct-icon{display:flex;flex:none;margin-top:1px;color:var(--accent-ink)}
+.cat-tip .ct-icon svg{width:20px;height:20px}
+.cat-tip p{flex:1;min-width:0;margin:0;font-size:.84rem;line-height:1.55;color:var(--ink);word-break:keep-all}
+.cat-tip .ct-x{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;margin-top:-6px;color:var(--ink3)}
+.cat-tip .ct-x svg{width:16px;height:16px}
+@media (min-width:900px){#v-feed .cat-tip{width:calc(100% - 72px);max-width:988px;margin:0 auto 14px;box-sizing:border-box}}
 .rv-queue{max-width:620px;margin:0 auto;padding:8px 0 22px}
 .rv-queue-intro{display:flex;align-items:center;gap:13px;margin:4px 0 16px}
 .rv-queue-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--accent-soft);color:var(--accent);flex:none}
@@ -898,13 +919,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .home-count{display:none}
   .home-shortcuts{grid-template-columns:1fr}
   .home-shortcut{min-height:72px}
-  #study-guide.overlay{padding:0;align-items:flex-end}
-  .guide-dialog{width:100%;max-height:88dvh;border-radius:22px 22px 0 0}
-  .guide-dialog .obody{padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
-  .guide-grid{grid-template-columns:1fr}
-  .guide-levels{grid-template-columns:1fr;gap:3px}
-  .guide-levels>div{display:grid;grid-template-columns:114px 1fr;gap:0 8px;padding:8px 2px}
-  .guide-levels p{margin:0}
   .rv-queue-list{max-height:42dvh}
 }
 </style>
@@ -915,7 +929,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     <!-- 단어 -->
     <section id="v-feed" class="view active" aria-label="단어">
       <div class="vhead">
-        <h2>단어</h2>
+        <h2>단어<button class="vinfo" data-act="guide-open" aria-label="단어 종류와 난이도 설명"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.7v.1"/></svg></button></h2>
         <div class="seg" role="tablist" aria-label="단어 화면">
           <button data-act="view-home" class="on" aria-selected="true">오늘</button>
           <button data-act="view-card" aria-selected="false">카드</button>
@@ -929,7 +943,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
           <span>단어·뜻</span>
         </label>
         <div id="home-search-results" class="home-search-results" hidden aria-live="polite"></div>
-        <div id="home-stats" class="home-stats"></div>
+        <div id="home-search-more" aria-hidden="true"></div>
+        <div id="home-stats" class="home-stats" data-act="stats-open" role="button" tabindex="0" aria-label="학습 통계 열기"></div>
         <div class="home-section-head"><h3>오늘의 학습</h3><span>복습 시점이 된 단어</span></div>
         <section class="home-hero" aria-label="오늘 복습">
           <div class="home-hero-copy">
@@ -951,6 +966,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       </div>
       <div id="feed-main" class="feed-main" hidden>
       <div class="catbar" id="catbar" role="group" aria-label="단어 종류 고르기"></div>
+      <div id="cat-tip" class="cat-tip" hidden><span class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.7v.1"/></svg></span><p>보고 싶은 종류와 난이도만 골라서 볼 수 있어. 종류가 무슨 뜻인지, 난이도는 어떻게 나눴는지는 <b>단어</b> 옆 ⓘ를 눌러 봐.</p><button class="ct-x" data-act="cat-tip-close" aria-label="안내 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
       <div id="update-banner" class="banner" hidden><span>새 버전이 있어.</span><button class="btn sm" data-act="reload">새로고침</button></div>
       <div id="feed-wrap">
         <div id="card-stage"><div class="loading">단어 불러오는 중…</div></div>
@@ -1097,36 +1113,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <div id="sdlg" class="gdlg" role="dialog" aria-modal="true" aria-label="목표 정하기" hidden></div>
 <div id="goal-ask" class="goal-ask" role="status" aria-live="polite" hidden></div>
 
-<!-- 분류와 난이도 안내 -->
+<!-- 단어 종류와 난이도 (확정 초안 그대로) -->
 <div id="study-guide" class="overlay" hidden>
   <section class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="study-guide-title">
-    <div class="ohead"><b id="study-guide-title">분류와 난이도 안내</b><button class="x" id="guide-close" data-act="guide-close" aria-label="안내 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="obody guide-body">
-      <p class="guide-intro">분류는 단어의 종류를, 난이도는 낱말의 익숙함과 뜻의 섬세함을 살펴볼 때 참고해 주세요.</p>
-      <h3>분류</h3>
-      <div class="guide-grid">
-        <div class="guide-row"><b>고유어</b><p>한자어가 아닌 우리말 고유의 낱말 <span>예: 살갑다, 시나브로</span></p></div>
-        <div class="guide-row"><b>한자어</b><p>한자를 바탕으로 만들어진 낱말 <span>예: 방증, 정제</span></p></div>
-        <div class="guide-row"><b>사자성어</b><p>네 글자 한자에 뜻을 담은 성어 <span>예: 연목구어, 와신상담</span></p></div>
-        <div class="guide-row"><b>관용구</b><p>여러 낱말이 어울려 굳어진 표현 <span>예: 발 벗고 나서다</span></p></div>
-        <div class="guide-row"><b>속담</b><p>생활 경험과 교훈을 담아 전해 온 말 <span>예: 가는 말이 고와야 오는 말이 곱다</span></p></div>
-        <div class="guide-row"><b>헷갈리는 말</b><p>모양이나 뜻이 비슷해 혼동하기 쉬운 말 <span>예: 결재와 결제</span></p></div>
-      </div>
-      <h3 class="guide-level-title">난이도</h3>
-      <div class="guide-levels">
-        <div><b>1단계 <span>▰▱▱</span></b><p>자주 접하며 뜻이 비교적 분명한 단어입니다.</p></div>
-        <div><b>2단계 <span>▰▰▱</span></b><p>문맥이나 비슷한 말과 함께 살펴보면 좋습니다.</p></div>
-        <div><b>3단계 <span>▰▰▰</span></b><p>낯설거나 뜻의 차이가 섬세한 단어입니다.</p></div>
-      </div>
-      <p class="guide-note">난이도는 고유어·한자어·사자성어·속담에 표시됩니다. 관용구와 헷갈리는 말에는 단계가 없습니다.</p>
+    <div class="gd-head"><span class="gd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.7v.1"/></svg></span><span class="gd-titles"><b id="study-guide-title">단어 종류와 난이도</b><span>보고 싶은 것만 골라서 볼 수 있어</span></span></div>
+    <div class="gd-label">단어 종류</div>
+    <div class="gd-cats">
+      <div class="gd-cat k0"><i></i><div><div class="gd-d"><b>고유어</b>원래부터 써 온 우리말</div><div class="gd-e">예) 살갑다 · 너울</div></div></div>
+      <div class="gd-cat k1"><i></i><div><div class="gd-d"><b>한자어</b>한자로 이루어진 말. 카드에 한자와 훈음이 같이 나와</div><div class="gd-e">예) 언행(言行)</div></div></div>
+      <div class="gd-cat k2"><i></i><div><div class="gd-d"><b>사자성어</b>네 글자로 된 한자 성어</div><div class="gd-e">예) 유유자적</div></div></div>
+      <div class="gd-cat k3"><i></i><div><div class="gd-d"><b>관용구</b>낱말이 모여 다른 뜻이 된 말</div><div class="gd-e">예) 발이 넓다</div></div></div>
+      <div class="gd-cat k4"><i></i><div><div class="gd-d"><b>속담</b>예부터 전해 오는 교훈이 담긴 말</div><div class="gd-e">예) 소 잃고 외양간 고친다</div></div></div>
+      <div class="gd-cat k5"><i></i><div><div class="gd-d"><b>헷갈리는 말</b>비슷해서 자주 틀리는 말 짝. 둘을 나란히 비교해 줘</div><div class="gd-e">예) 결재·결제 · 다르다·틀리다</div></div></div>
     </div>
+    <div class="gd-sep"></div>
+    <div class="gd-label lv"><span class="lvbars l3" aria-hidden="true"><i></i><i></i><i></i></span>난이도 (1·2·3단계)</div>
+    <p class="gd-p">1단계는 글에서 자주 보는 말, 3단계로 갈수록 드물고 어려운 말이야. 실제 글에 얼마나 자주 나오는지와 뜻이 얼마나 어려운지를 같이 보고 나눴어.</p>
+    <p class="gd-box">어려운 단어가 자꾸 나와서 지칠 땐 1·2단계만, 어려운 것만 파고 싶은 날엔 3단계만 골라 봐. 관용구·헷갈리는 말은 단계가 없어서 ‘골고루’일 때만 나와.</p>
+    <button class="gd-ok" id="guide-close" data-act="guide-close">알겠어</button>
   </section>
 </div>
 
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.26.0';
+const APP_VERSION = '1.27.0';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1277,6 +1288,7 @@ const lvUsable = cats => cats.some((on, i) => on && LEVELED[i]);
 const lvNow = () => { const l = state.settings.lv; return [1, 2, 3].includes(l) && lvUsable(state.settings.cats) ? l : 0; };
 const catOn = c => !!state.settings.cats[c.c] && (!lvNow() || c.lv === lvNow());
 const lvBars = l => `<span class="lvbars l${l}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+const LV_DESC = ['모든 단계를 섞어서', '글에서 자주 보는 말', '가끔 보는 말', '드물고 어려운 말'];
 function lvCounts() {
   const cats = state.settings.cats, n = [0, 0, 0, 0];
   for (const c of CARDS) { if (!cats[c.c]) continue; n[0]++; if (c.lv) n[c.lv]++; }
@@ -1297,8 +1309,9 @@ function openLvPop() {
   const some = state.settings.cats.some((on, i) => on && !LEVELED[i]);
   const bg = document.createElement('div'); bg.className = 'lvpop-bg'; bg.dataset.act = 'lv-close';
   const pop = document.createElement('div'); pop.className = 'lvpop'; pop.setAttribute('role', 'menu'); pop.setAttribute('aria-label', '난이도');
-  pop.innerHTML = [0, 1, 2, 3].map(k => `<button role="menuitemradio" aria-checked="${k === l}" class="${k === l ? 'on' : ''}" data-act="lv-set" data-l="${k}">${lvBars(k)}<span>${k ? k + '단계' : '골고루'}</span><span class="n">${n[k].toLocaleString()}개</span></button>`).join('') +
-    (some ? `<div class="lvnote">관용구·헷갈리는 말은 단계가 없어서 ‘골고루’일 때만 나와.</div>` : '');
+  pop.innerHTML = [0, 1, 2, 3].map(k => `<button role="menuitemradio" aria-checked="${k === l}" class="lvrow${k === l ? ' on' : ''}" data-act="lv-set" data-l="${k}">${lvBars(k)}<span class="lvt"><b>${k ? k + '단계' : '골고루'}</b><small>${LV_DESC[k]}</small></span><span class="n">${n[k].toLocaleString()}개</span></button>`).join('') +
+    (some ? `<div class="lvnote">관용구·헷갈리는 말은 단계가 없어서 ‘골고루’일 때만 나와.</div>` : '') +
+    `<button class="lvhow" data-act="lv-how">단계는 어떻게 나눴어?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>`;
   document.body.append(bg, pop);
   const w = pop.offsetWidth, left = Math.max(12, Math.min(r.right - w, innerWidth - w - 12));
   pop.style.left = left + 'px'; pop.style.top = (r.bottom + 8) + 'px';
@@ -1332,30 +1345,50 @@ function upcoming(n, fromPos = state.feed.pos) { // 앞으로 나올 카드들 (
 }
 
 /* ================= 오늘의 학습·자동 복습 ================= */
+/* 복습 간격: 힌트 없이 맞히면 1·3·7·14일 뒤에 다시. 14일 뒤 복습까지 맞히면 졸업(더는 안 나옴).
+   틀리거나 힌트를 쓰면 다음 날부터 다시. 복습 날이 되기 전에 미리 맞힌 건 단계에 안 침(하루에 여러 번 맞혀서 바로 졸업하지 않게). */
+const RV_STEPS = [1, 3, 7, 14];
+function reviewPlan(list, from) {
+  let step = 0, due = 0, grad = false;
+  for (let i = from; i < list.length; i++) {
+    const a = list[i], d = dayKey(a.ts);
+    if (a.r < 2) { step = 0; due = dayFrom(d, 1); grad = false; }
+    else if (!grad && d >= due) {
+      step++;
+      if (step > RV_STEPS.length) grad = true; else due = dayFrom(d, RV_STEPS[step - 1]);
+    }
+  }
+  return { due, grad };
+}
 function autoReviewCandidates() {
   const attempts = new Map();
   for (const e of state.qlog) {
     const id = +e[1], r = +e[2], ts = +e[0];
     if (!id || !ts || r < 0 || r > 2 || !BY_ID.has(id) || GONE.has(id)) continue;
     let list = attempts.get(id); if (!list) attempts.set(id, list = []);
-    list.push({ ts, r });
+    list.push({ ts, r, g: e[3] });
   }
   const today = dayKey(now()), due = [];
   for (const c of CARDS) {
     const it = item(c.i) || {};
-    const list = attempts.get(c.i) || [];
-    if (it.k || it.f === 2 && (!list.length || list[list.length - 1].ts <= (+it.ft || 0))) continue;
-    if (!list.length) {
-      if (it.f === 1) due.push({ c, last: +it.ft || +it.s || 0, wrong: 0, due: today, first: true });
-      continue;
+    if (it.k) continue;
+    const list = (attempts.get(c.i) || []).sort((x, y) => x.ts - y.ts);
+    let from = 0;
+    if (it.f === 2) {
+      // 외운 단어: 외운 뒤에 틀렸거나(힌트 포함) 자동 복습에서 이어 보는 단어만 (예전에 외운 단어는 안 나옴)
+      const ft = +it.ft || 0;
+      if (!list.some(x => x.ts >= ft && (x.r < 2 || x.g === 'r'))) continue;
+    } else if (it.f === 1) {
+      // 복습 중인 즐겨찾기: 아직 푼 적 없으면 오늘 첫 복습
+      if (!list.length) { due.push({ c, last: +it.ft || +it.s || 0, wrong: 0, due: today, first: true }); continue; }
+    } else {
+      // 즐겨찾기가 아닌 단어: 처음 틀렸거나 힌트를 쓴 때부터 (늘 힌트 없이 바로 맞힌 단어는 안 넣음)
+      from = list.findIndex(x => x.r < 2);
+      if (from < 0) continue;
     }
-    list.sort((a, b) => a.ts - b.ts);
-    const last = list[list.length - 1];
-    let streak = 0;
-    for (let i = list.length - 1; i >= 0 && list[i].r === 2; i--) streak++;
-    const interval = last.r === 2 ? [1, 3, 7, 14][Math.min(Math.max(0, streak - 1), 3)] : 1;
-    const dueDay = dayFrom(dayKey(last.ts), interval);
-    if (dueDay <= today) due.push({ c, last: last.ts, wrong: list.filter(x => x.r === 0).length, due: dueDay, first: false });
+    const plan = reviewPlan(list, from);
+    if (plan.grad || plan.due > today) continue;
+    due.push({ c, last: list[list.length - 1].ts, wrong: list.filter(x => x.r === 0).length, due: plan.due, first: false });
   }
   due.sort((a, b) => b.wrong - a.wrong || a.due - b.due || a.last - b.last || a.c.w.localeCompare(b.c.w, 'ko'));
   return due;
@@ -1401,7 +1434,7 @@ function renderHome() {
     if (title) title.textContent = `오늘 복습할 단어가 ${allDue.length > 20 ? '20개 이상' : allDue.length + '개'} 있어요`;
     if (copy) copy.textContent = allDue.length > 20 ? '자주 틀린 단어부터 20개씩 나눠서 복습해요.' : '틀린 횟수와 마지막 복습일을 바탕으로 다시 볼 단어를 골라요.';
     if (action) { action.dataset.act = 'auto-review-start'; action.textContent = `복습 시작 (${due}개)`; action.disabled = false; }
-    if (time) time.textContent = `약 ${Math.max(1, Math.ceil(due * .45))}분`;
+    if (time) time.textContent = `약 ${Math.max(1, Math.ceil(due * .2))}분`;
   } else {
     if (title) title.textContent = '오늘 복습할 단어가 없어요';
     if (copy) copy.textContent = '새 단어를 살펴보거나 복습 중인 즐겨찾기를 이어서 학습하실 수 있습니다.';
@@ -1412,7 +1445,7 @@ function renderHome() {
   if (resumeWord) resumeWord.textContent = recent ? recent.w : '아직 이어 볼 단어가 없어요';
   if (resumeButton) resumeButton.disabled = !recent;
   const cats = state.settings.cats, all = cats.every(Boolean), homeCats = $('#home-cats');
-  if (homeCats) homeCats.innerHTML = `<button class="home-cat${all ? ' on' : ''}" data-act="cat-all" aria-pressed="${all}">전체</button>` +
+  if (homeCats) homeCats.innerHTML = `<button class="home-cat${all ? ' on' : ''}" data-act="home-cat-all" aria-pressed="${all}">전체</button>` +
     CATS.map((name, i) => `<button class="home-cat${!all && cats[i] ? ' on' : ''}" data-act="home-cat-${i}" aria-pressed="${!all && !!cats[i]}">${name}</button>`).join('');
 }
 function homeSearchScore(c, query) {
@@ -1428,16 +1461,28 @@ function homeSearchScore(c, query) {
   if (c.s.some(s => (s.x || []).some(x => normalize(plain(x[0])).includes(q)))) return 6;
   return -1;
 }
+let homeHits = [], homeShown = 0;
+const HOME_BATCH = 40;  // 한 번에 붙이는 줄 수 — 내려가면 다음 묶음
+const homeResultHTML = c => `<button class="home-result" data-act="open" data-id="${c.i}"><span class="hw">${esc(c.w)}</span><span class="hn">${esc(c.n || plain(c.s[0] && c.s[0].d))}</span><span class="hc">${CATS[c.c]}${LEVELED[c.c] && c.lv ? ` · ${c.lv}단계` : ''}</span></button>`;
 function renderHomeSearch() {
   const q = $('#home-q').value.trim(), out = $('#home-search-results');
-  if (!q) { out.hidden = true; out.innerHTML = ''; return; }
-  const matches = CARDS.map(c => ({ c, rank: homeSearchScore(c, q) })).filter(x => x.rank >= 0)
-    .sort((a, b) => a.rank - b.rank || a.c.w.localeCompare(b.c.w, 'ko'));
-  const shown = matches.slice(0, 10);
-  let h = `<div class="home-search-head"><span>${matches.length.toLocaleString()}개 찾음</span><span>단어 · 한자 · 뜻 · 예문</span></div>`;
-  if (!shown.length) h += `<div class="home-empty">일치하는 단어가 없어요. 다른 단어나 뜻으로 검색해 보세요.</div>`;
-  else h += shown.map(({ c }) => `<button class="home-result" data-act="open" data-id="${c.i}"><span class="hw">${esc(c.w)}</span><span class="hn">${esc(c.n || plain(c.s[0] && c.s[0].d))}</span><span class="hc">${CATS[c.c]}${LEVELED[c.c] && c.lv ? ` · ${c.lv}단계` : ''}</span></button>`).join('');
+  homeShown = 0;
+  if (!q) { out.hidden = true; out.innerHTML = ''; homeHits = []; return; }
+  homeHits = CARDS.map(c => ({ c, rank: homeSearchScore(c, q) })).filter(x => x.rank >= 0)
+    .sort((a, b) => a.rank - b.rank || a.c.w.localeCompare(b.c.w, 'ko')).map(x => x.c);
+  let h = `<div class="home-search-head"><span>${homeHits.length.toLocaleString()}개 찾음</span><span>단어 · 한자 · 뜻 · 예문</span></div>`;
+  if (!homeHits.length) h += `<div class="home-empty">일치하는 단어가 없어요. 다른 단어나 뜻으로 검색해 보세요.</div>`;
   out.innerHTML = h; out.hidden = false;
+  moreHomeResults();
+}
+function moreHomeResults() {
+  const out = $('#home-search-results');
+  if (out.hidden || homeShown >= homeHits.length) return;
+  const next = homeHits.slice(homeShown, homeShown + HOME_BATCH);
+  out.insertAdjacentHTML('beforeend', next.map(homeResultHTML).join(''));
+  homeShown += next.length;
+  // 화면 아래쪽이 아직 비어 있으면 한 묶음 더
+  requestAnimationFrame(() => { const m = $('#home-search-more'); if (m && homeShown < homeHits.length && m.getBoundingClientRect().top < innerHeight + 400) moreHomeResults(); });
 }
 function resumeFromHome(fresh = false) {
   let c = fresh ? upcoming(1)[0] : recentFeedCard();
@@ -1798,9 +1843,21 @@ function startReview(listOverride = null, automatic = false, reviewInfo = [], to
   const list = listOverride || favCards(1);
   if (!list.length) return;
   if (!automatic) for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
-  rv = { list, i: 0, shown: false, mem: new Set(), outcomes: new Map(), mode: rv ? rv.mode : 'w', auto: automatic, stage: automatic ? 'queue' : 'cards', info: new Map(reviewInfo.map(x => [x.c.i, x])), totalDue };
+  rv = { list, i: 0, shown: false, mem: new Set(), outcomes: new Map(), favWas: new Map(), mode: rv ? rv.mode : 'w', auto: automatic, stage: automatic ? 'queue' : 'cards', info: new Map(reviewInfo.map(x => [x.c.i, x])), totalDue };
   $('#review').hidden = false;
   renderReview();
+}
+// 자동 복습 '외웠습니다' → 외운 단어로 (먼저 옮기고 기록을 남겨야 다음 복습 일정에 계속 남음)
+const favOf = id => { const it = item(id); return (it && it.f) || 0; };
+function rvFavMem(id) {
+  if (!rv.favWas.has(id)) rv.favWas.set(id, favOf(id));
+  if (favOf(id) !== 2) setFav(id, 2);
+}
+// '아직 헷갈립니다' → 이번 복습에서 방금 옮긴 거면 원래대로, 원래 외운 단어였으면 복습 중으로
+function rvFavBack(id) {
+  const was = rv.favWas.has(id) ? rv.favWas.get(id) : favOf(id);
+  const back = was === 2 ? 1 : was;
+  if (favOf(id) !== back) setFav(id, back);
 }
 function startAutoReview() {
   const due = autoReviewCandidates();
@@ -1811,13 +1868,15 @@ function startAutoReview() {
 function renderReview() {
   const body = $('#review-body');
   $$('[data-act^="rv-mode-"]').forEach(b => b.classList.toggle('on', b.dataset.act === 'rv-mode-' + rv.mode));
+  const rvLab = rv.auto && rv.stage === 'queue' ? ['단어 보기', '뜻 보기'] : ['단어 → 뜻', '뜻 → 단어'];
+  $('#review [data-act="rv-mode-w"]').textContent = rvLab[0]; $('#review [data-act="rv-mode-m"]').textContent = rvLab[1];
   $('#review .rv-prog i').style.width = (rv.i / rv.list.length * 100) + '%';
   if (rv.auto && rv.stage === 'queue') {
     const rows = rv.list.map((c, i) => {
       const info = rv.info.get(c.i) || {}, when = info.first ? '첫 복습' : info.last ? new Date(info.last).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' }) + ' 복습' : '복습 기록';
       return `<div class="rv-queue-row"><span class="rv-queue-n">${i + 1}</span><span class="rv-queue-word">${esc(c.w)}<small>${CATS[c.c]}${LEVELED[c.c] && c.lv ? ` · ${c.lv}단계` : ''}</small></span><span class="rv-queue-meta">${when}<small>틀린 횟수 ${info.wrong || 0}회</small></span></div>`;
     }).join('');
-    body.innerHTML = `<div class="rv-queue"><div class="rv-queue-intro"><span class="rv-queue-icon">${IC_CLOCK}</span><div><h2>오늘 복습할 단어</h2><p>${rv.totalDue > rv.list.length ? `복습할 단어 ${rv.totalDue}개 중 먼저 ${rv.list.length}개를 골랐습니다.` : `${rv.list.length}개를 틀린 횟수와 복습 날짜를 기준으로 정리했습니다.`}</p></div></div><div class="rv-queue-list">${rows}</div><p class="rv-queue-note">힌트 없이 맞히면 1일, 3일, 7일, 14일 간격으로 다시 복습합니다. 틀리거나 힌트를 사용하면 다음 날 다시 보여드립니다.</p><button class="btn" data-act="rv-begin" style="width:100%">오늘 복습 시작</button></div>`;
+    body.innerHTML = `<div class="rv-queue"><div class="rv-queue-intro"><span class="rv-queue-icon">${IC_CLOCK}</span><div><h2>오늘 복습할 단어</h2><p>${rv.totalDue > rv.list.length ? `복습할 단어 ${rv.totalDue}개 중 먼저 ${rv.list.length}개를 골랐습니다.` : `${rv.list.length}개를 틀린 횟수와 복습 날짜를 기준으로 정리했습니다.`}</p></div></div><div class="rv-queue-list">${rows}</div><p class="rv-queue-note">힌트 없이 맞히면 1일, 3일, 7일, 14일 간격으로 다시 복습합니다. 틀리거나 힌트를 사용하면 다음 날 다시 보여드립니다. 14일 복습까지 맞히면 졸업해서 더는 나오지 않습니다.</p><button class="btn" data-act="rv-begin" style="width:100%">오늘 복습 시작</button></div>`;
     return;
   }
   if (rv.i >= rv.list.length) {
@@ -2733,10 +2792,10 @@ function quizStats(from) {
   return { clean, hint, wrong, total: clean + hint + wrong, list };
 }
 function dayDetail(k) {
-  let seen = 0, q = 0;
+  let seen = 0, q = 0; const rvIds = new Set();
   for (const it of Object.values(state.items)) if (it.s && dayKey(it.s) === k) seen++;
-  for (const e of state.qlog) if (e[2] <= 2 && e[3] !== 'r' && dayKey(e[0]) === k) q++;
-  return { seen, q };
+  for (const e of state.qlog) if (e[2] <= 2 && dayKey(e[0]) === k) { if (e[3] === 'r') rvIds.add(e[1]); else q++; }
+  return { seen, q, r: rvIds.size };  // r: 그날 자동 복습한 단어 수 (같은 단어는 한 번)
 }
 function goalN() { const g = state.kv.goal; return g && +g.v > 0 ? +g.v : 0; }
 
@@ -2847,6 +2906,7 @@ function stCalHTML(days) {
     const k = st.sel, sd = new Date(y, m, k % 100), dd = dayDetail(k), parts = [];
     if (dd.seen) parts.push(`본 단어 ${dd.seen.toLocaleString()}개`);
     if (dd.q) parts.push(`푼 문제 ${dd.q.toLocaleString()}개`);
+    if (dd.r) parts.push(`복습 ${dd.r.toLocaleString()}개`);
     det = `<div class="st-dd"><b>${m + 1}월 ${k % 100}일 ${WD[sd.getDay()]}요일</b> · ${parts.length ? parts.join(' · ') : days.has(k) ? '카드를 다시 본 날' : '기록이 없는 날이야'}</div>`;
   }
   return `<section class="st-card st-cal"><div class="st-head">${IC_ST.cal}<b>공부한 날</b><button class="st-hbtn" data-act="st-mon" data-d="-1" aria-label="지난달"${ym <= minYM ? ' disabled' : ''}>${IC_ST.prev}</button><span class="st-ym">${y}년 ${m + 1}월</span><button class="st-hbtn" data-act="st-mon" data-d="1" aria-label="다음 달"${ym >= curYM ? ' disabled' : ''}>${IC_ST.next}</button></div>
@@ -2944,7 +3004,10 @@ function hideGoalAsk() {
 
 /* ================= 화면 이동·공통 ================= */
 let tab = 'feed';
-let feedMode = 'home';
+const HOME_DAY = 'mj-vocab-home-day';  // 이 폰에서 오늘 화면을 보여 준 날 (두 폰이 따로)
+function homeDayShown() { try { return +localStorage.getItem(HOME_DAY) === dayKey(now()); } catch (e) { return false; } }
+function markHomeDay() { try { localStorage.setItem(HOME_DAY, String(dayKey(now()))); } catch (e) { /* 저장 못 해도 앱은 그대로 */ } }
+let feedMode = homeDayShown() ? 'words' : 'home';
 function showTab(t) {
   tab = t;
   closeLvPop();
@@ -3005,6 +3068,15 @@ function renderCatbar() {
   el.innerHTML = `<button class="cchip all${all ? ' on' : ''}" data-act="cat-all" aria-pressed="${all}">전체</button>` +
     CATS.map((n, i) => `<button class="cchip k${i}${!all && cats[i] ? ' on' : ''}" data-act="cat-${i}" aria-pressed="${!all && !!cats[i]}">${n}</button>`).join('') + lvChip();
 }
+// 오늘 화면 '분류별로 둘러보기': 누른 분류만 켜고 카드로 바로 (전체는 i < 0)
+function homeCat(i) {
+  state.settings.cats = i < 0 ? CATS.map(() => 1) : CATS.map((_, j) => (j === i ? 1 : 0));
+  feedMode = 'words'; state.settings.view = 'card'; save();
+  const c = feedCurrent(), f = state.feed;
+  f.hist.length = Math.max(0, f.hp + 1); // 앞으로 갈 기록은 새로 고른 종류로 (setCats와 같음)
+  if (!c || !catOn(c)) { if (!pushNext()) f.hp = f.hist.length; }
+  renderFeedArea();
+}
 function setCats(next) {
   state.settings.cats = next; save();
   renderCatbar();
@@ -3036,7 +3108,8 @@ function renderFeedArea() {
     const on = b.dataset.act === 'view-home' ? home : !home && (b.dataset.act === 'view-list') === list;
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
   });
-  if (home) { renderHome(); return; }
+  $('#cat-tip').hidden = !!state.settings.catTip;
+  if (home) { markHomeDay(); renderHome(); return; }
   if (list) renderList(); else renderFeed(0);
 }
 function refreshViews(fromSync) {
@@ -3178,6 +3251,9 @@ document.addEventListener('click', e => {
   const id = a.dataset.id ? +a.dataset.id : null;
   switch (act) {
     case 'view-home': feedMode = 'home'; renderFeedArea(); break;
+    case 'home-cat-all': homeCat(-1); break;
+    case 'lv-how': { closeLvPop(); const ch = $('#catbar .lvc'); if (ch) ch.focus({ preventScroll: true }); openStudyGuide(); break; }
+    case 'cat-tip-close': state.settings.catTip = 1; save(); $('#cat-tip').hidden = true; break;
     case 'home-new-start': resumeFromHome(true); break;
     case 'home-resume': resumeFromHome(false); break;
     case 'auto-review-start': startAutoReview(); break;
@@ -3291,8 +3367,8 @@ document.addEventListener('click', e => {
     case 'close-review': { const wasAuto = rv && rv.auto; $('#review').hidden = true; rv = null; if (tab === 'fav') renderFav(); else if (wasAuto && tab === 'feed' && feedMode === 'home') renderHome(); break; }
     case 'rv-begin': if (rv && rv.auto) { rv.stage = 'cards'; renderReview(); } break;
     case 'rv-show': rv.shown = true; renderReview(); break;
-    case 'rv-again': { const rid = rv.list[rv.i].i; if (rv.auto) { logQ(rid, 0, 'r'); rv.outcomes.set(rid, 0); } else if (rv.mem.has(rid)) { setFav(rid, 1); rv.mem.delete(rid); } rvGo(1); break; }
-    case 'rv-mem': { const rid = rv.list[rv.i].i; if (rv.auto) { logQ(rid, 2, 'r'); rv.outcomes.set(rid, 2); } else if (!rv.mem.has(rid)) { setFav(rid, 2); rv.mem.add(rid); } rvGo(1); break; }
+    case 'rv-again': { const rid = rv.list[rv.i].i; if (rv.auto) { logQ(rid, 0, 'r'); rv.outcomes.set(rid, 0); rvFavBack(rid); } else if (rv.mem.has(rid)) { setFav(rid, 1); rv.mem.delete(rid); } rvGo(1); break; }
+    case 'rv-mem': { const rid = rv.list[rv.i].i; if (rv.auto) { rvFavMem(rid); logQ(rid, 2, 'r'); rv.outcomes.set(rid, 2); } else if (!rv.mem.has(rid)) { setFav(rid, 2); rv.mem.add(rid); } rvGo(1); break; }
     case 'rv-next': rvGo(1); break;
     case 'rv-prev': rvGo(-1); break;
     case 'rv-mode-w': rv.mode = 'w'; rv.shown = false; renderReview(); break;
@@ -3317,7 +3393,7 @@ document.addEventListener('click', e => {
     case 'lv-set': setLevel(+a.dataset.l); break;
     default:
       if (/^cat-\d$/.test(act)) tapCat(+act.slice(4));
-      else if (/^home-cat-\d$/.test(act)) tapCat(+act.slice(9));
+      else if (/^home-cat-\d$/.test(act)) homeCat(+act.slice(9));
       else if (act.startsWith('font-')) { state.settings.font = +act.slice(5); applyLook(); save(); renderSet(); }
       else if (act.startsWith('theme-')) { state.settings.theme = act.slice(6); applyLook(); save(); renderSet(); }
       else if (act.startsWith('tint-')) { state.settings.tint = act.slice(5); applyLook(); save(); renderSet(); }
@@ -3344,8 +3420,17 @@ $('#memo-text').addEventListener('input', () => { clearTimeout(memoTimer); memoT
 $('#mq').addEventListener('input', () => { clearTimeout(mqTimer); mqTimer = setTimeout(renderMemos, 120); });
 $('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(renderHist, 120); });
 $('#home-q').addEventListener('input', () => { clearTimeout(homeQTimer); homeQTimer = setTimeout(renderHomeSearch, 100); });
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) moreHomeResults(); }, { rootMargin: '0px 0px 400px 0px' }).observe($('#home-search-more'));
+else $('#feed-home').addEventListener('scroll', () => { const m = $('#home-search-more'); if (m.getBoundingClientRect().top < innerHeight + 400) moreHomeResults(); }, { passive: true });
+// 오늘 화면은 그날 처음 열 때만: 앱을 다시 띄웠을 때 날이 바뀌었으면 (단어 탭에서 다른 창이 안 열려 있을 때) 오늘 화면으로
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || homeDayShown() || tab !== 'feed' || feedMode === 'home' || !CARDS.length) return;
+  if (!['#modal', '#review', '#memo', '#game', '#stats', '#study-guide'].every(q => { const el = $(q); return !el || el.hidden; }) || $('.lvpop')) return;
+  feedMode = 'home'; renderFeedArea();
+});
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#study-guide').hidden) return closeStudyGuide();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'home-stats') { e.preventDefault(); openStats(); return; }
   if (/INPUT|TEXTAREA/.test(e.target.tagName)) {
     if (e.key === 'Escape' && !$('#memo').hidden) closeMemo();
     else if (e.key === 'Escape' && e.target.id === 'home-q' && e.target.value) { e.target.value = ''; renderHomeSearch(); }

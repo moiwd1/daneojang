@@ -831,6 +831,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .home-result .hn{flex:1;min-width:0;font-size:.8rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .home-result .hc{flex:none;color:var(--ink3);font-size:.7rem}
 .home-empty{padding:12px;color:var(--ink3);font-size:.82rem}
+.daily-note{display:flex;align-items:center;gap:11px;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--paper2)}
+.daily-note-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:12px;background:var(--paper);color:var(--ink2)}
+.daily-note-icon svg{width:18px;height:18px}
+.daily-note-copy{min-width:0}
+.daily-note-label{margin:0 0 2px;color:var(--ink3);font-size:.68rem;font-weight:700;letter-spacing:.02em}
+.daily-note-text{margin:0;color:var(--ink2);font-size:.83rem;line-height:1.55;word-break:keep-all}
 .home-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
 .home-section-head h3{margin:0;font-size:1rem;letter-spacing:-.02em}
 .home-section-head>span{font-size:.72rem;color:var(--ink3)}
@@ -894,6 +900,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .rv-auto-meta{display:flex;justify-content:space-between;gap:10px;margin:-5px 0 10px;color:var(--ink3);font-size:.73rem}
 @media (max-width:600px){
   .home-body{padding:6px 16px 24px}
+  .daily-note{gap:9px;padding:11px 12px}
+  .daily-note-text{font-size:.8rem}
   .home-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px}
   .home-count{display:none}
   .home-shortcuts{grid-template-columns:1fr}
@@ -929,6 +937,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
           <span>단어·뜻</span>
         </label>
         <div id="home-search-results" class="home-search-results" hidden aria-live="polite"></div>
+        <aside id="daily-note" class="daily-note" aria-label="오늘의 한마디" aria-live="polite">
+          <span class="daily-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span>
+          <div class="daily-note-copy"><div class="daily-note-label" id="daily-note-label">오늘의 한마디</div><p class="daily-note-text" id="daily-note-text"></p></div>
+        </aside>
         <div id="home-stats" class="home-stats"></div>
         <div class="home-section-head"><h3>오늘의 학습</h3><span>복습 시점이 된 단어</span></div>
         <section class="home-hero" aria-label="오늘 복습">
@@ -1126,7 +1138,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.26.0';
+const APP_VERSION = '1.27.0';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1366,6 +1378,91 @@ function recentFeedCard() {
   for (const [id, it] of Object.entries(state.items)) if (+it.s > ts && BY_ID.has(+id)) { ts = +it.s; best = BY_ID.get(+id); }
   return best;
 }
+const DAILY_NOTES = {
+  morning: { label: '아침의 한마디', lines: [
+    '오늘의 속도는 조금 느려도 괜찮습니다. 시작하신 마음을 응원합니다.',
+    '아침의 작은 배움 하나가 오늘을 든든하게 채워 주길 바랍니다.',
+    '오늘은 새로운 가능성이 열리는 날입니다. 편안하게 시작해 보세요.',
+    '바쁜 아침에도 잠깐 나를 돌보는 시간을 잊지 않으셨으면 합니다.',
+    '아직 채워지지 않은 오늘에 좋은 순간이 하나씩 찾아오길 바랍니다.',
+    '계획을 모두 지키지 못해도 괜찮습니다. 한 걸음이면 충분합니다.',
+    '새로운 단어를 만나는 아침처럼, 오늘도 새로운 가능성이 기다립니다.',
+    '마음이 무거운 아침이라면 서두르지 말고 천천히 시작해 보세요.',
+    '하루의 첫 장을 넘기듯, 오늘도 가볍게 시작해 보셔도 좋습니다.',
+    '해야 할 일이 많더라도 당신의 속도로 차근차근 가시면 됩니다.',
+    '오늘 아침, 자신에게도 다정한 인사를 건네 주세요.',
+    '아직 이른 시간입니다. 오늘을 만들어 갈 여유가 충분히 남아 있습니다.',
+    '특별한 시작이 아니어도 괜찮습니다. 지금의 한 걸음이 좋은 출발입니다.',
+    '오늘 만나는 낱말 하나가 새로운 생각의 문을 열어 주길 바랍니다.',
+    '잘해야 한다는 마음보다, 다시 시작해 보는 마음을 먼저 아껴 주세요.',
+    '오늘 하루에도 당신을 웃게 할 작은 장면이 찾아오길 바랍니다.'
+  ]},
+  afternoon: { label: '오후의 한마디', lines: [
+    '하루의 한가운데에서 잠시 쉬어 가셔도 괜찮습니다.',
+    '점심 뒤의 짧은 틈도 나를 위한 좋은 시간이 될 수 있습니다.',
+    '지금까지 해오신 것만으로도 오늘을 잘 지나오고 계십니다.',
+    '단어 하나를 살펴보며 마음에도 작은 쉼을 놓아 보세요.',
+    '집중이 흐려질 때는 쉬어 가는 것도 다음 걸음을 위한 준비입니다.',
+    '오늘의 작은 습관이 내일의 자신을 다정하게 도와줄 거예요.',
+    '모든 일을 한 번에 해내지 않아도 괜찮습니다. 지금 할 수 있는 만큼이면 충분합니다.',
+    '오후의 남은 시간에도 좋은 순간이 기다리고 있기를 바랍니다.',
+    '잠깐의 배움이 하루에 잔잔한 리듬을 더해 줄 수 있습니다.',
+    '누군가를 격려하듯 자신에게도 따뜻한 말을 건네 주세요.',
+    '숨을 고르는 짧은 순간이 마음을 다시 편안하게 해 줄 수 있습니다.',
+    '조금 지쳤다면 잠시 쉬어 가셔도 괜찮습니다. 다시 이어갈 힘은 천천히 찾아옵니다.',
+    '지금 이 순간만큼은 해야 할 일보다 자신의 마음을 먼저 살펴 주세요.',
+    '오후의 햇살처럼, 오늘에도 작은 온기가 머물기를 바랍니다.',
+    '오늘의 걸음이 느리게 느껴져도 계속 나아가고 계십니다.',
+    '잠깐 단어에 머무르는 시간도 분명 의미 있는 배움입니다.'
+  ]},
+  evening: { label: '저녁의 한마디', lines: [
+    '오늘 하루를 여기까지 이끌어 오시느라 수고 많으셨습니다.',
+    '남은 일을 다 마치지 못해도 괜찮습니다. 오늘의 노력은 사라지지 않습니다.',
+    '하루가 저물 무렵, 잠시 멈춰 자신을 다정하게 돌아봐 주세요.',
+    '오늘 만난 단어 하나가 내일의 기억으로 천천히 이어지길 바랍니다.',
+    '해낸 일을 작게 여겨도 그 한 걸음은 분명히 쌓이고 있습니다.',
+    '오늘의 배움은 작아 보여도 꾸준함 속에서 힘을 발휘할 거예요.',
+    '저녁에는 오늘의 자신에게 “수고하셨습니다”라고 말해 주세요.',
+    '조금 부족했던 하루도 괜찮습니다. 내일 다시 시작할 수 있습니다.',
+    '분주했던 마음을 잠시 내려놓고 지금의 한 단어를 만나 보세요.',
+    '오늘을 마무리하는 속도도 당신에게 맞춰 주세요.',
+    '하루의 끝이 가까워질수록 자신에게 더 다정해지셔도 좋습니다.',
+    '오늘 쌓인 작은 수고가 내일의 자신을 든든하게 받쳐 줄 거예요.',
+    '오늘 해낸 작은 일들도 소중한 성취입니다. 스스로 인정해 주세요.',
+    '끝까지 완벽하지 않아도 괜찮습니다. 오늘의 당신은 충분히 애쓰셨습니다.',
+    '저녁의 고요함 속에서 오늘의 좋은 순간 하나를 떠올려 보세요.',
+    '하루 동안 마음에 담아 둔 걱정은 잠시 내려놓으셔도 괜찮습니다.'
+  ]},
+  night: { label: '밤의 한마디', lines: [
+    '오늘 하루도 잘 지나오셨습니다. 이제는 마음을 쉬게 해 주세요.',
+    '잠들기 전의 작은 배움이 마음에 잔잔히 남기를 바랍니다.',
+    '오늘 충분히 애쓰셨습니다. 남은 걱정은 잠시 내려놓으셔도 괜찮습니다.',
+    '완벽한 하루가 아니어도 괜찮습니다. 하루를 지나온 것만으로도 귀합니다.',
+    '오늘의 마지막 시간은 편안하고 다정하게 채워지길 바랍니다.',
+    '내일의 일은 잠시 내려두고, 지금은 편안한 밤을 맞이해 주세요.',
+    '하루의 끝에 자신에게 따뜻한 인사를 건네 주세요.',
+    '오늘 배운 단어처럼 작은 순간도 마음에 오래 남을 수 있습니다.',
+    '고요한 밤이 마음을 다독여 주기를 바랍니다.',
+    '오늘 여기까지 오신 것만으로 충분합니다. 편안한 밤 보내세요.',
+    '잠시 눈을 감고, 오늘 잘 해낸 한 가지를 떠올려 보세요.',
+    '오늘을 잘 마무리하지 못했어도 괜찮습니다. 지금부터 편안히 쉬세요.',
+    '밤의 고요함이 복잡했던 마음에 작은 여백을 만들어 주길 바랍니다.',
+    '내일은 아직 오지 않았습니다. 오늘의 걱정은 잠시 쉬게 해 주세요.',
+    '하루하루 쌓아 온 작은 배움이 어느새 당신의 힘이 됩니다.',
+    '지금까지 잘 해오셨습니다. 따뜻하고 편안한 밤 보내시길 바랍니다.'
+  ]}
+};
+function renderDailyNote() {
+  const label = $('#daily-note-label'), text = $('#daily-note-text');
+  if (!label || !text) return;
+  const d = new Date(), hour = d.getHours();
+  const key = hour >= 5 && hour < 11 ? 'morning' : hour >= 11 && hour < 17 ? 'afternoon' : hour >= 17 && hour < 21 ? 'evening' : 'night';
+  const set = DAILY_NOTES[key];
+  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY);
+  const line = set.lines[((day % set.lines.length) + set.lines.length) % set.lines.length];
+  if (label.textContent !== set.label) label.textContent = set.label;
+  if (text.textContent !== line) text.textContent = line;
+}
 function placeResumeHistory(currentId, forceAppend = false) {
   const f = state.feed;
   const raw = Array.isArray(f.hist) ? f.hist : [];
@@ -1391,6 +1488,7 @@ function placeResumeHistory(currentId, forceAppend = false) {
   f.hp = Math.max(0, Math.min(f.hist.length - 1, missing.length + currentIndex - cut));
 }
 function renderHome() {
+  renderDailyNote();
   const stats = $('#home-stats');
   if (stats) stats.innerHTML = stHeroHTML(seenStats(0), activeDays(), 'all');
   const allDue = autoReviewCandidates(), due = Math.min(allDue.length, 20);
@@ -3344,6 +3442,7 @@ $('#memo-text').addEventListener('input', () => { clearTimeout(memoTimer); memoT
 $('#mq').addEventListener('input', () => { clearTimeout(mqTimer); mqTimer = setTimeout(renderMemos, 120); });
 $('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(renderHist, 120); });
 $('#home-q').addEventListener('input', () => { clearTimeout(homeQTimer); homeQTimer = setTimeout(renderHomeSearch, 100); });
+setInterval(() => { if (tab === 'feed' && feedMode === 'home') renderDailyNote(); }, 60 * 1000);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#study-guide').hidden) return closeStudyGuide();
   if (/INPUT|TEXTAREA/.test(e.target.tagName)) {

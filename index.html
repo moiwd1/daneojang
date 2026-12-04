@@ -827,6 +827,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .home-search>span:last-child{font-size:.72rem;color:var(--ink3);white-space:nowrap}
 .home-search input#home-q,.home-search input#home-q:focus,.home-search input#home-q:focus-visible{appearance:none;-webkit-appearance:none;border:0!important;border-radius:0;background:transparent;outline:none!important;outline-offset:0;box-shadow:none!important}
 .home-search:focus-within{border-color:var(--line);box-shadow:none}
+.home-search{padding-top:7px;padding-bottom:7px}
+.home-search svg{width:18px;height:18px}
+.home-search input#home-q{line-height:1.35}
+.home-search input#home-q::placeholder{font-size:15px}
 .home-search-results{margin:-10px 0 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
 .home-search-results[hidden]{display:none}
 .home-search-head{display:flex;justify-content:space-between;padding:8px 12px;color:var(--ink3);font-size:.75rem;border-bottom:1px solid var(--line)}
@@ -856,6 +860,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .home-shortcut strong{display:block;margin-top:2px;font-size:.88rem;line-height:1.35}
 .home-shortcut p{margin:3px 0 0;color:var(--ink3);font-size:.7rem}
 .home-shortcut .btn{flex:none}
+.home-shortcut[hidden]{display:none}
+.home-game-prog{margin-left:7px;font-size:.72rem;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums}
 .home-category-section{margin:2px 0 0}
 .home-help{padding:4px 0;background:none;border:0;color:var(--ink3);font-size:.74rem;text-decoration:underline;text-underline-offset:3px}
 .home-cats{display:flex;flex-wrap:wrap;gap:7px}
@@ -957,6 +963,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         </section>
         <div class="home-shortcuts">
           <section class="home-shortcut"><div><span class="home-eyebrow">이어서 보기</span><strong id="home-resume-word">아직 이어 볼 단어가 없어요</strong><p>최근 보던 단어로 돌아가요.</p></div><button class="btn ghost sm" data-act="home-resume">이어 보기</button></section>
+          <section class="home-shortcut" id="home-game" hidden><div><span class="home-eyebrow">게임 이어서 하기</span><strong><span id="home-game-name">초성 퀴즈</span><span class="home-game-prog" id="home-game-prog"></span></strong><p id="home-game-copy">멈춘 문제부터 이어서 풀어요.</p></div><button class="btn ghost sm" data-act="home-game-resume">이어 하기</button></section>
         </div>
         <section class="home-category-section" aria-label="분류로 단어 찾기">
           <div class="home-section-head"><h3>분류별로 둘러보기</h3><button class="home-help" data-act="guide-open">분류·난이도 기준</button></div>
@@ -1025,6 +1032,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input id="q" type="search" placeholder="모든 단어에서 찾기 (단어·한자·풀이)" autocomplete="off" enterkeyhint="search"></label>
         <div id="hist-list"></div>
+        <div id="hist-more" aria-hidden="true"></div>
       </div>
       <div class="scrollbtns" aria-hidden="true"><button class="sbtn" data-act="scroll-top" aria-label="맨 위로" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button class="sbtn" data-act="scroll-bottom" aria-label="맨 아래로" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
     </section>
@@ -1137,7 +1145,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.27.0';
+const APP_VERSION = '1.28.0';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1444,6 +1452,15 @@ function renderHome() {
   const recent = recentFeedCard(), resumeWord = $('#home-resume-word'), resumeButton = $('[data-act="home-resume"]');
   if (resumeWord) resumeWord.textContent = recent ? recent.w : '아직 이어 볼 단어가 없어요';
   if (resumeButton) resumeButton.disabled = !recent;
+  const gs = gameSave(), gcard = $('#home-game');
+  if (gcard) {
+    gcard.hidden = !gs;
+    if (gs) {
+      $('#home-game-name').textContent = GAMES[gs.game].name;
+      $('#home-game-prog').textContent = gs.game === 'pair' ? `찾은 짝 ${gs.found} / ${gs.words.length}` : `${Math.min(gs.i + 1, gs.words.length)} / ${gs.words.length}`;
+      $('#home-game-copy').textContent = gs.game === 'pair' ? '찾은 짝은 그대로 두고 이어서 맞춰요.' : '멈춘 문제부터 이어서 풀어요.';
+    }
+  }
   const cats = state.settings.cats, all = cats.every(Boolean), homeCats = $('#home-cats');
   if (homeCats) homeCats.innerHTML = `<button class="home-cat${all ? ' on' : ''}" data-act="home-cat-all" aria-pressed="${all}">전체</button>` +
     CATS.map((name, i) => `<button class="home-cat${!all && cats[i] ? ' on' : ''}" data-act="home-cat-${i}" aria-pressed="${!all && !!cats[i]}">${name}</button>`).join('');
@@ -1464,12 +1481,16 @@ function homeSearchScore(c, query) {
 let homeHits = [], homeShown = 0;
 const HOME_BATCH = 40;  // 한 번에 붙이는 줄 수 — 내려가면 다음 묶음
 const homeResultHTML = c => `<button class="home-result" data-act="open" data-id="${c.i}"><span class="hw">${esc(c.w)}</span><span class="hn">${esc(c.n || plain(c.s[0] && c.s[0].d))}</span><span class="hc">${CATS[c.c]}${LEVELED[c.c] && c.lv ? ` · ${c.lv}단계` : ''}</span></button>`;
+// 찾기 규칙 하나 (오늘 화면 검색·기록 탭 '모든 단어에서 찾기'가 같이 씀) — 같은 말이면 같은 단어가 같은 순서로
+function searchCards(query) {
+  return CARDS.map(c => ({ c, rank: homeSearchScore(c, query) })).filter(x => x.rank >= 0)
+    .sort((a, b) => a.rank - b.rank || a.c.w.localeCompare(b.c.w, 'ko')).map(x => x.c);
+}
 function renderHomeSearch() {
   const q = $('#home-q').value.trim(), out = $('#home-search-results');
   homeShown = 0;
   if (!q) { out.hidden = true; out.innerHTML = ''; homeHits = []; return; }
-  homeHits = CARDS.map(c => ({ c, rank: homeSearchScore(c, q) })).filter(x => x.rank >= 0)
-    .sort((a, b) => a.rank - b.rank || a.c.w.localeCompare(b.c.w, 'ko')).map(x => x.c);
+  homeHits = searchCards(q);
   let h = `<div class="home-search-head"><span>${homeHits.length.toLocaleString()}개 찾음</span><span>단어 · 한자 · 뜻 · 예문</span></div>`;
   if (!homeHits.length) h += `<div class="home-empty">일치하는 단어가 없어요. 다른 단어나 뜻으로 검색해 보세요.</div>`;
   out.innerHTML = h; out.hidden = false;
@@ -2025,7 +2046,9 @@ function openGameTab() {
 }
 function closeGame() {
   const a = document.activeElement; if (a && a.blur && a.id === 'g-in') a.blur();
+  keepGame();
   endIntro(); $('#game').hidden = true; gm = null;
+  if (tab === 'feed' && feedMode === 'home') renderHome();
   if (tab === 'fav') renderFav();
   if (tab === 'game') renderGameTab();
 }
@@ -2143,7 +2166,42 @@ function endIntro() {
   if (g.anim) g.anim.cancel();
   g.el.remove();
 }
+/* ---- 하다 만 게임 저장·이어서 하기 ----
+   한 문제라도 풀었거나(짝 맞추기는 한 번이라도 뒤집었거나) 하면 state.gsave에 지금 판을 적어 둠.
+   게임을 닫거나 앱을 나가도 남고, 다 풀어서 결과가 나오거나 새 판을 시작하면 지움. */
+function gameSnap() {
+  if (gm.game === 'pair' ? !gm.moves : !gm.res.length) return null;  // 아직 아무것도 안 풀었으면 적지 않음
+  const s = { v: 1, t: now(), game: gm.game, scope: gm.scope, n: gm.n, words: gm.words.map(c => c.i), i: gm.i, res: gm.res, cur: gm.cur };
+  if (gm.game === 'pair') { s.cards = gm.cards.map(pc => ({ k: pc.k, t: pc.t, done: !!pc.done })); s.found = gm.found; s.moves = gm.moves; }
+  return s;
+}
+function keepGame() {
+  if (!gm) return;
+  if (gm.game === 'pair' ? gm.found >= gm.words.length : gm.i >= gm.words.length) { dropGame(); return; }  // 다 끝난 판
+  const s = gameSnap(); if (s) { state.gsave = s; save(); }
+}
+function dropGame() { if (state.gsave) { delete state.gsave; save(); } }
+function gameSave() { // 이어서 할 수 있는 판이면 그대로, 아니면 null
+  const s = state.gsave;
+  if (!s || s.v !== 1 || !GAMES[s.game] || !Array.isArray(s.words) || !s.words.length || !s.words.every(id => BY_ID.has(id))) return null;
+  if (s.game === 'pair' ? !(Array.isArray(s.cards) && s.cards.length === s.words.length * 2 && s.found < s.words.length) : !(s.i < s.words.length)) return null;
+  return s;
+}
+async function resumeGame() {
+  const s = gameSave();
+  if (!s) { dropGame(); renderHome(); toast('이어서 할 게임을 찾지 못했어요.'); return; }
+  if (!GQ) { try { await loadGame(); } catch (e) { if (s.game === 'blank') { toast('게임을 불러오지 못했어요. 인터넷을 확인해 주세요.'); return; } } }
+  const words = s.words.map(id => BY_ID.get(id));
+  let pool = gamePool(s.game, s.scope); if (!pool.length) pool = words;
+  gm = { game: s.game, scope: s.scope, n: s.n, pool, poolSet: new Set(pool.map(c => c.i)), words, i: s.i, res: s.res || [], cur: s.cur || null, asked: false, ready: null };
+  if (s.game === 'pair') { gm.cards = s.cards.map(pc => ({ k: pc.k, t: pc.t, up: !!pc.done, done: !!pc.done })); gm.open = []; gm.found = s.found; gm.moves = s.moves; gm.lock = false; }
+  gLast = new Set(words.map(c => c.i));
+  $('#game').hidden = false;
+  $('#game-body').innerHTML = '';
+  renderGame();
+}
 function startGame(game, scope, n) {
+  dropGame();
   const G = GAMES[game];
   const pool = gamePool(game, scope);
   if (pool.length < G.min) { renderGameTab(); return; }
@@ -2166,6 +2224,7 @@ function startGame(game, scope, n) {
 }
 function renderGame() {
   if (!gm) return closeGame();
+  keepGame();
   if (gm.game === 'pair') return gm.found >= gm.words.length ? renderGameResult() : renderPair();
   if (gm.i >= gm.words.length) return renderGameResult();
   if (gm.game === 'cho') renderCho(); else renderBlank();
@@ -2233,6 +2292,7 @@ function updateCho() {
   $('#g-tools').style.visibility = q.done ? 'hidden' : '';
   $('#g-tools [data-act="g-hint"]').disabled = q.open.length >= Math.max(0, total - 1);
   $('#g-tools [data-act="g-usage"]').disabled = !q.use || q.hu; // 쓰임이 없는 낱말이거나 이미 봤으면
+  keepGame();
 }
 function choSubmit() {
   if (!gm || gm.game !== 'cho' || !gm.cur) return;
@@ -2394,6 +2454,7 @@ function renderBlank() {
   const body = $('#game-body');
   body.innerHTML = h;
   if (!done) body.scrollTop = 0;
+  keepGame();
 }
 function blankPick(k) {
   if (!gm || gm.game !== 'blank' || !gm.cur || gm.cur.pick != null) return;
@@ -2438,12 +2499,13 @@ function pairFlip(k) {
   $('#p-moves').textContent = `뒤집은 횟수 ${gm.moves}`;
   if (gm.cards[a].k === gm.cards[b].k) {
     gm.cards[a].done = gm.cards[b].done = true; gm.found++;
+    keepGame();
     setTimeout(() => { if (gm === g) { setPc(a); setPc(b); } }, 300);
     $('#p-found').textContent = `찾은 짝 ${gm.found} / ${gm.words.length}`;
     $('#g-prog i').style.width = Math.round(gm.found / gm.words.length * 1000) / 10 + '%';
     if (gm.found >= gm.words.length) { gm.lock = true; setTimeout(() => { if (gm === g) { g.lock = false; renderGameResult(); } }, 950); }
   } else {
-    gm.lock = true;
+    gm.lock = true; keepGame();
     setTimeout(() => { if (gm !== g) return; g.cards[a].up = g.cards[b].up = false; setPc(a); setPc(b); g.lock = false; }, 900);
   }
 }
@@ -2452,6 +2514,7 @@ function pairFlip(k) {
 function readyWords() { return gm.words.filter(c => (state.gs[c.i] || 0) >= 3 && item(c.i) && item(c.i).f === 1); }
 function renderGameResult() {
   const a = document.activeElement; if (a && a.id === 'g-in') a.blur();
+  dropGame();  // 다 풀었으면 이어서 할 게 없음
   gameHead(playTitle(), true, 1);
   let h = '<div class="gres">';
   if (gm.game === 'pair') h += `<div class="gscore"><div class="gbig">다 찾았어!</div><span>${gm.moves}번 뒤집어서 ${gm.words.length}쌍을 다 맞췄어.</span></div>`;
@@ -2506,26 +2569,28 @@ function dateLabel(ts) {
   return `${d.getFullYear() !== t.getFullYear() ? d.getFullYear() + '년 ' : ''}${d.getMonth() + 1}월 ${d.getDate()}일 (${wd})`;
 }
 function normalize(s) { return String(s || '').replace(/\s/g, '').toLowerCase(); }
+// 기록 탭 찾기도 120개에서 멈추지 않고 내려가면 계속 (모양은 그대로)
+let histHits = [], histShown = 0;
+function moreHistResults() {
+  const out = $('#hist-list');
+  if (histShown >= histHits.length || !$('#q').value.trim()) return;
+  const next = histHits.slice(histShown, histShown + HOME_BATCH);
+  out.insertAdjacentHTML('beforeend', next.map(c => listRow(c, tagFor(c))).join(''));
+  histShown += next.length;
+  requestAnimationFrame(() => { const m = $('#hist-more'); if (m && histShown < histHits.length && m.getBoundingClientRect().top < innerHeight + 400) moreHistResults(); });
+}
 function renderHist() {
   const q = normalize($('#q').value);
   const out = $('#hist-list');
   if (q) {
-    const res = [];
-    for (const c of CARDS) {
-      const w = normalize(c.w);
-      let score = -1;
-      if (w === q) score = 0; else if (w.startsWith(q)) score = 1; else if (w.includes(q)) score = 2;
-      else if (c.h && c.h.includes(q)) score = 3;
-      else if (q.length >= 2 && normalize(c.n).includes(q)) score = 4;
-      else if (q.length >= 2 && c.s.some(s => normalize(plain(s.d)).includes(q))) score = 5;
-      if (score >= 0) res.push([score, c]);
-    }
-    res.sort((a, b) => a[0] - b[0] || a[1].w.localeCompare(b[1].w, 'ko'));
-    out.innerHTML = res.length
-      ? `<div class="statline">${res.length}개 찾음</div>` + res.slice(0, 120).map(([, c]) => listRow(c, tagFor(c))).join('')
+    histHits = searchCards($('#q').value); histShown = 0;
+    out.innerHTML = histHits.length
+      ? `<div class="statline">${histHits.length}개 찾음</div>`
       : `<div class="empty"><p>‘${esc($('#q').value)}’ 단어가 없어.</p></div>`;
+    moreHistResults();
     return;
   }
+  histHits = []; histShown = 0;
   const seen = [];
   for (const [id, it] of Object.entries(state.items)) if (it.s && BY_ID.has(+id)) seen.push([it.s, BY_ID.get(+id)]);
   seen.sort((a, b) => b[0] - a[0]);
@@ -3256,6 +3321,7 @@ document.addEventListener('click', e => {
     case 'cat-tip-close': state.settings.catTip = 1; save(); $('#cat-tip').hidden = true; break;
     case 'home-new-start': resumeFromHome(true); break;
     case 'home-resume': resumeFromHome(false); break;
+    case 'home-game-resume': resumeGame(); break;
     case 'auto-review-start': startAutoReview(); break;
     case 'guide-open': openStudyGuide(); break;
     case 'guide-close': closeStudyGuide(); break;
@@ -3420,8 +3486,14 @@ $('#memo-text').addEventListener('input', () => { clearTimeout(memoTimer); memoT
 $('#mq').addEventListener('input', () => { clearTimeout(mqTimer); mqTimer = setTimeout(renderMemos, 120); });
 $('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(renderHist, 120); });
 $('#home-q').addEventListener('input', () => { clearTimeout(homeQTimer); homeQTimer = setTimeout(renderHomeSearch, 100); });
-if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) moreHomeResults(); }, { rootMargin: '0px 0px 400px 0px' }).observe($('#home-search-more'));
-else $('#feed-home').addEventListener('scroll', () => { const m = $('#home-search-more'); if (m.getBoundingClientRect().top < innerHeight + 400) moreHomeResults(); }, { passive: true });
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) moreHomeResults(); }, { rootMargin: '0px 0px 400px 0px' }).observe($('#home-search-more'));
+  new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) moreHistResults(); }, { rootMargin: '0px 0px 400px 0px' }).observe($('#hist-more'));
+}
+else {
+  $('#feed-home').addEventListener('scroll', () => { const m = $('#home-search-more'); if (m.getBoundingClientRect().top < innerHeight + 400) moreHomeResults(); }, { passive: true });
+  $('#hist-body').addEventListener('scroll', () => { const m = $('#hist-more'); if (m.getBoundingClientRect().top < innerHeight + 400) moreHistResults(); }, { passive: true });
+}
 // 오늘 화면은 그날 처음 열 때만: 앱을 다시 띄웠을 때 날이 바뀌었으면 (단어 탭에서 다른 창이 안 열려 있을 때) 오늘 화면으로
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || homeDayShown() || tab !== 'feed' || feedMode === 'home' || !CARDS.length) return;

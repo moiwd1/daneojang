@@ -862,10 +862,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .home-count strong{display:block;font-size:2.1rem;line-height:1;letter-spacing:-.06em}
 .home-count span{display:block;margin-top:7px;color:var(--ink3);font-size:.68rem;white-space:nowrap}
 .home-stats{margin:0 0 16px}
-.home-note{display:flex;align-items:baseline;gap:.75rem;margin:0 0 12px;padding:12px 16px;border:1px solid var(--line);border-radius:15px;background:var(--paper2);background:color-mix(in srgb,var(--paper2) 65%,var(--paper))}
-.home-note-mark{align-self:flex-start;font:1.85rem/1 Georgia,serif;color:var(--ink2);transform:translateY(.12em)}
+.home-note{position:relative;overflow:hidden;margin:0 0 12px;padding:13px 39px 14px 17px;border:1px solid var(--line);border-radius:5px 13px 13px 5px;background:var(--paper);box-shadow:inset 3px 0 var(--paper2)}
+.home-note::after{content:"";position:absolute;right:15px;top:0;width:15px;height:29px;background:repeating-linear-gradient(90deg,#80553f 0 2px,#916650 2px 3px);clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%);pointer-events:none}
+.home-note-label{display:block;margin-bottom:5px;color:var(--ink2);font-size:.72rem;font-weight:600;letter-spacing:.035em}
 .home-note p{margin:0;color:var(--ink);font:inherit;font-size:.91rem;line-height:1.65;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
-.home-note .pencil-line{background:linear-gradient(178deg,transparent 61%,color-mix(in srgb,#bda16c 44%,var(--paper)) 64% 84%,transparent 89%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .home-shortcuts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:11px 0 22px}
 .home-shortcut{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--paper) 68%,transparent)}
 .home-shortcut strong{display:block;margin-top:2px;font-size:.88rem;line-height:1.35}
@@ -963,7 +963,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         <div id="home-search-results" class="home-search-results" hidden aria-live="polite"></div>
         <div id="home-search-more" aria-hidden="true"></div>
         <aside class="home-note" aria-label="오늘의 한마디" hidden>
-          <span class="home-note-mark" aria-hidden="true">“</span>
+          <span class="home-note-label" aria-hidden="true">오늘의 한마디</span>
           <p id="home-note-text"></p>
         </aside>
         <div id="home-stats" class="home-stats" data-act="stats-open" role="button" tabindex="0" aria-label="학습 통계 열기"></div>
@@ -1568,14 +1568,7 @@ function updateHomeNote() {
   const date = new Date();
   const note = homeNoteAt(date);
   const line = $('#home-note-text');
-  if (line.textContent !== note.text) {
-    const words = note.text.split(' ');
-    const count = Math.min(4, Math.ceil(words.length / 2));
-    const underline = document.createElement('span');
-    underline.className = 'pencil-line';
-    underline.textContent = words.splice(-count).join(' ');
-    line.replaceChildren(words.length ? words.join(' ') + ' ' : '', underline);
-  }
+  if (line.textContent !== note.text) line.textContent = note.text;
   line.parentElement.hidden = false;
   homeNoteTimer = setTimeout(updateHomeNote, note.next - date);
 }

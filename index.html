@@ -967,11 +967,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #hist-list .shelf-day{border-left:1px solid var(--line);padding-left:12px;margin-left:2px}
 
 #fav-body .toolbar .statline{margin:0}
-.shelf-sort{position:relative;display:inline-flex;align-items:center}
-.shelf-sort select{appearance:none;-webkit-appearance:none;background:transparent;color:var(--ink2);font:inherit;font-size:.84rem;border:none;border-radius:6px;padding:0 20px 0 8px;min-height:44px;cursor:pointer}
-.shelf-sort::after{content:'';position:absolute;right:5px;width:6px;height:6px;border:solid var(--ink2);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
-.shelf-sort option{background:var(--paper);color:var(--ink)}
-:is(#hist-body,#memo-body) > label.search{min-height:42px;box-sizing:border-box;padding:8px 12px;gap:8px;border-radius:12px}
+.shelf-hero:has(+ .review-toolbar){margin-bottom:2px}
+#fav-body .review-toolbar{justify-content:flex-start;gap:10px;margin:0 0 2px;padding-left:13px}
+.shelf-sort{position:relative;color:var(--ink2);font-size:.84rem}
+.shelf-sort summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 5px;cursor:pointer;list-style:none}
+.shelf-sort summary::-webkit-details-marker{display:none}
+.shelf-sort summary::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.shelf-sort :is(summary,button){-webkit-tap-highlight-color:transparent;outline:none}
+.shelf-sort :is(summary,button):focus-visible{text-decoration:underline;text-underline-offset:3px;outline:none}
+.shelf-options{position:absolute;z-index:3;right:0;top:100%;min-width:96px;padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.review-toolbar .shelf-options{left:0;right:auto}
+.shelf-options button{display:block;width:100%;min-height:44px;text-align:left;padding:0 12px}
+.shelf-options button[aria-pressed=true]{font-weight:700;color:var(--ink)}
+:is(#hist-body,#memo-body) > label.search{min-height:45px;box-sizing:border-box;padding:8px 12px;gap:8px;border-radius:12px}
 :is(#hist-body,#memo-body) > label.search input{line-height:24px;padding:0;margin:0}
 :is(#hist-body,#memo-body) > label.search svg{width:18px;height:18px}
 </style>
@@ -1198,7 +1206,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.32.0';
+const APP_VERSION = '1.32.1';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -2022,8 +2030,10 @@ function renderFav() {
   $$('[data-act^="fav-tab-"]').forEach(b => b.classList.toggle('on', b.dataset.act === 'fav-tab-' + favTab));
   let h = favTab === 1 && list.length
     ? `<section class="shelf-hero"><div><small>복습 중인 단어</small><strong>${list.length}개</strong></div><button class="btn" data-act="review-start">복습 시작</button></section>` : '';
-  h += `<div class="toolbar"><span class="statline">${favTab === 1 ? '복습 목록' : '외운 단어 ' + list.length + '개'}</span>
-    <span class="shelf-sort"><select id="fav-sort" aria-label="즐겨찾기 정렬"><option value="recent">최근순</option><option value="abc" ${state.settings.favSort === 'abc' ? 'selected' : ''}>가나다순</option></select></span></div>`;
+  const alphabetical = state.settings.favSort === 'abc';
+  h += `<div class="toolbar${favTab === 1 ? ' review-toolbar' : ''}"><span class="statline">${favTab === 1 ? '복습 목록' : '외운 단어 ' + list.length + '개'}</span>
+    <details class="shelf-sort"><summary aria-label="즐겨찾기 정렬, ${alphabetical ? '가나다순' : '최근순'}">${alphabetical ? '가나다순' : '최근순'}</summary>
+    <div class="shelf-options"><button data-act="fsort-recent" aria-pressed="${!alphabetical}">최근순</button><button data-act="fsort-abc" aria-pressed="${alphabetical}">가나다순</button></div></details></div>`;
   if (!list.length) {
     h += favTab === 1
       ? `<div class="empty"><div class="big">${IC_STAR}</div><p>아직 즐겨찾기한 단어가 없어.</p><p class="small">단어 카드에서 별을 누르면 여기 모여.</p></div>`
@@ -3502,7 +3512,21 @@ function newRound() {
 }
 
 /* ================= 누르기 처리 ================= */
+document.addEventListener('keydown', e => {
+  const sort = e.target.closest('.shelf-sort[open]');
+  if (sort && e.key === 'Escape') {
+    sort.open = false;
+    sort.querySelector('summary').focus();
+    e.stopImmediatePropagation();
+  }
+}, true);
+document.addEventListener('focusin', e => {
+  const sort = $('.shelf-sort[open]');
+  if (sort && !sort.contains(e.target)) sort.open = false;
+});
 document.addEventListener('click', e => {
+  const sort = $('.shelf-sort[open]');
+  if (sort && !sort.contains(e.target)) sort.open = false;
   if (e.target.id === 'study-guide') { closeStudyGuide(); return; }
   const lk = e.target.closest('.lk');
   if (lk) { openLookup(lk.dataset.l, lk.textContent); return; }
@@ -3582,8 +3606,13 @@ document.addEventListener('click', e => {
     case 'close-sheet': closeSheet(); break;
     case 'fav-tab-1': favTab = 1; renderFav(); break;
     case 'fav-tab-2': favTab = 2; renderFav(); break;
-    case 'fsort-recent': state.settings.favSort = 'recent'; save(); renderFav(); break;
-    case 'fsort-abc': state.settings.favSort = 'abc'; save(); renderFav(); break;
+    case 'fsort-recent':
+    case 'fsort-abc':
+      state.settings.favSort = act === 'fsort-abc' ? 'abc' : 'recent';
+      save();
+      renderFav();
+      if (e.detail === 0) $('.shelf-sort summary').focus({ preventScroll: true });
+      break;
     case 'review-start': startReview(); break;
     case 'review-again': startReview(); break;
     case 'game-open': openGame(); break;
@@ -3666,13 +3695,6 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
-  if (el.id === 'fav-sort') {
-    state.settings.favSort = el.value;
-    save();
-    renderFav();
-    $('#fav-sort').focus({ preventScroll: true });
-    return;
-  }
   const set = el.dataset && el.dataset.set;
   if (!set) return;
   if (set === 'cat') {

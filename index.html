@@ -211,6 +211,7 @@ ul.ex cite{display:block;font-style:normal;font-size:.75rem;color:var(--ink3)}
 .search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:0 0 12px}
 .search input{flex:1;border:0;outline:0;background:transparent;font-size:16px;min-width:0}
 .search svg{width:20px;height:20px;color:var(--ink3);flex:none}
+.search input:focus,.search input:focus-visible{outline:none}
 .dgroup{font-size:.78rem;font-weight:700;color:var(--ink3);margin:16px 4px 6px}
 .statline{font-size:.82rem;color:var(--ink2);margin:0 4px 10px}
 .tag{font-size:.68rem;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
@@ -827,10 +828,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .home-search>span:last-child{font-size:.72rem;color:var(--ink3);white-space:nowrap}
 .home-search input#home-q,.home-search input#home-q:focus,.home-search input#home-q:focus-visible{appearance:none;-webkit-appearance:none;border:0!important;border-radius:0;background:transparent;outline:none!important;outline-offset:0;box-shadow:none!important}
 .home-search:focus-within{border-color:var(--line);box-shadow:none}
-.home-search{padding-top:7px;padding-bottom:7px}
-.home-search svg{width:18px;height:18px}
-.home-search input#home-q{line-height:1.35}
-.home-search input#home-q::placeholder{font-size:15px}
+.home-search{padding-top:8px;padding-bottom:8px}
+.home-search svg{width:19px;height:19px}
+.home-search input#home-q{line-height:1.5}
+.home-search input#home-q::placeholder{font-size:15.5px}
+.home-search>.home-q-hint{font-size:.72rem;color:var(--ink3);white-space:nowrap}
+.home-search .home-q-clear{position:relative;width:24px;height:24px;flex:none;margin-right:-4px;border-radius:50%;background:var(--paper2);color:var(--ink3);display:flex;align-items:center;justify-content:center}
+.home-search .home-q-clear[hidden]{display:none}
+.home-search .home-q-clear::after{content:"";position:absolute;inset:-10px}
+.home-search .home-q-clear svg{width:14px;height:14px}
+.home-search input#home-q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 .home-search-results{margin:-10px 0 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
 .home-search-results[hidden]{display:none}
 .home-search-head{display:flex;justify-content:space-between;padding:8px 12px;color:var(--ink3);font-size:.75rem;border-bottom:1px solid var(--line)}
@@ -946,7 +953,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         <label class="search home-search" aria-label="단어와 뜻 검색">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
           <input id="home-q" type="search" placeholder="단어 또는 뜻을 검색해 보세요" autocomplete="off" enterkeyhint="search">
-          <span>단어·뜻</span>
+          <span class="home-q-hint">단어·뜻</span>
+          <button type="button" class="home-q-clear" data-act="home-q-clear" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
         </label>
         <div id="home-search-results" class="home-search-results" hidden aria-live="polite"></div>
         <div id="home-search-more" aria-hidden="true"></div>
@@ -1145,7 +1153,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.28.0';
+const APP_VERSION = '1.29.0';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1488,6 +1496,7 @@ function searchCards(query) {
 }
 function renderHomeSearch() {
   const q = $('#home-q').value.trim(), out = $('#home-search-results');
+  $('.home-q-clear').hidden = !$('#home-q').value;
   homeShown = 0;
   if (!q) { out.hidden = true; out.innerHTML = ''; homeHits = []; return; }
   homeHits = searchCards(q);
@@ -3163,6 +3172,13 @@ function tapCat(i) {
   }
   setCats(next);
 }
+// 단어 탭에서 아래 단어 아이콘을 또 누르면 오늘 → 카드 → 목록 → 오늘 (위 오늘·카드·목록 버튼과 같은 일)
+function cycleFeedView() {
+  if (feedMode === 'home') { feedMode = 'words'; state.settings.view = 'card'; }
+  else if (state.settings.view === 'card') state.settings.view = 'list';
+  else feedMode = 'home';
+  save(); renderFeedArea();
+}
 function renderFeedArea() {
   renderCatbar();
   const home = feedMode === 'home';
@@ -3309,7 +3325,7 @@ document.addEventListener('click', e => {
   const lk = e.target.closest('.lk');
   if (lk) { openLookup(lk.dataset.l, lk.textContent); return; }
   const tb = e.target.closest('#tabs button');
-  if (tb) { if (tb.dataset.tab === tab && (tab === 'fav' || tab === 'hist')) scrollList('top'); else showTab(tb.dataset.tab); return; } // 보던 즐겨찾기·기록 탭을 또 누르면 맨 위로
+  if (tb) { if (tb.dataset.tab === tab && tab === 'feed') cycleFeedView(); else if (tb.dataset.tab === tab && (tab === 'fav' || tab === 'hist')) scrollList('top'); else showTab(tb.dataset.tab); return; } // 보던 즐겨찾기·기록 탭을 또 누르면 맨 위로
   const a = e.target.closest('[data-act]');
   if (!a) return;
   const act = a.dataset.act;
@@ -3322,6 +3338,7 @@ document.addEventListener('click', e => {
     case 'home-new-start': resumeFromHome(true); break;
     case 'home-resume': resumeFromHome(false); break;
     case 'home-game-resume': resumeGame(); break;
+    case 'home-q-clear': { const inp = $('#home-q'); inp.value = ''; renderHomeSearch(); inp.focus({ preventScroll: true }); break; }
     case 'auto-review-start': startAutoReview(); break;
     case 'guide-open': openStudyGuide(); break;
     case 'guide-close': closeStudyGuide(); break;
@@ -3485,7 +3502,8 @@ let qTimer = null, mqTimer = null, homeQTimer = null;
 $('#memo-text').addEventListener('input', () => { clearTimeout(memoTimer); memoTimer = setTimeout(saveMemoNow, 500); });
 $('#mq').addEventListener('input', () => { clearTimeout(mqTimer); mqTimer = setTimeout(renderMemos, 120); });
 $('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(renderHist, 120); });
-$('#home-q').addEventListener('input', () => { clearTimeout(homeQTimer); homeQTimer = setTimeout(renderHomeSearch, 100); });
+$('#home-q').addEventListener('input', () => { $('.home-q-clear').hidden = !$('#home-q').value; clearTimeout(homeQTimer); homeQTimer = setTimeout(renderHomeSearch, 100); });
+['pointerdown', 'mousedown'].forEach(ev => $('.home-q-clear').addEventListener(ev, e => e.preventDefault())); // 눌러도 키보드가 안 내려가게 (칸에 그대로 머묾)
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) moreHomeResults(); }, { rootMargin: '0px 0px 400px 0px' }).observe($('#home-search-more'));
   new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) moreHistResults(); }, { rootMargin: '0px 0px 400px 0px' }).observe($('#hist-more'));

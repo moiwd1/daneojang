@@ -1,6 +1,6 @@
 /* 민지의 단어장 — 인터넷 없이도 열리게 저장해 두는 일꾼
    index.html은 늘 새 걸 먼저 받아 오고(고친 게 바로 보이게), 나머지는 저장해 둔 걸 써. */
-const CACHE = 'mj-vocab-1.28.0';
+const CACHE = 'mj-vocab-1.29.0';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './words.json?v=11', './game.json?v=10'];
 // 글씨체: 따로 저장 — 혹시 하나가 안 올라가 있어도 앱 업데이트는 막지 않음 (그땐 그 글씨만 폰 기본 글씨체로)
 // 게임 제목 명조는 모두, 고딕(Pretendard)은 아이폰·아이패드·맥이 아닐 때만 — 애플 기기는 폰에 든 애플 SD 산돌고딕 Neo를 쓰니까 받을 필요 없음

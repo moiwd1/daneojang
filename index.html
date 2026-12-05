@@ -862,16 +862,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .home-count strong{display:block;font-size:2.1rem;line-height:1;letter-spacing:-.06em}
 .home-count span{display:block;margin-top:7px;color:var(--ink3);font-size:.68rem;white-space:nowrap}
 .home-stats{margin:0 0 16px}
-.home-note{display:grid;grid-template-columns:47px minmax(0,1fr);gap:12px;align-items:center;border-radius:16px;background:var(--paper);border:1px solid var(--line);padding:13px;margin:0 0 12px}
-.home-note .little-window{position:relative;isolation:isolate;overflow:hidden;border-radius:30px 30px 3px 3px;height:61px;background:linear-gradient(150deg,var(--sky-a),var(--sky-b));box-shadow:inset 0 0 0 1px #392c2119}
-.home-note{--sky-a:#edd5b3;--sky-b:#fdf0c7;--sun:#fff6d8;--hill:#8d9470;--near:#687854}
-.home-note[data-period="2"]{--sky-a:#c8dedc;--sky-b:#f2eace;--hill:#98ae85;--near:#6b856f}
-.home-note[data-period="3"]{--sky-a:#dfb49d;--sky-b:#fae6b9;--hill:#ae937e;--near:#806a61}
-.home-note[data-period="4"]{--sky-a:#394354;--sky-b:#87879b;--hill:#6a6a78;--near:#474c57}
-.home-note .little-window i{position:absolute;top:12px;right:9px;width:12px;height:12px;border-radius:100%;background:var(--sun)}
-.home-note[data-period="4"] .little-window i{background:transparent;box-shadow:-3px 2px 0 1px #ffedc8}
-.home-note .little-window:before,.home-note .little-window b{content:"";position:absolute;left:-22%;bottom:-21px;width:125%;height:43px;background:var(--hill);border-radius:50%;transform:rotate(16deg)}
-.home-note .little-window b{left:18%;bottom:-26px;background:var(--near);transform:rotate(-24deg)}
+.home-note{position:relative;overflow:hidden;margin:0 0 12px;padding:13px 39px 14px 17px;border:1px solid var(--line);border-radius:5px 13px 13px 5px;background:var(--paper);box-shadow:inset 3px 0 var(--paper2)}
+.home-note::after{content:"";position:absolute;right:15px;top:0;width:15px;height:29px;background:repeating-linear-gradient(90deg,#80553f 0 2px,#916650 2px 3px);clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%);pointer-events:none}
 .home-note-label{display:block;margin-bottom:5px;color:var(--ink2);font-size:.72rem;font-weight:600;letter-spacing:.035em}
 .home-note p{margin:0;color:var(--ink);font:inherit;font-size:.91rem;line-height:1.65;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
 .home-shortcuts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:11px 0 22px}
@@ -971,9 +963,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         <div id="home-search-results" class="home-search-results" hidden aria-live="polite"></div>
         <div id="home-search-more" aria-hidden="true"></div>
         <aside class="home-note" aria-label="오늘의 한마디" hidden>
-          <div class="little-window" aria-hidden="true"><i></i><b></b></div>
-          <div><span class="home-note-label">오늘의 안부</span>
-          <p id="home-note-text"></p></div>
+          <span class="home-note-label" aria-hidden="true">오늘의 한마디</span>
+          <p id="home-note-text"></p>
         </aside>
         <div id="home-stats" class="home-stats" data-act="stats-open" role="button" tabindex="0" aria-label="학습 통계 열기"></div>
         <div class="home-section-head"><h3>오늘의 학습</h3><span>복습 시점이 된 단어</span></div>
@@ -1170,7 +1161,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.31.2';
+const APP_VERSION = '1.31.1';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1568,7 +1559,7 @@ function homeNoteAt(date) {
   const nextPeriod = (periodIndex + 1) % notePeriods.length;
   const tomorrow = nextPeriod === 0 && !beforeMorning ? 1 : 0;
   const next = new Date(date.getFullYear(), date.getMonth(), date.getDate() + tomorrow, notePeriods[nextPeriod].hour);
-  return { text: lines[index], next, period: periodIndex + 1, label: timed ? ['아침의 안부', '한낮의 안부', '저녁의 안부', '밤의 안부'][periodIndex] : '오늘의 안부' };
+  return { text: lines[index], next };
 }
 let homeNoteTimer;
 function updateHomeNote() {
@@ -1578,10 +1569,7 @@ function updateHomeNote() {
   const note = homeNoteAt(date);
   const line = $('#home-note-text');
   if (line.textContent !== note.text) line.textContent = note.text;
-  const box = line.closest('.home-note');
-  box.dataset.period = note.period;
-  box.querySelector('.home-note-label').textContent = note.label;
-  box.hidden = false;
+  line.parentElement.hidden = false;
   homeNoteTimer = setTimeout(updateHomeNote, note.next - date);
 }
 document.addEventListener('visibilitychange', updateHomeNote);

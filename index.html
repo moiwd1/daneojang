@@ -828,10 +828,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .home-search>span:last-child{font-size:.72rem;color:var(--ink3);white-space:nowrap}
 .home-search input#home-q,.home-search input#home-q:focus,.home-search input#home-q:focus-visible{appearance:none;-webkit-appearance:none;border:0!important;border-radius:0;background:transparent;outline:none!important;outline-offset:0;box-shadow:none!important}
 .home-search:focus-within{border-color:var(--line);box-shadow:none}
-.home-search{padding-top:8px;padding-bottom:8px}
-.home-search svg{width:19px;height:19px}
-.home-search input#home-q{line-height:1.5}
-.home-search input#home-q::placeholder{font-size:15.5px}
+.home-search{padding-top:9px;padding-bottom:9px}
+.home-search svg{width:20px;height:20px}
+.home-search input#home-q{line-height:25px}
+.home-search input#home-q::placeholder{font-size:16px}
 .home-search>.home-q-hint{font-size:.72rem;color:var(--ink3);white-space:nowrap}
 .home-search .home-q-clear{position:relative;width:24px;height:24px;flex:none;margin-right:-4px;border-radius:50%;background:var(--paper2);color:var(--ink3);display:flex;align-items:center;justify-content:center}
 .home-search .home-q-clear[hidden]{display:none}
@@ -1153,7 +1153,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.29.0';
+const APP_VERSION = '1.30.0';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -3563,6 +3563,7 @@ if (window.visualViewport) window.visualViewport.addEventListener('resize', () =
 /* ================= 시작 ================= */
 async function start() {
   load(); applyLook();
+  if (feedMode === 'words') state.settings.view = 'card';  // 그날 처음이면 오늘, 그다음부턴 늘 카드부터
   if (moveIds()) saveNow();
   try { await loadData(); loadGone(); }
   catch (e) { $('#card-stage').innerHTML = `<div class="card"><div class="empty"><p>단어를 불러오지 못했어.</p><p class="small">인터넷을 확인하고 다시 열어 줘.</p></div></div>`; $('#home-data-error').hidden = false; $('#home-review-action').disabled = true; return; }

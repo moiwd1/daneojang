@@ -968,7 +968,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 #fav-body .toolbar .statline{margin:0}
 .shelf-hero:has(+ .review-toolbar){margin-bottom:2px}
-#fav-body .review-toolbar{justify-content:flex-start;gap:10px;margin:0 0 2px;padding-left:13px}
+#fav-body > .toolbar{justify-content:space-between;margin:0 0 2px;padding-inline:clamp(18px,5vw,24px)}
 .shelf-sort{position:relative;color:var(--ink2);font-size:.84rem}
 .shelf-sort summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 5px;cursor:pointer;list-style:none}
 .shelf-sort summary::-webkit-details-marker{display:none}
@@ -976,10 +976,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .shelf-sort :is(summary,button){-webkit-tap-highlight-color:transparent;outline:none}
 .shelf-sort :is(summary,button):focus-visible{text-decoration:underline;text-underline-offset:3px;outline:none}
 .shelf-options{position:absolute;z-index:3;right:0;top:100%;min-width:96px;padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
-.review-toolbar .shelf-options{left:0;right:auto}
+
 .shelf-options button{display:block;width:100%;min-height:44px;text-align:left;padding:0 12px}
 .shelf-options button[aria-pressed=true]{font-weight:700;color:var(--ink)}
-:is(#hist-body,#memo-body) > label.search{min-height:45px;box-sizing:border-box;padding:8px 12px;gap:8px;border-radius:12px}
+:is(#hist-body,#memo-body) > label.search{min-height:46px;box-sizing:border-box;padding:8px 12px;gap:8px;border-radius:12px}
 :is(#hist-body,#memo-body) > label.search input{line-height:24px;padding:0;margin:0}
 :is(#hist-body,#memo-body) > label.search svg{width:18px;height:18px}
 </style>
@@ -1206,7 +1206,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.32.1';
+const APP_VERSION = '1.32.2';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];

@@ -858,10 +858,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .home-count strong{display:block;font-size:2.1rem;line-height:1;letter-spacing:-.06em}
 .home-count span{display:block;margin-top:7px;color:var(--ink3);font-size:.68rem;white-space:nowrap}
 .ql-a{margin:-6px 0 16px;padding:13px 16px 14px;border-radius:16px;background:var(--accent-soft);display:grid;grid-template-columns:minmax(0,1fr) 47px;gap:14px;align-items:center}
-.ql-top{display:flex;align-items:center;gap:6px;color:var(--ink3);font-size:.72rem;font-weight:700;letter-spacing:.02em;margin-bottom:5px}
+.ql-top{display:flex;align-items:center;gap:6px;color:var(--ink3);font-size:.72rem;font-weight:700;letter-spacing:.02em;margin-bottom:3px;line-height:1.35}
 .ql-top svg{width:15px;height:15px;flex:none}
 .ql-text{margin:0;font-size:.92rem;line-height:1.55;font-weight:500;color:var(--ink);word-break:keep-all}
-/* 오른쪽 창문 (민지 창가 안부 그림 그대로) — data-sky: morning·day·evening·night (새벽은 아직 밤 그림) */
+/* 오른쪽 창문 (민지 창가 안부 그림 그대로 + 깊은 밤·새벽) — data-sky: dawn·morning·day·evening·night·late */
 .ql-a .little-window{position:relative;isolation:isolate;overflow:hidden;border-radius:30px 30px 3px 3px;height:61px;background:linear-gradient(150deg,var(--sky-a),var(--sky-b));box-shadow:inset 0 0 0 1px #392c2119}
 .ql-a{--sky-a:#edd5b3;--sky-b:#fdf0c7;--sun:#fff6d8;--hill:#8d9470;--near:#687854}
 .ql-a[data-sky="day"]{--sky-a:#c8dedc;--sky-b:#f2eace;--hill:#98ae85;--near:#6b856f}
@@ -871,6 +871,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ql-a[data-sky="night"] .little-window i{background:transparent;box-shadow:-3px 2px 0 1px #ffedc8}
 .ql-a .little-window:before,.ql-a .little-window b{content:"";position:absolute;left:-22%;bottom:-21px;width:125%;height:43px;background:var(--hill);border-radius:50%;transform:rotate(16deg)}
 .ql-a .little-window b{left:18%;bottom:-26px;background:var(--near);transform:rotate(-24deg)}
+/* 깊은 밤 (23시~2시): 짙은 남색 하늘 + 별 + 땅끝에 번지는 빛 + 낮게 뜬 샛별 */
+.ql-a[data-sky="late"]{--hill:#4d4b63;--near:#34364a}
+.ql-a[data-sky="late"] .little-window{background:linear-gradient(178deg,#242c46 0%,#3f4266 44%,#9c7f99 76%,#e6b39b 100%)}
+.ql-a[data-sky="late"] .little-window i{top:9px;right:11px;width:2px;height:2px;background:#fff4dc;box-shadow:-13px 6px 0 0 rgba(255,244,220,.8),-24px 0 0 0 rgba(255,244,220,.55),-6px 15px 0 0 rgba(255,244,220,.6),-28px 13px 0 0 rgba(255,244,220,.45)}
+.ql-a[data-sky="late"] .little-window::after{content:"";position:absolute;left:11px;top:29px;width:4px;height:4px;border-radius:50%;background:#fffaf0;box-shadow:0 0 5px 2px rgba(255,232,196,.8)}
+/* 새벽 (2시~해 뜨기 30분 전): 더 짙은 하늘에 별만 */
+.ql-a[data-sky="dawn"]{--hill:#3f4558;--near:#2c3142}
+.ql-a[data-sky="dawn"] .little-window{background:linear-gradient(150deg,#1c2234,#39435f)}
+.ql-a[data-sky="dawn"] .little-window i{top:10px;right:10px;width:2px;height:2px;background:#fff4dc;box-shadow:-12px 5px 0 0 rgba(255,244,220,.85),-25px -1px 0 0 rgba(255,244,220,.6),-7px 16px 0 0 rgba(255,244,220,.7),-29px 14px 0 0 rgba(255,244,220,.5),-18px 22px 0 0 rgba(255,244,220,.4)}
 .home-stats{margin:0 0 16px}
 .home-shortcuts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:11px 0 22px}
 .home-shortcut{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--paper) 68%,transparent)}
@@ -1200,7 +1209,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.34.0';
+const APP_VERSION = '1.35.0';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1655,7 +1664,28 @@ const QL_ALL = [ // 매일 바뀌는 말 (시간대와 상관없이)
   '익숙한 동네 이름에도 오래된 이야기가 담겨 있곤 해요.',
   '어떤 단어는 누군가의 목소리와 함께 기억되기도 해요.',
 ];
-const QL_SKY = ['night', 'morning', 'day', 'evening', 'night']; // 창문 그림 (새벽 0~5시는 새벽 그림을 정할 때까지 밤 그림)
+/* 창문은 해를 따라감 (1.35.0~): 그날 서울의 해 뜨고 지는 시각을 날짜만으로 계산 (인터넷 필요 없음, 1~2분 안쪽)
+   새벽(별만) 2시~해 뜨기 30분 전 · 아침 ~11시 · 낮 ~해 지기 1시간 전 · 노을 ~해 진 뒤 30분 · 밤(초승달) ~23시 · 깊은 밤(별·빛·샛별) 23시~2시
+   문장(QL_SLOT) 시간대는 시계대로 그대로 */
+function sunTimes(d) { // 서울(북위 37.57°, 동경 126.98°) 해 뜨는·지는 시각 → 그날 자정부터 몇 분 (폰 시계 기준)
+  const y = d.getFullYear(), n = Math.round((new Date(y, d.getMonth(), d.getDate()) - new Date(y, 0, 1)) / 864e5) + 1, g = 2 * Math.PI / 365 * (n - 1);
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)); // 균시차(분)
+  const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g); // 태양 적위
+  const lat = 37.5665 * Math.PI / 180, lon = 126.978, R = Math.PI / 180;
+  const ha = Math.acos(Math.cos(90.833 * R) / (Math.cos(lat) * Math.cos(dec)) - Math.tan(lat) * Math.tan(dec)) / R;
+  const off = -new Date(y, d.getMonth(), d.getDate(), 12).getTimezoneOffset(); // 한국은 +540분
+  return { rise: 720 - 4 * (lon + ha) - eq + off, set: 720 - 4 * (lon - ha) - eq + off };
+}
+function qlSky(d = new Date()) {
+  const m = d.getHours() * 60 + d.getMinutes(), t = sunTimes(d);
+  if (m < 120) return 'late';
+  if (m < t.rise - 30) return 'dawn';
+  if (m < 660) return 'morning';
+  if (m < t.set - 60) return 'day';
+  if (m < t.set + 30) return 'evening';
+  return m < 1380 ? 'night' : 'late';
+}
+const QL_SKY_IC = { dawn: 0, morning: 1, day: 2, evening: 3, night: 4, late: 4 }; // 제목 옆 작은 그림 = QL_SLOT[번호].ic
 function qlSlot(d) { const h = d.getHours(); return h < 5 ? 0 : h < 11 ? 1 : h < 17 ? 2 : h < 21 ? 3 : 4; }
 const qlOrd = new Map();
 function qlOrder(n, seed) { // 늘 같은 순서로 섞기 (두 폰이 같은 문장)
@@ -1675,14 +1705,14 @@ function qlPick(d = new Date()) {
 let qlKey = '';
 function renderQuote() {
   const box = $('#home-quote'); if (!box) return;
-  const d = new Date(), p = qlPick(d), key = dayKey(d.getTime()) + ':' + p.s;
-  if (key !== qlKey) { // 글은 왼쪽, 창문은 오른쪽 (1.34.0~ 창문이 시간대를 보여 줘서 제목 옆 작은 그림 QL_SLOT[].ic는 안 씀)
-    qlKey = key; box.dataset.sky = QL_SKY[p.s];
-    box.innerHTML = `<div><div class="ql-top"><span>오늘의 한 줄</span></div><p class="ql-text">${p.t}</p></div><div class="little-window" aria-hidden="true"><i></i><b></b></div>`;
+  const d = new Date(), p = qlPick(d), sky = qlSky(d), key = dayKey(d.getTime()) + ':' + p.s + ':' + sky;
+  if (key !== qlKey) { // 글은 왼쪽(제목 옆 작은 그림은 창문과 같은 때를 따라감), 창문은 오른쪽
+    qlKey = key; box.dataset.sky = sky;
+    box.innerHTML = `<div><div class="ql-top">${QL_SLOT[QL_SKY_IC[sky]].ic}<span>오늘의 한 줄</span></div><p class="ql-text">${p.t}</p></div><div class="little-window" aria-hidden="true"><i></i><b></b></div>`;
   }
   box.hidden = !!$('#home-q').value.trim(); // 찾는 동안엔 숨김
 }
-setInterval(() => { if (!document.hidden) renderQuote(); }, 60000); // 켜 둔 채로 시간대가 바뀌면 문장도 바꿈
+setInterval(() => { if (!document.hidden) renderQuote(); }, 60000); // 켜 둔 채로 시간대가 바뀌면 문장·창문도 바꿈
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') renderQuote(); });
 function renderHomeSearch() {
   const q = $('#home-q').value.trim(), out = $('#home-search-results');

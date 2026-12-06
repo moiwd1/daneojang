@@ -113,6 +113,7 @@ input,select,textarea{font:inherit;color:inherit;font-size:16px}
   padding:22px 22px 26px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #card-stage .card{position:absolute;inset:0;touch-action:pan-y;transition:transform .22s ease,opacity .22s ease}
 #card-stage .card.dragging{transition:none}
+#card-stage .card.leaving{pointer-events:none}
 .c-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .chip{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff;background:var(--accent);letter-spacing:.02em}
 .chip.k0{background:var(--c0)}.chip.k1{background:var(--c1)}.chip.k2{background:var(--c2)}.chip.k3{background:var(--c3)}.chip.k4{background:var(--c4)}.chip.k5{background:var(--c5)}
@@ -959,6 +960,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 :is(#v-fav,#v-hist) .vhead .seg button{flex:none;padding:6px 0;background:none;box-shadow:none;border-radius:0;border-bottom:2px solid transparent}
 :is(#v-fav,#v-hist) .vhead .seg button.on{border-color:var(--ink)}
 :is(#v-fav,#v-hist) .vstat{grid-column:2;grid-row:1}
+/* 즐겨찾기 머리: 통계 왼쪽에 돋보기 (1.37.0~) → 누르면 머리 밑에 찾기 칸 (기록 탭 찾기 칸과 같은 크기) */
+#v-fav .vhead{grid-template-columns:1fr auto auto}
+#v-fav .vsearch{grid-column:2;grid-row:1}
+#v-fav .vstat{grid-column:3}
+.vsearch{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink2);margin:-4px -6px -4px 0}
+.vsearch svg{width:24px;height:24px}
+.vsearch.on{color:var(--ink);background:var(--accent-soft)}
+.fav-find{padding:4px 16px 0}
+.fav-find > label.search{min-height:46px;box-sizing:border-box;padding:8px 12px;gap:8px;border-radius:12px}
+.fav-find > label.search input{line-height:24px;padding:0;margin:0}
+.fav-find > label.search > svg{width:18px;height:18px}
+.fav-find .fq-clear{position:relative;width:24px;height:24px;flex:none;margin-right:-4px;border-radius:50%;background:var(--paper2);color:var(--ink3);display:flex;align-items:center;justify-content:center}
+.fav-find .fq-clear::after{content:"";position:absolute;inset:-10px}
+.fav-find .fq-clear svg{width:14px;height:14px}
+.fav-find input#fq::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+@media (min-width:900px){.fav-find{width:100%;max-width:920px;margin:0 auto;padding:10px 32px 0}}
 .shelf-hero{display:flex;align-items:center;justify-content:space-between;background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:6px 0 12px}
 .shelf-hero small{display:block;color:var(--ink2);font-size:.77rem}.shelf-hero strong{font-size:1.5rem}.shelf-hero button{font-size:.88rem}
 .shelf-sheet{border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden;padding:0 12px}
@@ -1065,8 +1082,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
           <button data-act="fav-tab-1" class="on">복습 중</button>
           <button data-act="fav-tab-2">외운 단어</button>
         </div>
+        <button class="vsearch" data-act="fav-search" aria-label="즐겨찾기에서 찾기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
         <button class="vstat" data-act="stats-open" aria-label="학습 통계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 19v-5.5M12 19v-9M17.5 19V5"/></svg></button>
       </div>
+      <div class="fav-find" id="fav-find" hidden><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="fq" type="search" placeholder="즐겨찾기에서 찾기 (단어·한자·풀이)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="즐겨찾기에서 찾기"><button type="button" class="fq-clear" data-act="fq-clear" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></label></div>
       <div class="vbody" id="fav-body"></div>
       <div class="scrollbtns" aria-hidden="true"><button class="sbtn" data-act="scroll-top" aria-label="맨 위로" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button class="sbtn" data-act="scroll-bottom" aria-label="맨 아래로" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
     </section>
@@ -1209,7 +1228,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.36.0';
+const APP_VERSION = '1.37.1';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1300,6 +1319,14 @@ function item(id) { return state.items[id] || null; }
 function touch(id) { return state.items[id] || (state.items[id] = {}); }
 function isFav(id) { const it = item(id); return !!(it && it.f); }
 function isKnown(id) { const it = item(id); return !!(it && it.k); }
+/* 본 단어로 치기 (1.37.0~): 카드·목록 줄이 화면에 0.5초 넘게 떠 있어야 셈 (1.37.1에 1초 → 0.5초: 빠르게 훑어 넘겨도 셈)
+   (단어 탭을 연달아 눌러 카드·목록을 지나치기만 해도 보이던 카드 1장 + 목록 줄 7~8개가 늘던 것 고침). 목록 줄을 눌러 펼치면 바로 셈 */
+const SEEN_MS = 500;
+let seenT = 0;
+function seeSoon(id) {
+  clearTimeout(seenT);
+  seenT = setTimeout(() => { if (curId === id && tab === 'feed' && feedMode === 'words' && state.settings.view === 'card' && !document.hidden) markSeen(id); }, SEEN_MS);
+}
 function markSeen(id) {
   const it = touch(id);
   if (!it.s) { it.s = now(); changed(); askGoalSoon(); }
@@ -1861,17 +1888,20 @@ function renderFeed(dir = 0) {
   const c = ensureCard();
   if (!c) { curId = null; renderRoundEnd(stage); updateActions(); return; }
   curId = c.i;
-  markSeen(c.i);
-  const old = stage.querySelector('.card');
+  seeSoon(c.i);
+  // 지금 카드 = 사라지는 중(leaving)이 아닌 맨 위 카드. 그 밖에 남은 카드(사라지는 중이거나 전에 남은 것)는 바로 지움 → 겹겹이 쌓이지 않음
+  const prev = [...stage.querySelectorAll('.card')], old = prev.filter(x => !x.classList.contains('leaving')).pop() || null;
+  for (const x of prev) if (x !== old) x.remove();
   const el = document.createElement('div');
   el.className = 'card';
   el.innerHTML = cardHTML(c, { hint: !state.hintSeen });
   if (!state.hintSeen) { state.hintSeen = true; save(); }
   if (old && dir) {
     el.style.transform = `translateX(${dir > 0 ? 40 : -40}px)`; el.style.opacity = '0';
+    old.classList.add('leaving'); old.classList.remove('dragging');
     old.style.transform = `translateX(${dir > 0 ? -110 : 110}%)`; old.style.opacity = '0';
     stage.appendChild(el);
-    requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transform = ''; el.style.opacity = '1'; }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (el.classList.contains('leaving')) return; el.style.transform = ''; el.style.opacity = '1'; }));
     setTimeout(() => old.remove(), 230);
   } else {
     stage.innerHTML = ''; stage.appendChild(el);
@@ -1953,7 +1983,15 @@ function appendListItems(wrap, cards) {
   if (more) more.insertAdjacentHTML('beforebegin', html); else wrap.insertAdjacentHTML('beforeend', html);
   if (!listObs && 'IntersectionObserver' in window) {
     listObs = new IntersectionObserver(ents => {
-      for (const e of ents) if (e.isIntersecting) { const id = +e.target.dataset.id; markSeen(id); listObs.unobserve(e.target); }
+      for (const e of ents) {
+        const el = e.target, id = +el.dataset.id;
+        if (e.isIntersecting) {
+          if (!el._seenT) el._seenT = setTimeout(() => {
+            el._seenT = 0;
+            if (el.isConnected && tab === 'feed' && feedMode === 'words' && state.settings.view === 'list' && !document.hidden) { markSeen(id); listObs.unobserve(el); }
+          }, SEEN_MS);
+        } else if (el._seenT) { clearTimeout(el._seenT); el._seenT = 0; } // 0.5초 안에 지나가면 안 셈
+      }
     }, { threshold: 0.9 });
   }
   if (listObs) $$('.litem', wrap).forEach(el => { if (!el.dataset.obs) { el.dataset.obs = 1; listObs.observe(el); } });
@@ -2080,17 +2118,29 @@ function favCards(f) {
   else list.sort((a, b) => (b[1].ft || 0) - (a[1].ft || 0));
   return list.map(x => x[0]);
 }
+/* 즐겨찾기에서 찾기 (1.37.0~): 지금 보고 있는 쪽(복습 중·외운 단어)에서 단어·한자·풀이로 (오늘 화면 검색과 같은 방식) */
+let fqTimer = null;
+function favQuery() { return $('#fav-find').hidden ? '' : $('#fq').value.trim(); }
+function toggleFavFind(open = $('#fav-find').hidden) {
+  const btn = $('#v-fav .vsearch');
+  $('#fav-find').hidden = !open; btn.classList.toggle('on', open); btn.setAttribute('aria-expanded', String(open));
+  if (open) $('#fq').focus({ preventScroll: true }); else { $('#fq').value = ''; $('.fq-clear').hidden = true; }
+  renderFav();
+}
 function renderFav() {
   const body = $('#fav-body');
-  const list = favCards(favTab);
+  const q = favQuery(), all = favCards(favTab), list = q ? all.filter(c => homeSearchScore(c, q) >= 0) : all;
   $$('[data-act^="fav-tab-"]').forEach(b => b.classList.toggle('on', b.dataset.act === 'fav-tab-' + favTab));
-  let h = favTab === 1 && list.length
+  let h = favTab === 1 && list.length && !q
     ? `<section class="shelf-hero"><div><small>복습 중인 단어</small><strong>${list.length}개</strong></div><button class="btn" data-act="review-start">복습 시작</button></section>` : '';
   const alphabetical = state.settings.favSort === 'abc';
-  h += `<div class="toolbar${favTab === 1 ? ' review-toolbar' : ''}"><span class="statline">${favTab === 1 ? '복습 목록' : '외운 단어 ' + list.length + '개'}</span>
+  h += `<div class="toolbar${favTab === 1 ? ' review-toolbar' : ''}"><span class="statline">${q ? list.length + '개 찾음' : favTab === 1 ? '복습 목록' : '외운 단어 ' + list.length + '개'}</span>
     <details class="shelf-sort"><summary aria-label="즐겨찾기 정렬, ${alphabetical ? '가나다순' : '최근순'}">${alphabetical ? '가나다순' : '최근순'}</summary>
     <div class="shelf-options"><button data-act="fsort-recent" aria-pressed="${!alphabetical}">최근순</button><button data-act="fsort-abc" aria-pressed="${alphabetical}">가나다순</button></div></details></div>`;
-  if (!list.length) {
+  if (!list.length && q) { // 찾는 단어가 이쪽엔 없을 때, 다른 쪽에 있으면 알려 줌
+    const other = favTab === 1 ? 2 : 1, n2 = favCards(other).filter(c => homeSearchScore(c, q) >= 0).length, name = other === 1 ? '복습 중' : '외운 단어';
+    h += `<div class="empty fav-none"><p>찾는 단어가 없어요.</p>${n2 ? `<p class="small">${name}에 ${n2}개 있어요.</p><p><button class="btn ghost" data-act="fav-tab-${other}">${name}에서 보기</button></p>` : ''}</div>`;
+  } else if (!list.length) {
     h += favTab === 1
       ? `<div class="empty"><div class="big">${IC_STAR}</div><p>아직 즐겨찾기한 단어가 없어.</p><p class="small">단어 카드에서 별을 누르면 여기 모여.</p></div>`
       : `<div class="empty"><div class="big">${IC_CHECK}</div><p>외운 단어가 여기 모여.</p><p class="small">복습할 때 '외웠어'를 누르면 이쪽으로 옮겨져.</p></div>`;
@@ -3661,6 +3711,8 @@ document.addEventListener('click', e => {
     case 'lk-card': closeSheet(); openCard(id); break;
     case 'close-sheet': closeSheet(); break;
     case 'fav-tab-1': favTab = 1; renderFav(); break;
+    case 'fav-search': toggleFavFind(); break;
+    case 'fq-clear': { const inp = $('#fq'); inp.value = ''; $('.fq-clear').hidden = true; renderFav(); inp.focus({ preventScroll: true }); break; }
     case 'fav-tab-2': favTab = 2; renderFav(); break;
     case 'fsort-recent':
     case 'fsort-abc':
@@ -3769,6 +3821,9 @@ let qTimer = null, mqTimer = null, homeQTimer = null;
 $('#memo-text').addEventListener('input', () => { clearTimeout(memoTimer); memoTimer = setTimeout(saveMemoNow, 500); });
 $('#mq').addEventListener('input', () => { clearTimeout(mqTimer); mqTimer = setTimeout(renderMemos, 120); });
 $('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(renderHist, 120); });
+$('#fq').addEventListener('input', () => { $('.fq-clear').hidden = !$('#fq').value; clearTimeout(fqTimer); fqTimer = setTimeout(renderFav, 120); });
+$('#fq').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); toggleFavFind(false); } });
+['pointerdown', 'mousedown'].forEach(ev => $('.fq-clear').addEventListener(ev, e => e.preventDefault())); // 눌러도 키보드가 안 내려가게
 $('#home-q').addEventListener('input', () => { $('.home-q-clear').hidden = !$('#home-q').value; clearTimeout(homeQTimer); homeQTimer = setTimeout(renderHomeSearch, 100); });
 ['pointerdown', 'mousedown'].forEach(ev => $('.home-q-clear').addEventListener(ev, e => e.preventDefault())); // 눌러도 키보드가 안 내려가게 (칸에 그대로 머묾)
 if ('IntersectionObserver' in window) {
@@ -3809,6 +3864,11 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') goNext();
     if (e.key === 'ArrowLeft') goPrev();
   }
+});
+document.addEventListener('visibilitychange', () => { // 다시 열면 화면에 떠 있는 카드·목록 줄도 1초 뒤에 셈
+  if (document.visibilityState !== 'visible' || tab !== 'feed' || feedMode !== 'words') return;
+  if (state.settings.view === 'card') { if (curId) seeSoon(curId); }
+  else if (listObs) $$('#list-wrap .litem[data-obs]').forEach(el => { const it = state.items[el.dataset.id]; if (!(it && it.s)) { listObs.unobserve(el); listObs.observe(el); } });
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && state.sync.url) syncNow();

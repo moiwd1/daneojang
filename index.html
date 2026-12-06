@@ -3348,9 +3348,9 @@ async function stRetry() {
   openGameDlg(game, 'wrong');
 }
 /* ---- 목표 정하기 창 (게임 시작 창과 같은 모양, 칸만 낮은 알약) ---- */
-const GOAL_STEPS = [500, 1000, 1500, 3000, 5000, 7000, 8000, 9000];
+const GOAL_STEPS = [10, 20, 30, 500, 1000, 1500, 3000, 5000, 7000, 8000, 9000];
 let gol = null;
-function goalOpts(seen) { const total = CARDS.length, a = GOAL_STEPS.filter(n => n > seen && n < total).slice(0, 5); if (seen < total) a.push(total); return a; }
+function goalOpts(seen) { const total = CARDS.length, a = GOAL_STEPS.filter(n => (n <= 30 || n > seen) && n < total).slice(0, 5); if (seen < total) a.push(total); return a; }
 function openGoalDlg() {
   const seen = seenStats(0).seen, opts = goalOpts(seen), cur = goalN();
   gol = { seen, opts, n: opts.includes(cur) ? cur : (opts[0] || 0) };

@@ -710,8 +710,10 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
 .goal-celebrate .gc-art{position:relative;width:100%;height:112px;display:flex;align-items:center;justify-content:center;margin:0 auto 3px;isolation:isolate}
 .goal-celebrate .gc-art img{position:relative;z-index:1;display:block;object-fit:contain}
 .goal-celebrate .gc-art .gc-book-art{width:min(100%,218px);height:112px;filter:drop-shadow(0 5px 8px rgba(176,111,125,.10))}
-.goal-celebrate .gc-art-check{height:112px;margin:0 auto 3px}
-.goal-celebrate .gc-art-check svg{width:min(100%,220px);height:100%;overflow:visible}
+.goal-celebrate .gc-art-check{height:145px;margin:0 auto 0}
+.goal-celebrate .gc-art-check::before{content:"";position:absolute;z-index:0;width:142px;height:118px;border-radius:50%;background:radial-gradient(ellipse,rgba(232,177,188,.34) 0%,rgba(245,211,216,.18) 48%,rgba(255,255,255,0) 76%);filter:blur(10px)}
+.goal-celebrate .gc-art svg{width:min(100%,220px);height:100%;overflow:visible}
+.goal-celebrate .gc-art .gc-check-art{width:min(100%,236px);height:145px;filter:drop-shadow(0 8px 12px rgba(190,117,132,.20)) drop-shadow(0 0 9px rgba(241,199,178,.28))}
 .goal-celebrate h2{margin:0 0 9px;font-family:var(--serif);font-size:1.75rem;line-height:1.3;letter-spacing:-.045em;color:#403838}
 .goal-celebrate .gc-lead{margin:0;font-size:.98rem;line-height:1.55;font-weight:500;letter-spacing:-.035em}
 .goal-celebrate .gc-lead strong{color:#bd7180;font-weight:800}
@@ -735,7 +737,7 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
 .goal-celebrate .gc-encourage{margin:9px 0 0;color:#8d8383;font-size:.83rem;line-height:1.55}
 .goal-celebrate .gc-continue{width:min(100%,280px);min-height:49px;margin:18px auto 0;padding:0 22px;border-radius:999px;background:linear-gradient(105deg,#d79aa4 0%,#bd7180 100%);box-shadow:0 7px 16px rgba(183,105,119,.18);color:#fff;font-size:.96rem;font-weight:750;letter-spacing:-.02em}
 .goal-celebrate .gc-continue:active{transform:translateY(1px);filter:brightness(.98)}
-@media(max-width:390px){.goal-celebrate{width:calc(100% - 40px);padding:24px 17px 17px;border-radius:26px;max-height:80dvh}.goal-celebrate .gc-art{height:108px}.goal-celebrate .gc-art .gc-book-art{width:min(100%,204px);height:108px}.goal-celebrate .gc-art-check{height:100px}.goal-celebrate .gc-art-check svg{width:min(100%,220px);height:100%}.goal-celebrate h2{font-size:1.62rem}.goal-celebrate .gc-next{padding:12px 10px 10px}.goal-celebrate .gc-options{gap:6px}.goal-celebrate .gc-options button{font-size:.88rem;min-height:43px}}
+@media(max-width:390px){.goal-celebrate{width:calc(100% - 40px);padding:24px 17px 17px;border-radius:26px;max-height:80dvh}.goal-celebrate .gc-art{height:108px}.goal-celebrate .gc-art .gc-book-art{width:min(100%,204px);height:108px}.goal-celebrate .gc-art-check{height:138px}.goal-celebrate .gc-art .gc-check-art{width:min(100%,224px);height:138px}.goal-celebrate h2{font-size:1.62rem}.goal-celebrate .gc-next{padding:12px 10px 10px}.goal-celebrate .gc-options{gap:6px}.goal-celebrate .gc-options button{font-size:.88rem;min-height:43px}}
 @media(prefers-reduced-motion:reduce){.goal-celebrate,.goal-celebrate-bg,.goal-celebrate.out{animation:none}}
 
 /* ---------- 앱 디자인: 한지 기본 + 선택형 청록·담백 테마 ---------- */

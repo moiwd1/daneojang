@@ -689,6 +689,17 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
 .st-goal .st-note{margin-top:6px}
 .st-gbtn{margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:11px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:.875rem;font-weight:700}
 .st-gbtn svg{width:16px;height:16px}
+/* 목표 달성 기록 · 작은 식물이 자라나는 컬렉션 */
+.st-growth{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.st-growth-title{font-size:.82rem;font-weight:700;color:var(--ink2);margin:0 0 10px}
+.st-growth-list{display:flex;flex-wrap:wrap;gap:12px 10px}
+.st-growth-item{width:calc((100% - 20px)/3);min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.st-growth-art{width:100%;height:104px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.st-growth-art svg{width:100%;height:104px;max-width:112px;overflow:visible}
+.st-growth-count{font-size:.82rem;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums;margin-top:3px}
+.st-growth-date{font-size:.72rem;color:var(--ink3);background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-top:4px;white-space:nowrap}
+@media(max-width:360px){.st-growth-item{width:calc((100% - 10px)/2)}}
+
 .goal-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .goal-opts button{height:46px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:1rem;font-weight:700;letter-spacing:-.01em;line-height:44px;display:flex;align-items:baseline;justify-content:center;font-variant-numeric:tabular-nums;white-space:nowrap}
 .goal-opts button small{font-size:.78rem;font-weight:500;color:var(--ink3);margin-left:1px;letter-spacing:0}
@@ -3361,15 +3372,45 @@ function stCalHTML(days) {
   return `<section class="st-card st-cal"><div class="st-head">${IC_ST.cal}<b>공부한 날</b><button class="st-hbtn" data-act="st-mon" data-d="-1" aria-label="지난달"${ym <= minYM ? ' disabled' : ''}>${IC_ST.prev}</button><span class="st-ym">${y}년 ${m + 1}월</span><button class="st-hbtn" data-act="st-mon" data-d="1" aria-label="다음 달"${ym >= curYM ? ' disabled' : ''}>${IC_ST.next}</button></div>
     <div class="st-wk" aria-hidden="true">${WD.map(w => `<span>${w}</span>`).join('')}</div><div class="st-days">${cells}</div>${det}</section>`;
 }
+function stGrowthArt(stage) {
+  const leaves = stage === 0
+    ? `<path d="M50 68C34 61 31 49 34 43c12 0 20 8 19 22M51 68c4-16 15-22 25-20 0 11-8 20-24 23" fill="#A4AD91" stroke="#879477" stroke-width="1.4" stroke-linejoin="round"/>`
+    : stage === 1
+      ? `<path d="M50 77C34 67 29 55 33 47c12 0 21 10 20 27M51 72c2-19 13-29 25-27 1 12-8 25-24 30M50 62C43 48 44 37 52 31c9 8 9 20 1 33" fill="#A4AD91" stroke="#879477" stroke-width="1.4" stroke-linejoin="round"/><path d="M52 39c-2-9 1-15 7-19 7 7 5 15-5 22" fill="#C6A77D" stroke="#AE8B62" stroke-width="1.2"/>`
+      : `<path d="M50 79C34 68 27 57 31 49c13 0 22 10 22 27M51 72c2-20 13-31 26-28 1 13-8 26-25 31M50 59C42 44 43 32 52 26c10 9 9 22 1 36M50 67C39 58 38 48 43 42c10 4 14 13 9 25" fill="#A4AD91" stroke="#879477" stroke-width="1.3" stroke-linejoin="round"/><path d="M52 35c-2-9 1-15 7-19 7 7 5 15-5 22" fill="#C6A77D" stroke="#AE8B62" stroke-width="1.2"/><circle cx="59" cy="15" r="4" fill="#D7B88D"/><circle cx="55" cy="11" r="3" fill="#E6D4B7"/><circle cx="63" cy="11" r="3" fill="#E6D4B7"/>`;
+  return `<svg viewBox="0 0 104 108" role="img" aria-label="${stage === 0 ? '새싹이 자란 식물' : stage === 1 ? '꽃봉오리가 맺힌 식물' : '꽃이 핀 식물'}">
+    <ellipse cx="52" cy="98" rx="29" ry="4" fill="#B9A58A" opacity=".15"/>
+    <path d="M21 91V43c0-17 14-30 31-30s31 13 31 30v48" fill="#F7F3EA" fill-opacity=".42" stroke="#D9CCB8" stroke-width="1.4"/>
+    <path d="M21 43h62" stroke="#D9CCB8" stroke-width="1.2" opacity=".7"/>
+    <path d="M33 88h38l-4 11H37z" fill="#D8C3A5" stroke="#B99C78" stroke-width="1.2"/>
+    <path d="M37 88h30" stroke="#B99C78" stroke-width="1.2"/>
+    <path d="M52 88V65" stroke="#879477" stroke-width="2.2" stroke-linecap="round"/>
+    ${leaves}
+    <path d="M28 93h48" stroke="#E7DCCB" stroke-width="1" opacity=".9"/>
+  </svg>`;
+}
+function stGoalMilestones(seen) {
+  const reached = GOAL_STEPS.filter(n => n >= 500 && n <= seen && n < CARDS.length);
+  if (!reached.length) return '';
+  const firstSeen = Object.entries(state.items)
+    .filter(([id, it]) => BY_ID.has(+id) && !GONE.has(+id) && it.s)
+    .map(([, it]) => +it.s)
+    .sort((a, b) => a - b);
+  const md = t => { const d = new Date(t); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+  return `<div class="st-growth"><div class="st-growth-title">차곡차곡 자란 나의 기록</div><div class="st-growth-list">${reached.map((n, i) => {
+    const t = firstSeen[n - 1] || 0;
+    return `<div class="st-growth-item"><div class="st-growth-art">${stGrowthArt(i)}</div><div class="st-growth-count">${n.toLocaleString()}개 달성</div><div class="st-growth-date">${t ? md(t) : '달성 기록'}</div></div>`;
+  }).join('')}</div></div>`;
+}
 function stGoalHTML(seen) {
   const g = goalN(), head = `<div class="st-head">${IC_ST.trophy}<b>학습 목표</b>`;
-  if (!g) return `<section class="st-card st-goal">${head}</div><p class="st-note">본 단어를 몇 개까지 볼지 정해 둘 수 있어. 기한은 없어.</p><button class="st-gbtn" data-act="goal-open">${IC_ST.plus}<span>목표 정해 보기</span></button></section>`;
+  const history = stGoalMilestones(seen);
+  if (!g) return `<section class="st-card st-goal">${head}</div><p class="st-note">본 단어를 몇 개까지 볼지 정해 둘 수 있어. 기한은 없어.</p><button class="st-gbtn" data-act="goal-open">${IC_ST.plus}<span>목표 정해 보기</span></button>${history}</section>`;
   const done = seen >= g, pct = done ? 100 : Math.floor(seen * 100 / g);
   return `<section class="st-card st-goal">${head}<span class="st-gnum">${Math.min(seen, g).toLocaleString()} <span>/ ${g.toLocaleString()}개</span></span><span class="st-gpct">(${pct}%)</span></div>
     <div class="st-bar big" aria-hidden="true"><i style="width:${pct}%"></i></div>
-    <div class="st-gfoot"><span>${done ? '목표를 이뤘어!' : '본 단어 기준 · 기한 없음'}</span><button data-act="goal-open">${done ? '새 목표 정하기' : '바꾸기'}</button></div></section>`;
-}
-/* ---- 자주 틀리는 단어만 다시 풀기: 게임 범위 'wrong' ---- */
+    <div class="st-gfoot"><span>${done ? '목표를 이뤘어!' : '본 단어 기준 · 기한 없음'}</span><button data-act="goal-open">${done ? '새 목표 정하기' : '바꾸기'}</button></div>${history}</section>`;
+}/* ---- 자주 틀리는 단어만 다시 풀기: 게임 범위 'wrong' ---- */
 let gWrong = [];
 async function stRetry() {
   const q = quizStats(stFrom(st ? st.p : 'all'));

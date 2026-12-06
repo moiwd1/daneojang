@@ -698,6 +698,43 @@ body:has(#toast:not([hidden])) .scrollbtns.show{transform:translateY(-68px)}
 .ga-btns button{height:36px;padding:0 14px;border-radius:11px;border:1px solid rgba(128,128,128,.5);border-color:color-mix(in srgb,var(--toast-ink) 30%,transparent);color:var(--toast-ink);font-size:.875rem;font-weight:600}
 .ga-btns button.go{border-color:var(--toast-btn);background:var(--toast-btn);color:var(--toast);font-weight:700}
 @media (prefers-reduced-motion:reduce){.goal-ask,.goal-ask.out{animation:none}}
+
+/* 목표 달성 축하 모달: 기존 앱 테마와 분리된 로즈 아이보리 디자인 */
+.goal-celebrate-bg{position:fixed;inset:0;z-index:70;background:rgba(37,31,31,.38);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:fade .22s ease}
+.goal-celebrate{--gc-ink:#393333;--gc-muted:#8c8280;--gc-pink:#c77d8b;--gc-pink2:#dfaab2;--gc-line:#f0dfe0;position:fixed;left:50%;top:50%;z-index:71;width:min(calc(100% - 36px),520px);max-height:min(88dvh,760px);overflow-y:auto;overscroll-behavior:contain;transform:translate(-50%,-50%);padding:48px 26px 28px;border:1px solid rgba(255,255,255,.9);border-radius:30px;background:linear-gradient(145deg,#fff9f8 0%,#fff4f3 48%,#fffafa 100%);box-shadow:0 24px 70px rgba(44,30,32,.25),inset 0 1px 0 rgba(255,255,255,.95);color:var(--gc-ink);text-align:center;animation:gcIn .42s cubic-bezier(.16,1,.3,1)}
+@keyframes gcIn{from{opacity:0;transform:translate(-50%,calc(-50% + 22px)) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes gcOut{to{opacity:0;transform:translate(-50%,calc(-50% + 18px)) scale(.98)}}
+.goal-celebrate.out{animation:gcOut .2s ease forwards;pointer-events:none}
+.goal-celebrate .gc-close{position:absolute;right:15px;top:13px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:#817776;font-size:27px;font-weight:300;line-height:1}
+.goal-celebrate .gc-close:active{background:rgba(199,125,139,.1)}
+.goal-celebrate .gc-art{width:100%;height:178px;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
+.goal-celebrate .gc-art svg{width:min(100%,270px);height:100%;overflow:visible}
+.goal-celebrate h2{margin:0 0 17px;font-family:var(--serif);font-size:2rem;line-height:1.35;letter-spacing:-.045em;color:#403838}
+.goal-celebrate .gc-lead{margin:0;font-size:1.08rem;line-height:1.6;font-weight:500;letter-spacing:-.035em}
+.goal-celebrate .gc-lead strong{color:#bd7180;font-weight:800}
+.goal-celebrate .gc-sub{margin:14px 0 0;color:#8c8280;font-size:.91rem;line-height:1.8;letter-spacing:-.025em}
+.goal-celebrate .gc-next{margin-top:26px;padding:19px 16px 17px;border:1px solid #f1dfe1;border-radius:22px;background:linear-gradient(145deg,rgba(255,248,248,.88),rgba(255,243,244,.68));box-shadow:0 5px 18px rgba(151,101,109,.045)}
+.goal-celebrate .gc-next-title{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:16px;font-size:1rem;font-weight:700}
+.goal-celebrate .gc-bars{display:inline-flex;align-items:flex-end;gap:2px;width:18px;height:19px;color:#c77d8b}
+.goal-celebrate .gc-bars i{display:block;width:4px;border-radius:2px 2px 0 0;background:currentColor}
+.goal-celebrate .gc-bars i:nth-child(1){height:8px}.goal-celebrate .gc-bars i:nth-child(2){height:14px}.goal-celebrate .gc-bars i:nth-child(3){height:19px}
+.goal-celebrate .gc-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.goal-celebrate .gc-options button{min-height:54px;border:1px solid #f0dfe1;border-radius:999px;background:linear-gradient(180deg,#fff 0%,#fff8f8 100%);box-shadow:0 4px 10px rgba(153,105,113,.07);font-size:1rem;font-weight:750;color:#403939;white-space:nowrap}
+.goal-celebrate .gc-options button:active{transform:scale(.97);background:#fcebed}
+.goal-celebrate .gc-later{margin-top:17px;padding:7px 12px;color:#918787;font-size:.88rem}
+.goal-celebrate .gc-progress-card{margin:28px 0 0;padding:19px 20px 18px;border:1px solid #f0dfe1;border-radius:22px;background:linear-gradient(145deg,#fff9f9,#fff2f3);box-shadow:0 5px 18px rgba(151,101,109,.05);text-align:left}
+.goal-celebrate .gc-progress-head{display:flex;align-items:center;gap:10px;font-size:.96rem;font-weight:700}
+.goal-celebrate .gc-flag{color:#c77d8b;font-size:22px;line-height:1}
+.goal-celebrate .gc-progress-numbers{margin:10px 0 12px;text-align:right;color:#8e8585;font-size:.92rem;font-variant-numeric:tabular-nums}
+.goal-celebrate .gc-progress-numbers strong{color:#403939;font-size:1.02rem}
+.goal-celebrate .gc-progress-track{height:10px;border-radius:999px;background:#f0dfe1;overflow:hidden}
+.goal-celebrate .gc-progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d99ba5,#bd7180);box-shadow:0 1px 3px rgba(173,103,117,.2)}
+.goal-celebrate .gc-encourage{margin:13px 0 0;color:#8d8383;font-size:.9rem;line-height:1.65}
+.goal-celebrate .gc-continue{width:min(100%,320px);min-height:60px;margin:28px auto 0;padding:0 24px;border-radius:999px;background:linear-gradient(105deg,#d79aa4 0%,#bd7180 100%);box-shadow:0 9px 20px rgba(183,105,119,.22);color:#fff;font-size:1.02rem;font-weight:750;letter-spacing:-.02em}
+.goal-celebrate .gc-continue:active{transform:translateY(1px);filter:brightness(.98)}
+@media(max-width:390px){.goal-celebrate{padding:42px 18px 22px;border-radius:26px}.goal-celebrate .gc-art{height:150px}.goal-celebrate h2{font-size:1.8rem}.goal-celebrate .gc-next{padding:16px 12px}.goal-celebrate .gc-options{gap:6px}.goal-celebrate .gc-options button{font-size:.91rem;min-height:50px}}
+@media(prefers-reduced-motion:reduce){.goal-celebrate,.goal-celebrate-bg,.goal-celebrate.out{animation:none}}
+
 /* ---------- 앱 디자인: 한지 기본 + 선택형 청록·담백 테마 ---------- */
 html[data-tint="teal"]{
   --bg:#F3F6F3; --paper:#FFFFFF; --paper2:#F7F9F7; --ink:#1D2926; --ink2:#5C6B65; --ink3:#829089;
@@ -1202,6 +1239,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <div id="gdlg" class="gdlg" role="dialog" aria-modal="true" aria-label="게임 시작" hidden></div>
 <div id="sdlg-bg" class="gdlg-bg" hidden data-act="goal-close"></div>
 <div id="sdlg" class="gdlg" role="dialog" aria-modal="true" aria-label="목표 정하기" hidden></div>
+<div id="goal-celebrate-bg" class="goal-celebrate-bg" hidden data-act="goal-celebrate-close"></div>
+<div id="goal-celebrate" class="goal-celebrate" role="dialog" aria-modal="true" aria-labelledby="goal-celebrate-title" hidden></div>
 <div id="goal-ask" class="goal-ask" role="status" aria-live="polite" hidden></div>
 
 <!-- 단어 종류와 난이도 (확정 초안 그대로) -->
@@ -1261,7 +1300,7 @@ function defaults() {
     gs: {},                          // 게임 연속 정답 (즐겨찾기 단어만, 이 폰에만 저장)
     qlog: [],                        // 학습 통계 기록 [시각, 카드 id, 결과, 게임, 기기] (아래 '학습 통계')
     qsent: 0, lcur: 0,               // 두 폰 맞추기: 이 폰 기록을 시트에 올린 개수, 시트에서 받아 온 줄 수
-    kv: { goal: { v: 0, t: 0 }, goalAsk: { v: 0, t: 0 } }, // 목표(본 단어 몇 개)·목표 띠를 띄웠는지 — 두 폰이 같이 씀
+    kv: { goal: { v: 0, t: 0 }, goalAsk: { v: 0, t: 0 }, goalDone: { v: 0, t: 0 } }, // 목표·목표 띠·달성 축하 표시 기록 — 두 폰이 같이 씀
   };
 }
 let state = defaults();
@@ -1329,7 +1368,10 @@ function seeSoon(id) {
 }
 function markSeen(id) {
   const it = touch(id);
-  if (!it.s) { it.s = now(); changed(); askGoalSoon(); }
+  if (!it.s) {
+    it.s = now(); changed();
+    if (!checkGoalAchievement()) askGoalSoon();
+  }
   if (state.feed.round > 1) state.feed.roundSeen[id] = 1;
   markActive();
 }
@@ -3351,6 +3393,93 @@ function delGoal() {
   closeGoalDlg(); renderStats();
   toast('목표를 지웠어');
 }
+function goalBookArt() {
+  return `<svg viewBox="0 0 280 178" role="img" aria-label="월계수와 펼쳐진 책 그림">
+    <defs><linearGradient id="gc-book" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffafa"/><stop offset="1" stop-color="#f4dfe2"/></linearGradient><linearGradient id="gc-leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9b9bd"/><stop offset="1" stop-color="#c77d8b"/></linearGradient></defs>
+    <g fill="none" stroke="url(#gc-leaf)" stroke-width="2.4" stroke-linecap="round">
+      <path d="M48 145C25 117 28 78 66 43M232 145c23-28 20-67-18-102"/>
+      <path d="M48 132l-18-7m20-4-17-13m23 1-12-17m19 3-7-18m15 6-2-18M232 132l18-7m-20-4 17-13m-23 1 12-17m-19 3 7-18m-15 6 2-18"/>
+    </g>
+    <g fill="#e9b9bd" opacity=".9"><ellipse cx="36" cy="124" rx="8" ry="3.5" transform="rotate(24 36 124)"/><ellipse cx="42" cy="108" rx="8" ry="3.5" transform="rotate(42 42 108)"/><ellipse cx="54" cy="91" rx="8" ry="3.5" transform="rotate(58 54 91)"/><ellipse cx="65" cy="73" rx="8" ry="3.5" transform="rotate(70 65 73)"/><ellipse cx="244" cy="124" rx="8" ry="3.5" transform="rotate(-24 244 124)"/><ellipse cx="238" cy="108" rx="8" ry="3.5" transform="rotate(-42 238 108)"/><ellipse cx="226" cy="91" rx="8" ry="3.5" transform="rotate(-58 226 91)"/><ellipse cx="215" cy="73" rx="8" ry="3.5" transform="rotate(-70 215 73)"/></g>
+    <g fill="#d69aa4"><path d="M140 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M111 35l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".7"/><path d="M170 37l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".7"/></g>
+    <g transform="translate(73 68)">
+      <path d="M8 10c23-7 43-3 59 8 16-11 36-15 59-8v66c-24-7-44-4-59 9C52 72 32 69 8 76z" fill="url(#gc-book)" stroke="#c77d8b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M67 18v67M18 22c16-4 29-2 41 4m-41 8c16-4 29-2 41 4m-41 8c16-4 29-2 41 4m-41 8c16-4 29-2 41 4m19-28c13-6 26-8 41-4m-41 20c13-6 26-8 41-4m-41 20c13-6 26-8 41-4" fill="none" stroke="#e5bdc2" stroke-width="2" stroke-linecap="round"/>
+      <path d="M8 10v66m118-66v66" fill="none" stroke="#b96e7c" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>`;
+}
+function goalCheckArt() {
+  return `<svg viewBox="0 0 280 178" role="img" aria-label="완료 체크 표시와 반짝이는 장식">
+    <defs><radialGradient id="gc-check" cx="38%" cy="28%" r="72%"><stop stop-color="#f6dfe2"/><stop offset="1" stop-color="#c77d8b"/></radialGradient></defs>
+    <ellipse cx="140" cy="91" rx="119" ry="24" transform="rotate(-13 140 91)" fill="none" stroke="#e6b8bd" stroke-width="1.8"/>
+    <g fill="#d8a0a6"><path d="M37 42l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/><path d="M225 20l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/><path d="M238 113l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z"/><path d="M59 113l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".7"/></g>
+    <circle cx="140" cy="88" r="70" fill="#fff" opacity=".58"/><circle cx="140" cy="88" r="61" fill="url(#gc-check)" stroke="#fff7f7" stroke-width="7"/>
+    <path d="M112 89l19 19 39-43" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+function closeGoalCelebrate() {
+  const box = $('#goal-celebrate'), bg = $('#goal-celebrate-bg');
+  if (box.hidden) return;
+  box.classList.add('out');
+  bg.hidden = true;
+  setTimeout(() => { box.hidden = true; box.classList.remove('out'); }, 210);
+}
+function renderGoalCelebrateNext(n) {
+  const seen = seenStats(0).seen, goal = goalN(), pct = goal ? Math.min(100, Math.floor(seen * 100 / goal)) : 0;
+  const box = $('#goal-celebrate');
+  box.innerHTML = `<button class="gc-close" type="button" data-act="goal-celebrate-close" aria-label="닫기">×</button>
+    <div class="gc-art">${goalCheckArt()}</div>
+    <h2 id="goal-celebrate-title">다음 목표 설정 완료!</h2>
+    <p class="gc-lead">다음 목표를 <strong>${goal.toLocaleString()}개</strong>로 정했어요.</p>
+    <p class="gc-sub">증가한 단어 목표도 꾸준히 달성해봐요.</p>
+    <div class="gc-progress-card"><div class="gc-progress-head"><span class="gc-flag">⚑</span><span>새로운 학습 목표</span></div>
+      <div class="gc-progress-numbers"><strong>${Math.min(seen,goal).toLocaleString()}</strong> / ${goal.toLocaleString()}개&nbsp; (${pct}%)</div>
+      <div class="gc-progress-track"><i style="width:${pct}%"></i></div>
+    </div>
+    <button class="gc-continue" type="button" data-act="goal-celebrate-close">단어 이어 보기&nbsp; ›</button>`;
+  box.hidden = false;
+  $('#goal-celebrate-bg').hidden = false;
+}
+function chooseNextGoal(n) {
+  if (!n) return;
+  state.kv.goal = { v: n, t: now() };
+  state.kv.goalDone = { v: 0, t: now() };
+  changed();
+  if (st) renderStats();
+  renderGoalCelebrateNext(n);
+}
+function showGoalCelebrate() {
+  const g = goalN(), seen = seenStats(0).seen, started = +(state.kv.goal.t || 0);
+  const days = Math.max(1, Math.floor((now() - (started || now())) / DAY_MS));
+  const startDate = new Date(started || now());
+  const avg = Math.round(g / days);
+  const opts = goalOpts(seen).filter(n => n > g).slice(0,3);
+  const box = $('#goal-celebrate');
+  box.innerHTML = `<button class="gc-close" type="button" data-act="goal-celebrate-close" aria-label="닫기">×</button>
+    <div class="gc-art">${goalBookArt()}</div>
+    <h2 id="goal-celebrate-title">목표 달성!</h2>
+    <p class="gc-lead">목표했던 <strong>${g.toLocaleString()}개</strong>를 다 봤어요.</p>
+    <p class="gc-sub">${startDate.getMonth()+1}월 ${startDate.getDate()}일에 정하고 ${days}일 걸렸어요.<br>하루에 평균 ${avg.toLocaleString()}개씩 봤어요.</p>
+    <section class="gc-next"><div class="gc-next-title"><span class="gc-bars"><i></i><i></i><i></i></span>다음 목표를 정해 볼까요?</div>
+      <div class="gc-options">${opts.map(n=>`<button type="button" data-act="goal-next-select" data-n="${n}">${n.toLocaleString()}개</button>`).join('')}</div>
+      <button class="gc-later" type="button" data-act="goal-celebrate-close">나중에 정할게요</button>
+    </section>`;
+  box.classList.remove('out');
+  box.hidden = false;
+  $('#goal-celebrate-bg').hidden = false;
+}
+function checkGoalAchievement() {
+  const g = goalN();
+  if (!g || $('#goal-celebrate') && !$('#goal-celebrate').hidden) return false;
+  const seen = seenStats(0).seen;
+  if (seen < g || +state.kv.goalDone?.v === g) return false;
+  state.kv.goalDone = { v: g, t: now() };
+  changed();
+  showGoalCelebrate();
+  return true;
+}
+
 /* ---- 목표 권하는 띠: 본 단어가 200개를 넘으면 위에 딱 한 번 (12초 뒤 저절로 사라짐) ---- */
 const GOAL_ASK_AT = 200;
 let gaTimer = null, gaSoon = null;
@@ -3742,6 +3871,8 @@ document.addEventListener('click', e => {
     case 'goal-save': saveGoal(); break;
     case 'goal-del': delGoal(); break;
     case 'goal-close': closeGoalDlg(); break;
+    case 'goal-next-select': chooseNextGoal(+a.dataset.n); break;
+    case 'goal-celebrate-close': closeGoalCelebrate(); break;
     case 'ga-yes': hideGoalAsk(); openGoalDlg(); break;
     case 'ga-no': hideGoalAsk(); break;
     case 'gdlg-n': if (gdlg) { gdlg.n = +a.dataset.n; state.settings.gcount = Object.assign({}, state.settings.gcount, { [gdlg.game]: gdlg.n }); save(); renderGameDlg(); } break;

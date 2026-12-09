@@ -399,12 +399,12 @@ html[data-theme="dark"] #game{--bad:#E9A08F;--bad-soft:#3A2622}
 #game .blank-q .blank-label{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:2px 12px;border-radius:999px;background:var(--paper2);color:var(--ink2);font-size:.82rem;line-height:1.65;font-weight:700;letter-spacing:0}
 #game .blank-q .blank-info-text{flex:1;min-width:0;color:var(--ink2)}
 #game .gopts.blank-options{gap:8px;margin-top:18px}
-#game .gopts.blank-options .gopt{min-height:52px;border-radius:999px;padding:8px 18px;box-shadow:var(--shadow)}
+#game .gopts.blank-options .gopt{min-height:52px;border-radius:999px;padding:8px 18px;box-shadow:none}
 #game .gopts.blank-options .gopt:active{background:var(--paper2)}
 #game .gopts.blank-options .gopt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 #game .gopts.blank-options .gopt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 #game .gtools.blank-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
-#game .gtools.blank-tools button{min-width:0;min-height:50px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-shadow:var(--shadow)}
+#game .gtools.blank-tools button{min-width:0;min-height:50px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;box-shadow:none}
 #game .gtools.blank-tools button:active{background:var(--paper2)}
 #game .gtools.blank-tools button:only-child{grid-column:1 / -1;justify-self:center;width:min(100%,260px)}
 #game .gtools.blank-tools button svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -757,7 +757,7 @@ html[data-theme="dark"] .goal-celebrate{box-shadow:0 20px 56px rgba(0,0,0,.5)}
 .goal-celebrate .gc-progress-track{height:8px;border-radius:999px;background:var(--accent-soft);overflow:hidden}
 .goal-celebrate .gc-progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#BFA685,var(--gc-bronze));box-shadow:0 1px 3px rgba(120,96,66,.18)}
 .goal-celebrate .gc-encourage{margin:9px 0 0;color:var(--ink3);font-size:.83rem;line-height:1.55}
-.goal-celebrate .gc-continue{width:min(100%,280px);min-height:49px;margin:18px auto 0;padding:0 22px;border-radius:999px;background:var(--gc-btn);box-shadow:0 7px 16px rgba(60,46,34,.16);color:#FFFDF8;font-size:.96rem;font-weight:750;letter-spacing:-.02em}
+.goal-celebrate .gc-continue{width:min(100%,280px);min-height:49px;margin:18px auto 0;padding:0 22px;border-radius:999px;background:var(--gc-btn);box-shadow:none;color:#FFFDF8;font-size:.96rem;font-weight:750;letter-spacing:-.02em}
 .goal-celebrate .gc-continue:active{transform:translateY(1px);filter:brightness(.98)}
 @media(max-width:390px){.goal-celebrate{width:calc(100% - 40px);padding:24px 17px 17px;border-radius:26px;max-height:80dvh}.goal-celebrate .gc-art{height:108px}.goal-celebrate .gc-art .gc-book-art{width:min(100%,204px);height:108px}.goal-celebrate .gc-art-check{height:138px}.goal-celebrate .gc-art .gc-check-art{width:min(100%,224px);height:138px}.goal-celebrate h2{font-size:1.62rem}.goal-celebrate .gc-next{padding:12px 10px 10px}.goal-celebrate .gc-options{gap:6px}.goal-celebrate .gc-options button{font-size:.88rem;min-height:43px}}
 @media(prefers-reduced-motion:reduce){.goal-celebrate,.goal-celebrate-bg,.goal-celebrate.out{animation:none}}
@@ -810,7 +810,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .card{border-radius:24px;border-color:color-mix(in srgb,var(--line) 84%,var(--accent));box-shadow:var(--shadow)}
 .hw{font-weight:720;letter-spacing:-.035em}
 .pairbox{border:1px solid color-mix(in srgb,var(--c5) 28%,var(--line));background:color-mix(in srgb,var(--c5) 5%,var(--paper))}
-.btn{box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 15%,transparent);transition:transform .16s ease,background-color .16s ease,box-shadow .16s ease}
+/* 버튼 그림자 없앰 (1.43.0, 민지: 버튼 뒤 그림자가 번져 보임) — 흰 버튼·색 버튼 전부. 떠 있는 ↑↓ 버튼·고른 칸 표시·스위치 손잡이는 그대로 */
+.btn{box-shadow:none;transition:transform .16s ease,background-color .16s ease}
 .btn:active{transform:translateY(1px);box-shadow:none}
 .cchip,.seg,.gcard,.group,.litem,.mrow,.st-card{transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
 #tabs button.on{color:var(--accent-ink)}
@@ -951,11 +952,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .home-stats{margin:0 0 16px}
 .home-shortcuts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:11px 0 22px}
 .home-shortcut{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--paper) 68%,transparent)}
-.home-shortcut strong{display:block;margin-top:2px;font-size:.88rem;line-height:1.35}
-.home-shortcut p{margin:3px 0 0;color:var(--ink3);font-size:.7rem}
+.home-shortcut strong{display:block;margin-top:2px;font-size:.94rem;line-height:1.35}
+.home-shortcut p{margin:3px 0 0;color:var(--ink3);font-size:.76rem}
 .home-shortcut .btn{flex:none}
 .home-shortcut[hidden]{display:none}
-.home-game-prog{margin-left:7px;font-size:.72rem;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums}
+/* 이어서 보기·게임 이어서 하기 글씨 1씩 크게 (1.43.0, 민지: 다른 글씨보다 작아 보임 — 작은 제목·단어·설명·진행 숫자. 버튼은 그대로) */
+.home-shortcut .home-eyebrow{font-size:.78rem}
+.home-game-prog{margin-left:7px;font-size:.78rem;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums}
 .home-category-section{margin:2px 0 0}
 .home-help{padding:4px 0;background:none;border:0;color:var(--ink3);font-size:.74rem;text-decoration:underline;text-underline-offset:3px}
 .home-cats{display:flex;flex-wrap:wrap;gap:7px}
@@ -1089,6 +1092,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #v-hist .vstat{grid-column:3}
 .fav-find input#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 .btn.flat{box-shadow:none}
+/* 초기화 (1.43.0~): 지우는 버튼은 붉은 글씨, 확인 창의 지우기 버튼은 붉은 바탕 (게임 오답 색과 같음) */
+:root{--danger:#B5523F}
+html[data-theme="dark"]{--danger:#E9A08F}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]){--danger:#E9A08F}}
+.btn.danger{background:var(--danger);color:var(--on-accent)}
+.btn.ghost.danger{background:var(--paper);color:var(--danger)}
+.btn.ghost.danger:disabled{color:var(--ink3)}
+.gc-ic.rs-ic{background:color-mix(in srgb,var(--danger) 12%,var(--paper));color:var(--danger)}
+.reset-group .rs,#rdlg .gdlg-q,#rdlg .gdlg-note{word-break:keep-all} /* 낱말 중간에서 줄이 안 바뀌게 ('시작돼 / 요' 같은 것) */
 </style>
 </head>
 <body>
@@ -1278,6 +1290,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <div id="gdlg" class="gdlg" role="dialog" aria-modal="true" aria-label="게임 시작" hidden></div>
 <div id="sdlg-bg" class="gdlg-bg" hidden data-act="goal-close"></div>
 <div id="sdlg" class="gdlg" role="dialog" aria-modal="true" aria-label="목표 정하기" hidden></div>
+<div id="rdlg-bg" class="gdlg-bg" hidden data-act="reset-close"></div>
+<div id="rdlg" class="gdlg" role="dialog" aria-modal="true" aria-label="초기화" hidden></div>
 <div id="goal-celebrate-bg" class="goal-celebrate-bg" hidden data-act="goal-celebrate-close"></div>
 <div id="goal-celebrate" class="goal-celebrate" role="dialog" aria-modal="true" aria-labelledby="goal-celebrate-title" hidden></div>
 <div id="goal-ask" class="goal-ask" role="status" aria-live="polite" hidden></div>
@@ -1306,7 +1320,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.42.0';
+const APP_VERSION = '1.43.0';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -1339,7 +1353,7 @@ function defaults() {
     gs: {},                          // 게임 연속 정답 (즐겨찾기 단어만, 이 폰에만 저장)
     qlog: [],                        // 학습 통계 기록 [시각, 카드 id, 결과, 게임, 기기] (아래 '학습 통계')
     qsent: 0, lcur: 0,               // 두 폰 맞추기: 이 폰 기록을 시트에 올린 개수, 시트에서 받아 온 줄 수
-    kv: { goal: { v: 0, t: 0 }, goalAsk: { v: 0, t: 0 }, goalDone: { v: 0, t: 0 }, goalHit: { v: 0, t: 0 }, goalLog: { v: [], t: 0 } }, // 목표·목표 띠·달성 축하 표시·이룬 때(그날 한 줄)·이룬 목표 우표 기록 — 두 폰이 같이 씀
+    kv: { goal: { v: 0, t: 0 }, goalAsk: { v: 0, t: 0 }, goalDone: { v: 0, t: 0 }, goalHit: { v: 0, t: 0 }, goalLog: { v: [], t: 0 }, rsSeen: { v: 0, t: 0 }, rsLog: { v: 0, t: 0 }, rsGoal: { v: 0, t: 0 } }, // 목표·목표 띠·달성 축하 표시·이룬 때(그날 한 줄)·이룬 목표 우표 기록·초기화한 시각(1.43.0~) — 두 폰이 같이 씀
   };
 }
 let state = defaults();
@@ -3067,6 +3081,13 @@ function renderSet() {
     <div class="row"><div class="rt">백업 불러오기<div class="rs">지금 기록과 합쳐서 불러와</div></div><label class="btn ghost sm">불러오기<input type="file" accept="application/json,.json" data-set="import" class="vh"></label></div>
     <div class="row"><div class="rt">처음부터 한 바퀴 더<div class="rs">아는 단어만 빼고 다시 섞어서 보여 줘</div></div><button class="btn ghost sm" data-act="new-round">다시 돌기</button></div>
   </div>`;
+  const rc = resetCounts(); // 초기화 (1.43.0~): 지울 게 없으면 버튼을 흐리게
+  h += `<div class="group reset-group"><h3>초기화</h3>
+    <div class="row"><div class="rt">즐겨찾기 비우기<div class="rs">복습 중·외운 단어를 모두 지워요</div></div><button class="btn ghost sm danger" data-act="reset-fav"${rc.fav ? '' : ' disabled'}>비우기</button></div>
+    <div class="row"><div class="rt">본 단어 기록 지우기<div class="rs">기록 탭과 '지금까지 본 단어'가 0부터 다시 시작돼요</div></div><button class="btn ghost sm danger" data-act="reset-seen"${rc.seen ? '' : ' disabled'}>지우기</button></div>
+    <div class="row"><div class="rt">메모 지우기<div class="rs">단어 카드에 남긴 메모를 모두 지워요</div></div><button class="btn ghost sm danger" data-act="reset-memo"${rc.memo ? '' : ' disabled'}>지우기</button></div>
+    <div class="row"><div class="rt">전부 지우기<div class="rs">즐겨찾기·본 단어·메모·아는 단어·게임 기록·목표를 모두 지워요</div></div><button class="btn ghost sm danger" data-act="reset-all"${rc.any ? '' : ' disabled'}>초기화</button></div>
+  </div>`;
   h += `<div class="group"><h3>정보</h3>
     <div class="row" style="display:block"><div class="rs">민지의 단어장 ${APP_VERSION} · 단어 ${CARDS.length.toLocaleString()}개${memoryOnly ? ' · <span class="err">이 브라우저에선 저장이 안 돼</span>' : ''}<br>
     뜻·예문: 국립국어원 「표준국어대사전」(2026년 6월판, CC BY-SA 2.0 KR)<br>
@@ -3115,13 +3136,122 @@ function importBackup(file) {
       const data = JSON.parse(r.result);
       if (data.app !== 'mj-vocab' || !data.items) throw new Error('형식');
       let n = 0;
-      for (const [id, v] of Object.entries(data.items)) { state.items[id] = mergeItem(state.items[id] || {}, v); n++; }
+      takeResets(data.kv); // 1.43.0~: 초기화한 시각 전 기록은 백업에서도 안 되살림
+      for (const [id, v] of Object.entries(data.items)) { state.items[id] = mergeItem(state.items[id] || {}, cleanIn(v)); n++; }
       if (Array.isArray(data.qlog)) mergeLog(data.qlog.map(e => [e[4], e[0], e[1], e[2], e[3]]));
-      mergeKv(data.kv);
+      mergeKv(data.kv); applyResets();
       moveIds(); changed(); refreshViews(); loadGone(); toast(`백업에서 ${n}개 기록을 합쳤어.`, null, 'check');
     } catch (e) { toast('이 파일은 단어장 백업이 아니야.', null, 'warn'); }
   };
   r.readAsText(file);
+}
+
+/* ================= 초기화 (1.43.0~) =================
+   설정 > 초기화: 즐겨찾기 비우기 · 본 단어 기록 지우기 · 메모 지우기 · 전부 지우기 (지우기 전에 확인 창)
+   지운 것도 두 폰 맞추기로 다른 폰·시트에 그대로 가게:
+   · 즐겨찾기·아는 단어·메모: 값을 비우고 바꾼 시각을 지금으로 → '나중에 바꾼 쪽이 이김' 규칙이라 시트·다른 폰도 비워짐
+   · 본 단어(s)·게임 기록(qlog)·이룬 목표 우표(goalLog)는 합치기만 하는 기록이라, 지운 시각을 kv에 남김(rsSeen·rsLog·rsGoal)
+     → 그 시각까지의 기록은 시트·다른 폰·백업 어디서 받아도 버림. 시트에 남은 본 단어는 Code.gs(1.43.0~)가 rsSeen을 보고 지움 */
+const IC_TRASH = svgI('<path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.8 12.1a1.6 1.6 0 0 0 1.6 1.4h6.2a1.6 1.6 0 0 0 1.6-1.4L17.5 7M10 11v5.5M14 11v5.5"/>');
+const RESET_INFO = {
+  fav: { title: '즐겨찾기 비우기', q: '즐겨찾기를 모두 지울까요?', go: '비우기', done: '즐겨찾기를 모두 지웠어요.' },
+  seen: { title: '본 단어 기록 지우기', q: '본 단어 기록을 모두 지울까요?', keep: '즐겨찾기와 메모는 그대로예요.', go: '지우기', done: '본 단어 기록을 모두 지웠어요.' },
+  memo: { title: '메모 지우기', q: '메모를 모두 지울까요?', go: '지우기', done: '메모를 모두 지웠어요.' },
+  all: { title: '전부 지우기', q: '모든 기록을 지우고 처음부터 시작할까요?', keep: '화면 색·글씨 크기 같은 설정과 두 폰 맞추기 연결은 그대로예요.', go: '초기화', done: '모든 기록을 지웠어요.' },
+};
+function resetAt(k) { return +(state.kv[k] && state.kv[k].v) || 0; }
+function cleanIn(v) { const rs = resetAt('rsSeen'); if (rs && v && +v.s && +v.s <= rs) { v = Object.assign({}, v); delete v.s; } return v; } // 받은 기록에서 지운 시각 전 본 단어는 뺌
+function applyResets() { // 지운 시각까지의 기록을 이 폰에서 버림 (버린 게 있으면 true)
+  let n = 0;
+  const rs = resetAt('rsSeen'), rl = resetAt('rsLog'), rg = resetAt('rsGoal');
+  if (rs) for (const it of Object.values(state.items)) if (it.s && +it.s <= rs) { delete it.s; n++; }
+  if (rl) {
+    const kept = state.qlog.filter(e => +e[0] > rl);
+    if (kept.length !== state.qlog.length) {
+      const gone = state.qlog.filter(e => e[4] === DEV).length - kept.filter(e => e[4] === DEV).length;
+      state.qlog = kept; state.qsent = Math.max(0, (+state.qsent || 0) - gone); // 이 폰 줄 중 시트에 올린 개수도 지운 만큼 빼야 새 줄이 올라감
+      qkeys = null; actDay = 0; n++;
+    }
+  }
+  if (rg && state.kv.goalLog && Array.isArray(state.kv.goalLog.v)) {
+    const v = state.kv.goalLog.v.filter(g => +g[1] > rg);
+    if (v.length !== state.kv.goalLog.v.length) { state.kv.goalLog = { v, t: state.kv.goalLog.t }; n++; }
+  }
+  return n > 0;
+}
+function takeResets(kv) { // 시트·백업에서 온 초기화 시각이 더 나중이면 받아서 이 폰에도 바로 적용 (합치기 전에 — 지운 기록과 섞이지 않게)
+  if (!kv || typeof kv !== 'object') return;
+  let got = false;
+  for (const k of ['rsSeen', 'rsLog', 'rsGoal']) {
+    const v = kv[k];
+    if (v && +v.t > (+(state.kv[k] && state.kv[k].t) || 0)) { state.kv[k] = { v: +v.v || 0, t: +v.t }; got = true; }
+  }
+  if (got) applyResets();
+}
+function resetCounts() {
+  const c = { f1: 0, f2: 0, seen: 0, memo: 0, known: 0 };
+  for (const [id, it] of Object.entries(state.items)) {
+    if (!BY_ID.has(+id)) continue;
+    if (it.f === 1) c.f1++; else if (it.f === 2) c.f2++;
+    if (it.s) c.seen++;
+    if (it.m) c.memo++;
+    if (it.k) c.known++;
+  }
+  c.fav = c.f1 + c.f2;
+  c.any = c.fav + c.seen + c.memo + c.known + state.qlog.length + (goalN() ? 1 : 0) + state.kv.goalLog.v.length;
+  return c;
+}
+let rsWhat = null;
+function openResetDlg(what) {
+  if (!RESET_INFO[what]) return;
+  rsWhat = what; renderResetDlg();
+  const box = $('#rdlg'), bg = $('#rdlg-bg');
+  box.classList.remove('out', 'go'); bg.classList.remove('out', 'go');
+  bg.hidden = false; box.hidden = false;
+}
+function renderResetDlg() {
+  const I = RESET_INFO[rsWhat], c = resetCounts();
+  const sub = { fav: `복습 중 ${c.f1.toLocaleString()}개 · 외운 단어 ${c.f2.toLocaleString()}개`, seen: `본 단어 ${c.seen.toLocaleString()}개`, memo: `메모 ${c.memo.toLocaleString()}개`, all: '즐겨찾기·본 단어·메모·아는 단어·게임 기록·목표' }[rsWhat];
+  const note = (I.keep ? I.keep + ' ' : '') + (state.sync.url ? '다른 폰에서도 같이 지워지고, 되돌릴 수 없어요.' : '지운 뒤에는 되돌릴 수 없어요.');
+  $('#rdlg').innerHTML = `<div class="gdlg-top"><span class="gc-ic rs-ic">${IC_TRASH}</span><span class="gc-tx"><b>${I.title}</b><span>${sub}</span></span></div>
+    <div class="gdlg-q">${I.q}</div><div class="gdlg-note">${note}</div>
+    <div class="gdlg-btns"><button type="button" class="btn ghost" data-act="reset-close">취소</button><button type="button" class="btn danger" data-act="reset-go">${I.go}</button></div>`;
+}
+function closeResetDlg(how) {
+  rsWhat = null;
+  const box = $('#rdlg'), bg = $('#rdlg-bg');
+  if (box.hidden) return;
+  const clean = () => { box.classList.remove('out', 'go'); bg.classList.remove('out', 'go'); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.hidden = bg.hidden = true; clean(); return; }
+  if (box.classList.contains('out') || box.classList.contains('go')) return;
+  const c = how === 'go' ? 'go' : 'out';
+  box.classList.add(c); bg.classList.add(c);
+  let tm = 0;
+  const done = () => { clearTimeout(tm); box.removeEventListener('animationend', onEnd); if (rsWhat) return; box.hidden = bg.hidden = true; clean(); };
+  const onEnd = e => { if (e.target === box) done(); };
+  box.addEventListener('animationend', onEnd);
+  tm = setTimeout(done, 450);
+}
+function doReset() {
+  const what = rsWhat; if (!what) return;
+  const t = now();
+  for (const it of Object.values(state.items)) {
+    if ((what === 'fav' || what === 'all') && it.f) { it.f = 0; it.ft = t; }
+    if ((what === 'memo' || what === 'all') && it.m) { it.m = ''; it.mt = t; }
+    if (what === 'all' && it.k) { it.k = 0; it.kt = t; }
+  }
+  if (what === 'fav' || what === 'all') state.gs = {}; // 즐겨찾기 단어 게임 연속 정답 (이 폰만)
+  if (what === 'seen' || what === 'all') state.kv.rsSeen = { v: t, t };
+  if (what === 'all') {
+    state.kv.rsLog = { v: t, t }; state.kv.rsGoal = { v: t, t };
+    for (const k of ['goal', 'goalDone', 'goalHit']) state.kv[k] = { v: 0, t };
+    state.kv.goalLog = { v: [], t };
+    delete state.gsave; // 하다 만 게임 (이 폰만)
+    try { localStorage.removeItem('mj-vocab-recseen'); } catch (e) {}
+  }
+  applyResets(); closeResetDlg('go');
+  changed(); saveNow(); refreshViews();
+  toast(RESET_INFO[what].done, null, 'check');
 }
 
 /* ================= 두 폰 맞추기 ================= */
@@ -3170,13 +3300,19 @@ async function syncNow() {
     const res = await fetch(sy.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: sy.key, items, log, lcur: +state.lcur || 0, kv: state.kv }) });
     const data = await res.json();
     if (!data.ok) throw new Error(data.error === 'key' ? '비밀 키가 맞지 않아' : (data.error || '시트에서 오류가 났어'));
+    takeResets(data.kv); // 1.43.0~: 다른 폰에서 초기화했으면 그 시각부터 받아 이 폰 기록에 먼저 적용
     for (const [id, v] of Object.entries(data.items || {})) {
-      const m = mergeItem(state.items[id] || {}, v);
+      const m = mergeItem(state.items[id] || {}, cleanIn(v));
       delete m.w;
       state.items[id] = m;
     }
-    if (Array.isArray(data.log)) { mergeLog(data.log); state.qsent = mine.length; state.lcur = +data.lcount || 0; } // 통계를 아는 Code.gs(1.18.0~)일 때만
+    if (Array.isArray(data.log)) { // 통계를 아는 Code.gs(1.18.0~)일 때만
+      mergeLog(data.log);
+      const left = new Set(state.qlog); state.qsent = mine.filter(e => left.has(e)).length; // 1.43.0~: 이번에 올린 줄 중 초기화로 지운 줄은 빼고 셈 (안 그러면 새 줄이 안 올라감)
+      state.lcur = +data.lcount || 0;
+    }
     if (mergeKv(data.kv)) syncAgain = true; // 합친 우표 기록을 서버에도
+    applyResets();
     if (moveIds()) syncAgain = true; // 예전 번호 기록이 다른 폰에서 들어왔으면 옮긴 걸 다시 올림
     sy.last = now(); sy.err = ''; ok = true;
     saveNow();
@@ -3220,11 +3356,12 @@ function markActive() { // 카드를 본 날: 이 폰에서 오늘 남긴 기록
   logQ(0, 9, '');
 }
 function mergeLog(rows) { // 시트·백업에서 온 줄 [기기, 시각, id, 결과, 게임] → 없는 것만 더함
-  const ks = qkeySet(); let n = 0;
+  const ks = qkeySet(), rl = resetAt('rsLog'); let n = 0;
   for (const r of rows || []) {
     if (!Array.isArray(r)) continue;
     const e = [+r[1] || 0, +r[2] || 0, +r[3], String(r[4] || ''), String(r[0] || '')];
     if (!e[0] || !e[4] || ![0, 1, 2, 9].includes(e[2])) continue;
+    if (rl && e[0] <= rl) continue; // 1.43.0~: 초기화 전 줄은 버림
     const k = qkey(e); if (ks.has(k)) continue;
     ks.add(k); state.qlog.push(e); n++;
   }
@@ -3233,12 +3370,13 @@ function mergeLog(rows) { // 시트·백업에서 온 줄 [기기, 시각, id, �
 function mergeKv(kv) {
   if (!kv || typeof kv !== 'object') return false;
   let up = false;
+  const rg = Math.max(resetAt('rsGoal'), +(kv.rsGoal && kv.rsGoal.v) || 0), keep = g => !rg || +g[1] > rg; // 1.43.0~: 초기화 전에 이룬 우표는 버림
   for (const k of Object.keys(state.kv)) {
     const v = kv[k];
     if (k === 'goalLog') { // 우표 기록은 합침 — 어느 폰에서 이룬 목표도 안 잃게
       if (v && Array.isArray(v.v)) {
-        const S = JSON.stringify, mine = mergeGoalLog(state.kv.goalLog.v, []), theirs = mergeGoalLog(v.v, []), u = mergeGoalLog(mine, theirs);
-        if (S(u) !== S(theirs)) { state.kv.goalLog = { v: u, t: now() }; up = true; } // 서버에 없는 게 있으면 다시 올림
+        const S = JSON.stringify, mine = mergeGoalLog(state.kv.goalLog.v.filter(keep), []), all = mergeGoalLog(v.v, []), theirs = all.filter(keep), u = mergeGoalLog(mine, theirs);
+        if (S(u) !== S(all)) { state.kv.goalLog = { v: u, t: now() }; up = true; } // 서버에 없는 게 있거나 초기화 전 우표가 남아 있으면 다시 올림
         else if (S(u) !== S(mine) || +v.t > (+state.kv.goalLog.t || 0)) state.kv.goalLog = { v: u, t: Math.max(+v.t || 0, +state.kv.goalLog.t || 0) };
       }
       continue;
@@ -4072,6 +4210,9 @@ document.addEventListener('click', e => {
     case 'unknow': setKnown(id, 0); renderKnownList(); modalStack.pop(); break;
     case 'export': exportBackup(); break;
     case 'new-round': newRound(); break;
+    case 'reset-fav': case 'reset-seen': case 'reset-memo': case 'reset-all': openResetDlg(act.slice(6)); break;
+    case 'reset-close': closeResetDlg(); break;
+    case 'reset-go': doReset(); break;
     case 'go-set': showTab('set'); break;
     case 'set-back': feedMode = 'home'; showTab('feed'); break;
     case 'sync-save': {
@@ -4144,6 +4285,7 @@ document.addEventListener('keydown', e => {
   if (!$('#modal').hidden && e.key === 'Escape') return closeModal();
   if ($('.lvpop') && e.key === 'Escape') { closeLvPop(); const ch = $('#catbar .lvc'); if (ch) ch.focus(); return; }
   if (gdlg && e.key === 'Escape') return closeGameDlg();
+  if (rsWhat && e.key === 'Escape') return closeResetDlg();
   if (gol && e.key === 'Escape') return closeGoalDlg();
   if (gi && !$('#game').hidden && ['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); return skipIntro(); }
   if (!$('#game').hidden && e.key === 'Escape') return closeGame();
@@ -4210,6 +4352,7 @@ async function start() {
   load(); applyLook();
   if (feedMode === 'words') state.settings.view = 'card';  // 그날 처음이면 오늘, 그다음부턴 늘 카드부터
   if (moveIds()) saveNow();
+  if (applyResets()) saveNow(); // 1.43.0~: 초기화한 시각 전 기록이 남아 있으면 버림
   try { await loadData(); loadGone(); }
   catch (e) { $('#card-stage').innerHTML = `<div class="card"><div class="empty"><p>단어를 불러오지 못했어.</p><p class="small">인터넷을 확인하고 다시 열어 줘.</p></div></div>`; $('#home-data-error').hidden = false; $('#home-review-action').disabled = true; return; }
   showTab('feed');

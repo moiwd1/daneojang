@@ -1069,6 +1069,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 :is(#hist-body,#memo-body) > label.search{min-height:46px;box-sizing:border-box;padding:8px 12px;gap:8px;border-radius:12px}
 :is(#hist-body,#memo-body) > label.search input{line-height:24px;padding:0;margin:0}
 :is(#hist-body,#memo-body) > label.search svg{width:18px;height:18px}
+/* ---- 1.41.0 탭 개편: 오늘 머리 통계·톱니, 설정 뒤로, 기록 돋보기(즐겨찾기와 같은 자리·크기), 그림자 없는 버튼 ---- */
+#v-feed .vhome-stat{margin-right:-6px}
+.vback{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink2);margin:-4px 0 -4px -10px}
+.vback svg{width:24px;height:24px}
+#v-set .vhead{justify-content:flex-start;gap:2px}
+#v-hist .vhead{grid-template-columns:1fr auto auto}
+#v-hist .vsearch{grid-column:2;grid-row:1}
+#v-hist .vstat{grid-column:3}
+.fav-find input#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.btn.flat{box-shadow:none}
 </style>
 </head>
 <body>
@@ -1077,12 +1087,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     <!-- 단어 -->
     <section id="v-feed" class="view active" aria-label="단어">
       <div class="vhead">
-        <h2>단어<button class="vinfo" data-act="guide-open" aria-label="단어 종류와 난이도 설명"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.7v.1"/></svg></button></h2>
+        <h2><span class="vtitle">단어</span><button class="vinfo" data-act="guide-open" aria-label="단어 종류와 난이도 설명"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.7v.1"/></svg></button></h2>
         <div class="seg" role="tablist" aria-label="단어 화면">
-          <button data-act="view-home" class="on" aria-selected="true">오늘</button>
-          <button data-act="view-card" aria-selected="false">카드</button>
+          <button data-act="view-card" class="on" aria-selected="true">카드</button>
           <button data-act="view-list" aria-selected="false">목록</button>
         </div>
+        <button class="vstat vhome-stat" data-act="stats-open" aria-label="학습 통계" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 19v-5.5M12 19v-9M17.5 19V5"/></svg></button>
+        <button class="vstat vset" data-act="go-set" aria-label="설정" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       </div>
       <div class="vbody home-body" id="feed-home">
         <label class="search home-search" aria-label="단어와 뜻 검색">
@@ -1144,6 +1155,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         <div class="seg">
           <button data-act="fav-tab-1" class="on">복습 중</button>
           <button data-act="fav-tab-2">외운 단어</button>
+          <button data-act="fav-tab-3">메모</button>
         </div>
         <button class="vsearch" data-act="fav-search" aria-label="즐겨찾기에서 찾기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
         <button class="vstat" data-act="stats-open" aria-label="학습 통계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 19v-5.5M12 19v-9M17.5 19V5"/></svg></button>
@@ -1159,24 +1171,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       <div class="vbody" id="gtab-body"></div>
     </section>
 
-    <!-- 기록 (본 단어 · 메모) -->
+    <!-- 기록 (본 단어, 1.41.0~ 메모는 즐겨찾기로) -->
     <section id="v-hist" class="view" aria-label="기록">
       <div class="vhead">
         <h2>기록</h2>
-        <div class="seg" role="tablist">
-          <button data-act="hist-tab-seen" class="on" aria-selected="true">본 단어</button>
-          <button data-act="hist-tab-memo" aria-selected="false">메모</button>
-        </div>
+        <button class="vsearch" data-act="hist-search" aria-label="본 단어에서 찾기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
         <button class="vstat" data-act="stats-open" aria-label="학습 통계"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 19v-5.5M12 19v-9M17.5 19V5"/></svg></button>
       </div>
-      <div class="vbody" id="memo-body" hidden>
-        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="mq" type="search" placeholder="메모에서 찾기 (단어·내용)" autocomplete="off" enterkeyhint="search"></label>
-        <div id="memo-list"></div>
-      </div>
+      <div class="fav-find hist-find" id="hist-find" hidden><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="본 단어에서 찾기 (단어·한자·풀이)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="본 단어에서 찾기"><button type="button" class="fq-clear hq-clear" data-act="hq-clear" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></label></div>
       <div class="vbody" id="hist-body">
-        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="q" type="search" placeholder="모든 단어에서 찾기 (단어·한자·풀이)" autocomplete="off" enterkeyhint="search"></label>
         <div id="hist-list"></div>
         <div id="hist-more" aria-hidden="true"></div>
       </div>
@@ -1185,7 +1188,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
     <!-- 설정 -->
     <section id="v-set" class="view" aria-label="설정">
-      <div class="vhead"><h2>설정</h2></div>
+      <div class="vhead"><button class="vback" data-act="set-back" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><h2>설정</h2></div>
       <div class="vbody" id="set-body"></div>
     </section>
   </main>
@@ -1195,11 +1198,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       <div class="brand-mark" aria-hidden="true">가</div>
       <div class="brand-copy"><b>민지의 단어장</b><span>국어 어휘 노트</span></div>
     </div>
-    <button data-tab="feed" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h5"/></svg>단어</button>
+    <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.5 10.2 12 4l7.5 6.2V19a1.5 1.5 0 0 1-1.5 1.5h-3.6v-5.6H9.6v5.6H6A1.5 1.5 0 0 1 4.5 19z"/></svg>오늘</button>
+    <button data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h5"/></svg>단어</button>
     <button data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.6 9.7l5.8-.8z"/></svg>즐겨찾기</button>
     <button data-tab="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 7.5h8.8a4.6 4.6 0 0 1 4.5 5.6l-.8 3.6a2.3 2.3 0 0 1-3.9 1.1L14.4 16H9.6l-1.8 1.8a2.3 2.3 0 0 1-3.9-1.1l-.8-3.6a4.6 4.6 0 0 1 4.5-5.6z"/><path d="M8.3 10.6v3.2M6.7 12.2h3.2"/><path d="M15.4 11.2h.01M17.6 13.2h.01" stroke-width="2.4"/></svg>게임</button>
     <button data-tab="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>기록</button>
-    <button data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button>
     <div class="rail-foot"><span class="rail-dot" aria-hidden="true"></span><span>학습 기록은 이 기기에 저장돼요.</span></div>
   </nav>
 </div>
@@ -1293,7 +1296,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.40.1';
+const APP_VERSION = '1.41.0';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -2171,18 +2174,21 @@ function afterMemoChange() {
     if (el) { const top = el.scrollTop; el.innerHTML = cardHTML(BY_ID.get(curId)); el.scrollTop = top; }
     updateActions();
   }
-  if (tab === 'hist' && histTab === 'memo') renderMemos();
+  if (tab === 'fav' && favTab === 3) renderFav();
 }
-function renderMemos() {
-  const q = normalize($('#mq').value);
+/* 즐겨찾기 메모 칸 (1.41.0~, 예전 기록 탭 메모): 메모는 따로따로 칸, 정렬은 즐겨찾기와 같이 (최근 = 메모 고친 때). 찾기는 즐겨찾기 돋보기로 */
+function favMemosHTML(q) {
   const list = [];
   for (const [id, it] of Object.entries(state.items)) if (it.m && BY_ID.has(+id)) list.push([BY_ID.get(+id), it]);
-  list.sort((a, b) => (b[1].mt || 0) - (a[1].mt || 0));
-  const shown = q ? list.filter(([c, it]) => normalize(c.w).includes(q) || normalize(it.m).includes(q)) : list;
-  let h = `<div class="statline">메모 ${list.length}개${q ? ` · ${shown.length}개 찾음` : ''}</div>`;
-  if (!list.length) h += `<div class="empty"><div class="big">${IC_PEN}</div><p>아직 메모가 없어.</p><p class="small">단어 카드에서 '메모'를 누르면 여기 모여.</p></div>`;
-  h += shown.map(([c, it]) => `<div class="mrow"><button data-act="open" data-id="${c.i}"><div class="mtop"><span class="lw">${esc(c.w)}${GONE.has(c.i) ? GONE_TAG : ''}</span><span class="small">${esc(fmtWhen(it.mt || 0))}</span></div><div class="mprev">${esc(it.m)}</div></button></div>`).join('');
-  $('#memo-list').innerHTML = h;
+  const alphabetical = state.settings.favSort === 'abc';
+  if (alphabetical) list.sort((a, b) => a[0].w.localeCompare(b[0].w, 'ko')); else list.sort((a, b) => (b[1].mt || 0) - (a[1].mt || 0));
+  const nq = normalize(q), shown = nq ? list.filter(([c, it]) => normalize(c.w).includes(nq) || normalize(it.m).includes(nq)) : list;
+  let h = `<div class="toolbar"><span class="statline">${nq ? shown.length + '개 찾음' : '메모 ' + list.length + '개'}</span>
+    <details class="shelf-sort"><summary aria-label="메모 정렬, ${alphabetical ? '가나다순' : '최근순'}">${alphabetical ? '가나다순' : '최근순'}</summary>
+    <div class="shelf-options"><button data-act="fsort-recent" aria-pressed="${!alphabetical}">최근순</button><button data-act="fsort-abc" aria-pressed="${alphabetical}">가나다순</button></div></details></div>`;
+  if (!list.length) return h + `<div class="empty"><div class="big">${IC_PEN}</div><p>아직 메모가 없어.</p><p class="small">단어 카드에서 '메모'를 누르면 여기 모여.</p></div>`;
+  if (!shown.length) return h + `<div class="empty fav-none"><p>찾는 메모가 없어요.</p></div>`;
+  return h + shown.map(([c, it]) => `<div class="mrow"><button data-act="open" data-id="${c.i}"><div class="mtop"><span class="lw">${esc(c.w)}${GONE.has(c.i) ? GONE_TAG : ''}</span><span class="small">${esc(fmtWhen(it.mt || 0))}</span></div><div class="mprev">${esc(it.m)}</div></button></div>`).join('');
 }
 
 /* ================= 즐겨찾기 ================= */
@@ -2207,6 +2213,7 @@ function renderFav() {
   const body = $('#fav-body');
   const q = favQuery(), all = favCards(favTab), list = q ? all.filter(c => homeSearchScore(c, q) >= 0) : all;
   $$('[data-act^="fav-tab-"]').forEach(b => b.classList.toggle('on', b.dataset.act === 'fav-tab-' + favTab));
+  if (favTab === 3) { body.innerHTML = favMemosHTML(q); return; }
   let h = favTab === 1 && list.length && !q
     ? `<section class="shelf-hero"><div><small>복습 중인 단어</small><strong>${list.length}개</strong></div><button class="btn" data-act="review-start">복습 시작</button></section>` : '';
   const alphabetical = state.settings.favSort === 'abc';
@@ -2962,7 +2969,7 @@ function dateLabel(ts) {
 }
 function normalize(s) { return String(s || '').replace(/\s/g, '').toLowerCase(); }
 // 기록 탭 찾기도 120개에서 멈추지 않고 내려가면 계속 (모양은 그대로)
-let histHits = [], histShown = 0;
+let histHits = [], histShown = 0, histAll = false;  // 1.41.0~: histAll = '모든 단어에서 보기'를 누름 (찾는 말이 바뀌면 다시 본 단어만)
 function moreHistResults() {
   const out = $('#hist-list');
   if (histShown >= histHits.length || !$('#q').value.trim()) return;
@@ -2971,14 +2978,22 @@ function moreHistResults() {
   histShown += next.length;
   requestAnimationFrame(() => { const m = $('#hist-more'); if (m && histShown < histHits.length && m.getBoundingClientRect().top < innerHeight + 400) moreHistResults(); });
 }
+/* 기록 찾기 (1.41.0~): 즐겨찾기처럼 돋보기로 열고 닫음 (닫으면 지워짐). 본 단어 안에서만 찾고, 없으면 모든 단어로 넘겨 줌 */
+function toggleHistFind(open = $('#hist-find').hidden) {
+  const btn = $('#v-hist .vsearch');
+  $('#hist-find').hidden = !open; btn.classList.toggle('on', open); btn.setAttribute('aria-expanded', String(open));
+  if (open) $('#q').focus({ preventScroll: true }); else { $('#q').value = ''; $('.hq-clear').hidden = true; }
+  histAll = false; renderHist();
+}
 function renderHist() {
   const q = normalize($('#q').value);
   const out = $('#hist-list');
   if (q) {
-    histHits = searchCards($('#q').value); histShown = 0;
+    const all = searchCards($('#q').value), mine = all.filter(c => { const it = item(c.i); return it && it.s; });
+    histHits = histAll ? all : mine; histShown = 0;
     out.innerHTML = histHits.length
-      ? `<div class="statline">${histHits.length}개 찾음</div>`
-      : `<div class="empty"><p>‘${esc($('#q').value)}’ 단어가 없어.</p></div>`;
+      ? `<div class="statline">${histAll ? '모든 단어에서' : '본 단어에서'} ${histHits.length}개 찾음</div>`
+      : `<div class="empty fav-none"><p>본 단어에는 없어요.</p>${all.length ? `<p class="small">모든 단어에는 ${all.length}개 있어요.</p><p><button class="btn ghost flat" data-act="hist-all">모든 단어에서 보기</button></p>` : '<p class="small">모든 단어에도 없어요.</p>'}</div>`;
     moreHistResults();
     return;
   }
@@ -3642,10 +3657,12 @@ const HOME_DAY = 'mj-vocab-home-day';  // 이 폰에서 오늘 화면을 보여 
 function homeDayShown() { try { return +localStorage.getItem(HOME_DAY) === dayKey(now()); } catch (e) { return false; } }
 function markHomeDay() { try { localStorage.setItem(HOME_DAY, String(dayKey(now()))); } catch (e) { /* 저장 못 해도 앱은 그대로 */ } }
 let feedMode = homeDayShown() ? 'words' : 'home';
+// 1.41.0~: 아래 탭 불 — 단어 탭은 오늘/단어로 나뉘고, 설정은 오늘 화면 톱니로 들어가서 오늘에 불
+function tabKey(t) { return t === 'feed' ? (feedMode === 'home' ? 'home' : 'feed') : t === 'set' ? 'home' : t; }
 function showTab(t) {
   tab = t;
   closeLvPop();
-  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tabKey(t)));
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'v-' + t));
   if (t === 'feed') renderFeedArea();
   if (t === 'fav') renderFav();
@@ -3683,19 +3700,13 @@ function scrollList(where) {
   const el = listScroller(); if (!el) return;
   el.scrollTo({ top: where === 'top' ? 0 : el.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
-['fav-body', 'hist-body', 'memo-body'].forEach(id => {
+['fav-body', 'hist-body'].forEach(id => {
   const el = $('#' + id); if (!el) return;
   el.addEventListener('scroll', updScrollBtnsSoon, { passive: true });
   new MutationObserver(updScrollBtnsSoon).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
 });
 window.addEventListener('resize', updScrollBtnsSoon);
-let histTab = 'seen';
-function renderHistArea() {
-  $$('[data-act^="hist-tab-"]').forEach(b => { const on = b.dataset.act === 'hist-tab-' + histTab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-  $('#hist-body').hidden = histTab !== 'seen';
-  $('#memo-body').hidden = histTab !== 'memo';
-  if (histTab === 'memo') renderMemos(); else renderHist();
-}
+function renderHistArea() { renderHist(); }  // 1.41.0~: 기록엔 본 단어만
 function renderCatbar() {
   const cats = state.settings.cats, all = cats.every(Boolean);
   const el = $('#catbar'); if (!el) return;
@@ -3734,15 +3745,17 @@ function tapCat(i) {
 }
 // 단어 탭에서 아래 단어 아이콘을 또 누르면 오늘 → 카드 → 목록 → 오늘 (위 오늘·카드·목록 버튼과 같은 일)
 function cycleFeedView() {
-  if (feedMode === 'home') { feedMode = 'words'; state.settings.view = 'card'; }
-  else if (state.settings.view === 'card') state.settings.view = 'list';
-  else feedMode = 'home';
+  feedMode = 'words'; state.settings.view = state.settings.view === 'card' ? 'list' : 'card';  // 1.41.0~: 단어 탭을 또 누르면 카드 ↔ 목록 (오늘은 따로 탭)
   save(); renderFeedArea();
 }
 function renderFeedArea() {
   renderCatbar();
   const home = feedMode === 'home';
   const list = state.settings.view === 'list';
+  $('#v-feed .vtitle').textContent = home ? '오늘' : '단어';  // 1.41.0~: 오늘 머리 = 제목 + 통계·톱니 / 단어 머리 = 제목 + ⓘ + 카드·목록
+  $('#v-feed .vinfo').hidden = home; $('#v-feed .vhead .seg').hidden = home;
+  $('#v-feed .vhome-stat').hidden = !home; $('#v-feed .vset').hidden = !home;
+  if (tab === 'feed') $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tabKey('feed')));
   $('#feed-home').hidden = !home; $('#feed-main').hidden = home;
   $('#feed-wrap').hidden = list; $('#list-wrap').hidden = !list;
   $$('[data-act="view-home"],[data-act="view-card"],[data-act="view-list"]').forEach(b => {
@@ -3756,7 +3769,7 @@ function renderFeedArea() {
 function refreshViews(fromSync) {
   if (!$('#game').hidden) syncGameStars();
   if (tab === 'fav') renderFav();
-  if (tab === 'hist') { if (histTab === 'memo') renderMemos(); else renderHist(); }
+  if (tab === 'hist') renderHist();
   if (tab === 'game' && $('#game').hidden) renderGameTab();
   if (tab === 'set') renderSet();
   if (tab === 'feed') {
@@ -3899,7 +3912,7 @@ document.addEventListener('click', e => {
   const lk = e.target.closest('.lk');
   if (lk) { openLookup(lk.dataset.l, lk.textContent); return; }
   const tb = e.target.closest('#tabs button');
-  if (tb) { if (tb.dataset.tab === tab && tab === 'feed') cycleFeedView(); else if (tb.dataset.tab === tab && (tab === 'fav' || tab === 'hist')) scrollList('top'); else showTab(tb.dataset.tab); return; } // 보던 즐겨찾기·기록 탭을 또 누르면 맨 위로
+  if (tb) { const want = tb.dataset.tab; if (want === 'home') { feedMode = 'home'; showTab('feed'); } else if (want === 'feed') { if (tab === 'feed' && feedMode === 'words') cycleFeedView(); else { feedMode = 'words'; showTab('feed'); } } else if (want === tab && (tab === 'fav' || tab === 'hist')) scrollList('top'); else showTab(want); return; } // 보던 즐겨찾기·기록 탭을 또 누르면 맨 위로
   const a = e.target.closest('[data-act]');
   if (!a) return;
   const act = a.dataset.act;
@@ -3974,8 +3987,12 @@ document.addEventListener('click', e => {
     case 'close-sheet': closeSheet(); break;
     case 'fav-tab-1': favTab = 1; renderFav(); break;
     case 'fav-search': toggleFavFind(); break;
+    case 'hist-search': toggleHistFind(); break;
+    case 'hist-all': histAll = true; renderHist(); break;
+    case 'hq-clear': $('#q').value = ''; $('.hq-clear').hidden = true; histAll = false; renderHist(); $('#q').focus(); break;
     case 'fq-clear': { const inp = $('#fq'); inp.value = ''; $('.fq-clear').hidden = true; renderFav(); inp.focus({ preventScroll: true }); break; }
     case 'fav-tab-2': favTab = 2; renderFav(); break;
+    case 'fav-tab-3': favTab = 3; renderFav(); break;
     case 'fsort-recent':
     case 'fsort-abc':
       state.settings.favSort = act === 'fsort-abc' ? 'abc' : 'recent';
@@ -3986,7 +4003,6 @@ document.addEventListener('click', e => {
     case 'review-start': startReview(); break;
     case 'review-again': startReview(null, false, [], 0, true); break;
     case 'game-open': openGame(); break;
-    case 'hist-tab-seen': case 'hist-tab-memo': histTab = act.slice(9); renderHistArea(); break;
     case 'g-close': closeGame(); break;
     case 'g-back': case 'g-pick': closeGame(); break;
     case 'g-start': startGame(a.dataset.g, a.dataset.s); break;
@@ -4045,6 +4061,7 @@ document.addEventListener('click', e => {
     case 'export': exportBackup(); break;
     case 'new-round': newRound(); break;
     case 'go-set': showTab('set'); break;
+    case 'set-back': feedMode = 'home'; showTab('feed'); break;
     case 'sync-save': {
       state.sync.url = $('#sync-url').value.trim(); state.sync.key = $('#sync-key').value.trim(); state.sync.err = '';
       saveNow(); setSyncStatus();
@@ -4081,10 +4098,9 @@ document.addEventListener('change', e => {
   else if (set === 'ex') { state.settings.ex = el.checked; save(); }
   else if (set === 'import') { if (el.files[0]) importBackup(el.files[0]); el.value = ''; }
 });
-let qTimer = null, mqTimer = null, homeQTimer = null;
+let qTimer = null, homeQTimer = null;
 $('#memo-text').addEventListener('input', () => { clearTimeout(memoTimer); memoTimer = setTimeout(saveMemoNow, 500); });
-$('#mq').addEventListener('input', () => { clearTimeout(mqTimer); mqTimer = setTimeout(renderMemos, 120); });
-$('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(renderHist, 120); });
+$('#q').addEventListener('input', () => { histAll = false; $('.hq-clear').hidden = !$('#q').value; clearTimeout(qTimer); qTimer = setTimeout(renderHist, 120); });
 $('#fq').addEventListener('input', () => { $('.fq-clear').hidden = !$('#fq').value; clearTimeout(fqTimer); fqTimer = setTimeout(renderFav, 120); });
 $('#fq').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); toggleFavFind(false); } });
 ['pointerdown', 'mousedown'].forEach(ev => $('.fq-clear').addEventListener(ev, e => e.preventDefault())); // 눌러도 키보드가 안 내려가게

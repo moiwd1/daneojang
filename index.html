@@ -1320,7 +1320,7 @@ html[data-theme="dark"]{--danger:#E9A08F}
 <script>
 'use strict';
 /* ================= 기본 값 ================= */
-const APP_VERSION = '1.43.0';
+const APP_VERSION = '1.43.1';
 const DATA_VERSION = '11';
 const LS_KEY = 'mj-vocab-v1';
 const CATS = ['고유어', '한자어', '사자성어', '관용구', '속담', '헷갈리는 말'];
@@ -3135,11 +3135,27 @@ function importBackup(file) {
     try {
       const data = JSON.parse(r.result);
       if (data.app !== 'mj-vocab' || !data.items) throw new Error('형식');
+      // 1.43.1~ 백업 불러오기 = 그때 기록을 되살림 (초기화 전에 만든 백업이면 지운 기록까지)
+      //   ① 백업보다 나중에 한 초기화는 되돌림: 지운 시각을 백업 때 값으로, 바꾼 시각은 지금 → 다른 폰·시트도 되돌림을 받음.
+      //      백업에 든 더 나중 초기화는 안 받음 (불러오기로 지우지는 않음)
+      //   ② 지금 비어 있는데 백업엔 있는 즐겨찾기·아는 단어·메모·목표는 되살리고 바꾼 시각을 지금으로 (둘 다 있으면 나중에 바꾼 쪽). 본 단어는 더 이른 쪽
+      //   ③ 게임 기록은 합치고, 되돌렸으면 시트에서 처음부터 다시 받음 (지운 사이 다른 폰이 푼 것까지). 우표는 합침
+      const t = now(), kvIn = Object.assign({}, data.kv || {});
+      let back = false;
+      for (const k of RESET_KEYS) {
+        const bv = +(kvIn[k] && kvIn[k].v) || 0;
+        if (resetAt(k) > bv) { state.kv[k] = { v: bv, t }; back = true; }
+        delete kvIn[k];
+      }
+      if (back) { state.lcur = 0; restoreSync = true; state.rsDirty = t; } // 맞추기를 한 번 더 (옛 Code.gs 1.43.0도 두 번째엔 본 단어를 받음)
       let n = 0;
-      takeResets(data.kv); // 1.43.0~: 초기화한 시각 전 기록은 백업에서도 안 되살림
-      for (const [id, v] of Object.entries(data.items)) { state.items[id] = mergeItem(state.items[id] || {}, cleanIn(v)); n++; }
+      for (const [id, v] of Object.entries(data.items)) { state.items[id] = restoreItem(state.items[id] || {}, v || {}, t); n++; }
       if (Array.isArray(data.qlog)) mergeLog(data.qlog.map(e => [e[4], e[0], e[1], e[2], e[3]]));
-      mergeKv(data.kv); applyResets();
+      const S = JSON.stringify, stampsBefore = S(state.kv.goalLog.v);
+      mergeKv(kvIn);
+      if (S(state.kv.goalLog.v) !== stampsBefore) state.kv.goalLog.t = t; // 되살린 우표가 다른 폰에도 가게
+      for (const k of ['goal', 'goalDone']) { const b = kvIn[k]; if (b && b.v && !state.kv[k].v) state.kv[k] = { v: b.v, t }; }
+      applyResets(); restoreStampMark();
       moveIds(); changed(); refreshViews(); loadGone(); toast(`백업에서 ${n}개 기록을 합쳤어.`, null, 'check');
     } catch (e) { toast('이 파일은 단어장 백업이 아니야.', null, 'warn'); }
   };
@@ -3151,7 +3167,8 @@ function importBackup(file) {
    지운 것도 두 폰 맞추기로 다른 폰·시트에 그대로 가게:
    · 즐겨찾기·아는 단어·메모: 값을 비우고 바꾼 시각을 지금으로 → '나중에 바꾼 쪽이 이김' 규칙이라 시트·다른 폰도 비워짐
    · 본 단어(s)·게임 기록(qlog)·이룬 목표 우표(goalLog)는 합치기만 하는 기록이라, 지운 시각을 kv에 남김(rsSeen·rsLog·rsGoal)
-     → 그 시각까지의 기록은 시트·다른 폰·백업 어디서 받아도 버림. 시트에 남은 본 단어는 Code.gs(1.43.0~)가 rsSeen을 보고 지움 */
+     → 그 시각까지의 기록은 시트·다른 폰 어디서 받아도 버림. 시트에 남은 본 단어는 Code.gs(1.43.0~)가 rsSeen을 보고 지움
+   · 1.43.1~ 백업 불러오기는 예외: 백업보다 나중에 한 초기화를 되돌리고 백업 기록을 되살림 (importBackup) — 지운 시각은 '나중에 바뀐 쪽'을 따름 */
 const IC_TRASH = svgI('<path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.8 12.1a1.6 1.6 0 0 0 1.6 1.4h6.2a1.6 1.6 0 0 0 1.6-1.4L17.5 7M10 11v5.5M14 11v5.5"/>');
 const RESET_INFO = {
   fav: { title: '즐겨찾기 비우기', q: '즐겨찾기를 모두 지울까요?', go: '비우기', done: '즐겨찾기를 모두 지웠어요.' },
@@ -3159,7 +3176,22 @@ const RESET_INFO = {
   memo: { title: '메모 지우기', q: '메모를 모두 지울까요?', go: '지우기', done: '메모를 모두 지웠어요.' },
   all: { title: '전부 지우기', q: '모든 기록을 지우고 처음부터 시작할까요?', keep: '화면 색·글씨 크기 같은 설정과 두 폰 맞추기 연결은 그대로예요.', go: '초기화', done: '모든 기록을 지웠어요.' },
 };
+const RESET_KEYS = ['rsSeen', 'rsLog', 'rsGoal'];
 function resetAt(k) { return +(state.kv[k] && state.kv[k].v) || 0; }
+function restoreItem(a, b, t) { // 1.43.1~ 백업 되살리기: 지금 비어 있는데 백업엔 있는 즐겨찾기·아는 단어·메모는 되살리고 바꾼 시각을 지금으로 (다른 폰·시트에서도 이기게)
+  const r = mergeItem(a, b);
+  if (+b.f > 0 && !(+r.f > 0)) { r.f = +b.f; r.ft = t; }
+  if (+b.k > 0 && !(+r.k > 0)) { r.k = +b.k; r.kt = t; }
+  if (b.m && !r.m) { r.m = String(b.m); r.mt = t; }
+  return r;
+}
+function restoreStampMark() { // 되살린 우표에 '꾹'이 다시 안 찍히게 (전부 지우기 때 지운 표시를 되살림)
+  try {
+    if (localStorage.getItem('mj-vocab-recseen')) return;
+    const mx = Math.max(0, ...state.kv.goalLog.v.map(g => +g[1] || 0));
+    if (mx) localStorage.setItem('mj-vocab-recseen', String(mx));
+  } catch (e) { /* 저장 못 하면 움직임만 한 번 더 */ }
+}
 function cleanIn(v) { const rs = resetAt('rsSeen'); if (rs && v && +v.s && +v.s <= rs) { v = Object.assign({}, v); delete v.s; } return v; } // 받은 기록에서 지운 시각 전 본 단어는 뺌
 function applyResets() { // 지운 시각까지의 기록을 이 폰에서 버림 (버린 게 있으면 true)
   let n = 0;
@@ -3179,14 +3211,18 @@ function applyResets() { // 지운 시각까지의 기록을 이 폰에서 버�
   }
   return n > 0;
 }
-function takeResets(kv) { // 시트·백업에서 온 초기화 시각이 더 나중이면 받아서 이 폰에도 바로 적용 (합치기 전에 — 지운 기록과 섞이지 않게)
-  if (!kv || typeof kv !== 'object') return;
-  let got = false;
-  for (const k of ['rsSeen', 'rsLog', 'rsGoal']) {
-    const v = kv[k];
-    if (v && +v.t > (+(state.kv[k] && state.kv[k].t) || 0)) { state.kv[k] = { v: +v.v || 0, t: +v.t }; got = true; }
+function takeResets(kv) { // 시트에서 온 초기화 시각이 더 나중에 바뀐 거면 받아서 이 폰에도 바로 적용 (합치기 전에 — 지운 기록과 섞이지 않게)
+  if (!kv || typeof kv !== 'object') return false; //   되돌림(다른 폰이 백업으로 되살림)이면 true → 버렸던 게임 기록을 시트에서 다시 받음
+  let got = false, back = false;
+  for (const k of RESET_KEYS) {
+    const v = kv[k], cur = state.kv[k] || { v: 0, t: 0 };
+    if (v && +v.t > (+cur.t || 0)) {
+      if ((+v.v || 0) < (+cur.v || 0)) back = true;
+      state.kv[k] = { v: +v.v || 0, t: +v.t }; got = true;
+    }
   }
   if (got) applyResets();
+  return back;
 }
 function resetCounts() {
   const c = { f1: 0, f2: 0, seen: 0, memo: 0, known: 0 };
@@ -3212,7 +3248,7 @@ function openResetDlg(what) {
 function renderResetDlg() {
   const I = RESET_INFO[rsWhat], c = resetCounts();
   const sub = { fav: `복습 중 ${c.f1.toLocaleString()}개 · 외운 단어 ${c.f2.toLocaleString()}개`, seen: `본 단어 ${c.seen.toLocaleString()}개`, memo: `메모 ${c.memo.toLocaleString()}개`, all: '즐겨찾기·본 단어·메모·아는 단어·게임 기록·목표' }[rsWhat];
-  const note = (I.keep ? I.keep + ' ' : '') + (state.sync.url ? '다른 폰에서도 같이 지워지고, 되돌릴 수 없어요.' : '지운 뒤에는 되돌릴 수 없어요.');
+  const note = (I.keep ? I.keep + ' ' : '') + (state.sync.url ? '다른 폰에서도 같이 지워져요. ' : '') + '지운 뒤에는 백업 파일로만 되살릴 수 있어요.';
   $('#rdlg').innerHTML = `<div class="gdlg-top"><span class="gc-ic rs-ic">${IC_TRASH}</span><span class="gc-tx"><b>${I.title}</b><span>${sub}</span></span></div>
     <div class="gdlg-q">${I.q}</div><div class="gdlg-note">${note}</div>
     <div class="gdlg-btns"><button type="button" class="btn ghost" data-act="reset-close">취소</button><button type="button" class="btn danger" data-act="reset-go">${I.go}</button></div>`;
@@ -3241,9 +3277,9 @@ function doReset() {
     if (what === 'all' && it.k) { it.k = 0; it.kt = t; }
   }
   if (what === 'fav' || what === 'all') state.gs = {}; // 즐겨찾기 단어 게임 연속 정답 (이 폰만)
-  if (what === 'seen' || what === 'all') state.kv.rsSeen = { v: t, t };
+  if (what === 'seen' || what === 'all') { state.kv.rsSeen = { v: t, t }; state.rsDirty = t; }
   if (what === 'all') {
-    state.kv.rsLog = { v: t, t }; state.kv.rsGoal = { v: t, t };
+    state.kv.rsLog = { v: t, t }; state.kv.rsGoal = { v: t, t }; state.rsDirty = t;
     for (const k of ['goal', 'goalDone', 'goalHit']) state.kv[k] = { v: 0, t };
     state.kv.goalLog = { v: [], t };
     delete state.gsave; // 하다 만 게임 (이 폰만)
@@ -3268,7 +3304,7 @@ function mergeItem(a, b) {
   if (ma || mb) { if (ma >= mb) { r.m = String(a.m || ''); r.mt = ma; } else { r.m = String(b.m || ''); r.mt = mb; } }
   return r;
 }
-let syncing = false, syncAgain = false, syncTimer = null;
+let syncing = false, syncAgain = false, syncTimer = null, restoreSync = false; // restoreSync: 백업으로 되살린 뒤 맞추기를 한 번 더 (1.43.1~)
 function scheduleSync() {
   if (!state.sync.url || !state.sync.key) return;
   clearTimeout(syncTimer);
@@ -3297,10 +3333,13 @@ async function syncNow() {
       items[id] = Object.assign({}, it, c ? { w: c.w } : {});
     }
     const mine = state.qlog.filter(e => e[4] === DEV), log = mine.slice(Math.min(+state.qsent || 0, mine.length)).map(e => [e[4], e[0], e[1], e[2], e[3]]);
-    const res = await fetch(sy.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: sy.key, items, log, lcur: +state.lcur || 0, kv: state.kv }) });
+    // 1.43.1~: 초기화 시각(rs…)은 이 폰에서 바꿨을 때만 보냄 — 받아 둔 옛 값을 다시 보내면 Code.gs 1.43.0이 되살린 본 단어를 또 지움
+    const rsSend = +state.rsDirty || 0, kvSend = Object.assign({}, state.kv);
+    if (!rsSend) for (const k of RESET_KEYS) delete kvSend[k];
+    const res = await fetch(sy.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key: sy.key, items, log, lcur: +state.lcur || 0, kv: kvSend }) });
     const data = await res.json();
     if (!data.ok) throw new Error(data.error === 'key' ? '비밀 키가 맞지 않아' : (data.error || '시트에서 오류가 났어'));
-    takeResets(data.kv); // 1.43.0~: 다른 폰에서 초기화했으면 그 시각부터 받아 이 폰 기록에 먼저 적용
+    const back = takeResets(data.kv); // 1.43.0~: 다른 폰에서 초기화했으면 그 시각부터 받아 이 폰 기록에 먼저 적용 (되돌림이면 true)
     for (const [id, v] of Object.entries(data.items || {})) {
       const m = mergeItem(state.items[id] || {}, cleanIn(v));
       delete m.w;
@@ -3311,9 +3350,11 @@ async function syncNow() {
       const left = new Set(state.qlog); state.qsent = mine.filter(e => left.has(e)).length; // 1.43.0~: 이번에 올린 줄 중 초기화로 지운 줄은 빼고 셈 (안 그러면 새 줄이 안 올라감)
       state.lcur = +data.lcount || 0;
     }
+    if (back) { state.lcur = 0; syncAgain = true; } // 1.43.1~: 다른 폰이 백업으로 되살렸으면 버렸던 게임 기록을 시트에서 처음부터 다시 받음
     if (mergeKv(data.kv)) syncAgain = true; // 합친 우표 기록을 서버에도
     applyResets();
     if (moveIds()) syncAgain = true; // 예전 번호 기록이 다른 폰에서 들어왔으면 옮긴 걸 다시 올림
+    if (rsSend && state.rsDirty === rsSend) delete state.rsDirty;
     sy.last = now(); sy.err = ''; ok = true;
     saveNow();
   } catch (e) {
@@ -3321,6 +3362,7 @@ async function syncNow() {
   }
   syncing = false; setSyncStatus();
   if (ok) { refreshViews(true); loadGone(); }
+  if (ok && restoreSync) { restoreSync = false; syncAgain = true; }
   if (syncAgain) { syncAgain = false; scheduleSync(); }
   return ok;
 }
@@ -3370,7 +3412,8 @@ function mergeLog(rows) { // 시트·백업에서 온 줄 [기기, 시각, id, �
 function mergeKv(kv) {
   if (!kv || typeof kv !== 'object') return false;
   let up = false;
-  const rg = Math.max(resetAt('rsGoal'), +(kv.rsGoal && kv.rsGoal.v) || 0), keep = g => !rg || +g[1] > rg; // 1.43.0~: 초기화 전에 이룬 우표는 버림
+  const rgIn = kv.rsGoal, rgCur = state.kv.rsGoal || { v: 0, t: 0 };
+  const rg = +((rgIn && +rgIn.t > (+rgCur.t || 0)) ? rgIn.v : rgCur.v) || 0, keep = g => !rg || +g[1] > rg; // 1.43.0~: 초기화 전에 이룬 우표는 버림 (지운 시각은 나중에 바뀐 쪽 — 1.43.1~ 백업으로 되돌린 것도 따름)
   for (const k of Object.keys(state.kv)) {
     const v = kv[k];
     if (k === 'goalLog') { // 우표 기록은 합침 — 어느 폰에서 이룬 목표도 안 잃게
